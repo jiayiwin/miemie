@@ -1,0 +1,1 @@
+[{"tool": "generate_model_3d", "out": "assets-src/ai/glb/wall", "upload": {"front": "assets-src/ai/img/wall_1.png"}, "args": {"request_type": "generation", "model": "tripo-P2", "extra_params": {"face_count": 500, "enable_pbr": false, "texture_quality": "standard", "polygon_type": "triangle"}}}]

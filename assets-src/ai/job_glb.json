@@ -1,0 +1,19 @@
+[
+ {
+  "tool": "generate_model_3d",
+  "out": "assets-src/ai/glb/van",
+  "upload": {
+   "front": "assets-src/ai/img/van_1.png"
+  },
+  "args": {
+   "request_type": "generation",
+   "model": "tripo-P2",
+   "extra_params": {
+    "face_count": 1700,
+    "enable_pbr": false,
+    "texture_quality": "standard",
+    "polygon_type": "triangle"
+   }
+  }
+ }
+]

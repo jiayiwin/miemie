@@ -1,0 +1,30 @@
+{
+  "name": "baang-2027",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "羊气冲天 BAANG! 2027 丁未羊年贺岁 3D 游戏",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5627",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5628",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node tools/smoke.mjs",
+    "single": "node tools/build_single.mjs --dist dist --out dist-single/羊气冲天.html",
+    "wx": "node tools/build_wx.mjs",
+    "wx:try": "node tools/wxsim/run.mjs --serve 5630 --open"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource/zcool-kuaile": "^5.3.1",
+    "@types/three": "^0.188.0",
+    "lxgw-wenkai-webfont": "^1.7.0",
+    "minigame-api-typings": "^3.8.24",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

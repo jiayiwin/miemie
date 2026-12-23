@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<!-- 不装微信开发者工具，先在电脑浏览器里玩小游戏版：npm run wx:try 打开的就是这一页。
+     框里跑的是 dist-wx 里的正式包，外面这层是模拟的（host.js），不是微信，真机上的毛病在这里看不出来 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>羊气冲天 · 小游戏版试玩</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1433; color: #efe2c8; font: 14px/1.6 "PingFang SC", "Microsoft YaHei", sans-serif; }
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  #room { display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; }
+  #box { position: relative; overflow: hidden; border-radius: 28px; background: #000; box-shadow: 0 0 0 7px #1d2654, 0 18px 50px #0008; }
+  iframe { display: block; border: 0; transform-origin: 0 0; }
+  #card { position: absolute; inset: 0; display: none; align-content: center; justify-items: center; gap: 12px; padding: 18px; background: #000c; cursor: pointer; text-align: center; }
+  #card.on { display: grid; }
+  #card img { max-width: 100%; max-height: 62vh; border-radius: 8px; }
+  .pc #card img, .wide #card img { max-height: 34vh; }
+  #say { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 18px; border-radius: 8px; background: #000c; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
+  #say.on { opacity: 1; }
+  p { margin: 0; padding: 8px 16px 12px; text-align: center; color: #b9b3c9; }
+  a { color: #ffd37a; }
+</style>
+<div id="room"><div id="box">
+  <iframe id="f" title="游戏画面" allow="autoplay"></iframe>
+  <div id="card"><img alt="贺卡"><span>微信会在这里弹出图片面板，让你选发给谁、存不存。点一下收起。</span></div>
+  <div id="say"></div>
+</div></div>
+<p id="tip"></p>
+<script>
+  const $ = (s) => document.querySelector(s), f = $('#f'), box = $('#box'), room = $('#room'), card = $('#card'), say = $('#say');
+  const pc = new URLSearchParams(location.search).has('pc'); let wide = pc, last = null, shared = null, said = 0, off = 0;
+  const fit = () => {
+    const [w, h] = pc ? [736, 414] : wide ? [844, 390] : [390, 844], k = Math.min(1.3, (room.clientWidth - 30) / w, (room.clientHeight - 30) / h);
+    f.style.cssText = `width:${w}px;height:${h}px;transform:scale(${k})`; box.style.width = w * k + 'px'; box.style.height = h * k + 'px'; document.body.className = pc ? 'pc' : wide ? 'wide' : '';
+  };
+  /** 游戏里点了“横屏”“竖屏”，host.js 来叫这个 */ window.__simTurn = (d) => { wide = d === 'landscape'; fit(); };
+  addEventListener('resize', fit);
+  $('#tip').innerHTML = '电脑上模拟的环境，不是微信。' + (pc ? 'W A S D 滚，空格放炮仗，Esc 暂停。<a href="?">换成手机</a>' : '鼠标当手指用：左下角按住拖着滚，右下角放炮仗。<a href="?pc=1">换成电脑版微信的窗口</a>'); fit();
+  f.src = '/?store=try&dpr=' + Math.max(2, devicePixelRatio) + (pc ? '&plat=windows&notch=0&chin=0' : '&plat=android'); f.onload = () => f.contentWindow.focus();
+  const tell = (t) => { say.textContent = t; say.classList.add('on'); clearTimeout(off); off = setTimeout(() => say.classList.remove('on'), 1800); };
+  card.onclick = () => { card.classList.remove('on'); f.contentWindow.focus(); };
+  // 微信自己的面板、提示，模拟环境只记了一笔，这里替它显示出来
+  setInterval(() => {
+    const s = f.contentWindow.__sim; if (!s) return;
+    if (s.shareImage && s.shareImage !== last) { last = s.shareImage; card.querySelector('img').src = s.file(last.path); card.classList.add('on'); }
+    if (s.shared && s.shared !== shared) { shared = s.shared; tell('微信会在这里让你选发给哪个朋友'); }
+    if (s.toast.length > said) { said = s.toast.length; tell(s.toast[said - 1]); }
+  }, 200);
+</script>
+</html>

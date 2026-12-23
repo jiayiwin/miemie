@@ -1,0 +1,9 @@
+// node tools/seq.mjs out.jpg "query" "t1,t2,…" [WxH] [列数] [单张宽]  一个页面里按时间点连拍，拼成一张
+import { chromium } from 'playwright-core'; import { execFileSync } from 'node:child_process'; import { writeFileSync } from 'node:fs';
+const [out, q, ts, sz = '1280x720', cols = '4', cw = '600', js = ''] = process.argv.slice(2), [w, h] = sz.split('x').map(Number), T = ts.split(',').map(Number), id = process.pid;
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'] }); const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage();
+let err = 0; p.on('pageerror', (e) => { if (err++ < 3) console.log('ERR', String(e.stack).slice(0, 500)); }); p.on('console', (m) => { if (m.type() === 'error' && err++ < 3) console.log('console', m.text().slice(0, 300)); });
+await p.goto((process.env.BASE ?? 'http://127.0.0.1:5628/') + '?' + q); await p.waitForFunction('window.READY', null, { timeout: 50000 }); if (js) await p.evaluate(js); const t0 = Date.now(), F = [];
+for (let i = 0; i < T.length; i++) { const d = T[i] * 1000 - (Date.now() - t0); if (d > 0) await p.waitForTimeout(d); const f = `logs/_s${id}_${i}.jpg`; await p.screenshot({ path: f, type: 'jpeg', quality: 88 }); F.push(f); }
+await b.close(); writeFileSync(`logs/_s${id}.py`, `import sys,os\nfrom PIL import Image\nF=${JSON.stringify(F)}\nC,W=${cols},${cw}\nim=[Image.open(f).convert('RGB') for f in F]\nH=round(W*im[0].height/im[0].width)\ns=Image.new('RGB',(W*min(C,len(im)),H*((len(im)+C-1)//C)))\nfor i,x in enumerate(im): s.paste(x.resize((W,H),3),((i%C)*W,(i//C)*H))\ns.save(${JSON.stringify(out)},quality=88)\n[os.remove(f) for f in F]\n`);
+execFileSync('python', [`logs/_s${id}.py`]); execFileSync('python', ['-c', `import os;os.remove('logs/_s${id}.py')`]); console.log('OK', out, 'errors', err); process.exit(0);

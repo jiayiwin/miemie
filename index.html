@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>羊气冲天</title>
+<meta name="claude:search" content="《羊气冲天》，2027 丁未羊年贺岁 3D 游戏。小羊踩着红毛线球，从年夜饭桌一路滚到整座城，把年味滚成一个球；零点点着走过的红线，滚走的东西全变成天上的烟花。羊毛毡夜景，有烟花工坊和羊册。类似块魂的滚球收集玩法。Year of the Goat fireworks game, Katamari-like.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1030">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c41e2a'/%3E%3Cg fill='none' stroke='%23ff8a7a' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 12q12-8 24 0M2 17q14-9 28 0M4 22q12-8 24 0'/%3E%3Cpath d='M10 3q-7 13 1 26M16 1q-6 15 1 30' stroke='%23750d18'/%3E%3C/g%3E%3C/svg%3E">
+<!-- 小图和字体先到，模型排后面：载入画面才不会光秃秃的 -->
+<link rel="preload" as="image" href="/data/logo.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/data/ui_wool.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/data/ui_yarn.webp">
+<link rel="preload" as="image" href="/data/ui_art.webp">
+<link rel="preload" as="image" href="/data/ui_emb.webp">
+<link rel="preload" as="font" type="font/woff2" href="/data/kuaile.woff2" crossorigin>
+<style>
+html,body{margin:0;height:100%;background:#0b1030;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{position:fixed;inset:0}
+/* 画面都装在这一层里。要横着玩、手机又不肯转的时候，整层转 90 度（src/core/turn.ts） */
+#stage{position:fixed;inset:0;overflow:hidden}
+.turn #stage{inset:0 auto auto 100%;width:100vh;width:100dvh;height:100vw;height:100dvw;transform:rotate(90deg);transform-origin:0 0}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#ui{position:absolute;inset:0;pointer-events:none}
+/* 首屏：和载入页同一块夜幕、同一个位置的标志，脚本没到也好看 */
+#boot{position:absolute;inset:0;color:#e6e3f3;background:#1c2657;font:17px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.04em;text-align:center}
+#boot::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 78% at 50% 46%,transparent 30%,rgba(8,11,40,.82) 100%),linear-gradient(rgba(34,46,106,.62),rgba(24,33,84,.62)),url(/data/ui_wool.webp) 0 0/560px,#26336f;background-blend-mode:normal,normal,soft-light}
+#boot img{position:absolute;left:50%;top:var(--bt,2px);width:var(--bw,452px);aspect-ratio:1100/607;transform:translateX(-50%);filter:drop-shadow(0 9px 9px rgba(5,4,20,.5));animation:bt .5s ease-out both}
+#boot p{position:absolute;left:0;right:0;top:calc(50% + 92px);margin:0}
+button#boot{border:0;width:100%;cursor:pointer;z-index:99}
+#boot.say p{top:56%;padding:0 28px;transform:translateY(-50%);color:#fbf1de}
+@keyframes bt{from{opacity:0}}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="gl"></canvas><div id="ui"></div>
+<div id="boot"><img src="/data/logo.webp" alt="羊气冲天"><p>正在绕毛线……</p></div>
+</div>
+<script>
+// 上回选了横屏，手机还竖着：一开始就转过来（规则同 src/core/turn.ts）。标志的大小和位置跟界面的缩放规则走（src/ui/env.ts），换到载入页时不跳
+const fit = () => { let t = false; try { t = localStorage.getItem('baang.wide') === '1' && innerHeight > innerWidth * 1.15; } catch { /* 读不了就竖着 */ }
+  document.documentElement.classList.toggle('turn', t);
+  const w = t ? innerHeight : innerWidth, h = t ? innerWidth : innerHeight, c = (x, a, b) => Math.max(a, Math.min(b, x)), m = Math.min;
+  const [s, W, T] = h < 520 && w > h * 1.2 ? [c(m(h / 390, w / 660), .72, 1.3), 258, 1] : w < 600 ? [c(m(w / 400, h / 690), .7, 1.35), 366, 18] : w < 960 || w < h * 1.12 ? [c(m(w / 720, h / 800), .72, 1.6), 480, 34] : [c(m(w / 1280, h / 720), .66, 2.4), 452, 2];
+  const d = document.documentElement.style; d.setProperty('--bw', W * s + 'px'); d.setProperty('--bt', T * s + 'px'); };
+fit(); addEventListener('resize', () => window.__up || fit()); // 网慢的时候，手机可能半路才横过来
+// 脚本没下来，或者浏览器太旧认不得语法：说一声，别让人干等
+addEventListener('error', (e) => { const b = document.getElementById('boot'); if (window.__up || !b || !(e.message || e.target.tagName === 'SCRIPT')) return; b.className = 'say'; b.lastElementChild.textContent = '毛线打结了，没能加载出来。刷新一下试试；还不行，就换新版 Chrome、Edge 或 Safari。'; }, true);
+</script>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

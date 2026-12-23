@@ -1,0 +1,103 @@
+[
+ {
+  "tool": "generate_model_3d",
+  "out": "assets-src/ai/glb/dumplings",
+  "upload": {
+   "front": "assets-src/ai/img/dumplings_1.png"
+  },
+  "args": {
+   "request_type": "generation",
+   "model": "tripo-P2",
+   "extra_params": {
+    "face_count": 3500,
+    "enable_pbr": false,
+    "texture_quality": "standard",
+    "polygon_type": "triangle"
+   }
+  }
+ },
+ {
+  "tool": "generate_model_3d",
+  "out": "assets-src/ai/glb/lantern",
+  "upload": {
+   "front": "assets-src/ai/img/lantern_1.png"
+  },
+  "args": {
+   "request_type": "generation",
+   "model": "tripo-P2",
+   "extra_params": {
+    "face_count": 2200,
+    "enable_pbr": false,
+    "texture_quality": "standard",
+    "polygon_type": "triangle"
+   }
+  }
+ },
+ {
+  "tool": "generate_model_3d",
+  "out": "assets-src/ai/glb/house",
+  "upload": {
+   "front": "assets-src/ai/img/house_1.png"
+  },
+  "args": {
+   "request_type": "generation",
+   "model": "tripo-P2",
+   "extra_params": {
+    "face_count": 4500,
+    "enable_pbr": false,
+    "texture_quality": "standard",
+    "polygon_type": "triangle"
+   }
+  }
+ },
+ {
+  "tool": "generate_model_3d",
+  "out": "assets-src/ai/glb/nian",
+  "upload": {
+   "front": "assets-src/ai/img/nian_1.png"
+  },
+  "args": {
+   "request_type": "generation",
+   "model": "tripo-P2",
+   "extra_params": {
+    "face_count": 6000,
+    "enable_pbr": false,
+    "texture_quality": "standard",
+    "polygon_type": "triangle"
+   }
+  }
+ },
+ {
+  "tool": "generate_model_3d",
+  "out": "assets-src/ai/glb/stool",
+  "upload": {
+   "front": "assets-src/ai/img/stool_1.png"
+  },
+  "args": {
+   "request_type": "generation",
+   "model": "tripo-P2",
+   "extra_params": {
+    "face_count": 1200,
+    "enable_pbr": false,
+    "texture_quality": "standard",
+    "polygon_type": "triangle"
+   }
+  }
+ },
+ {
+  "tool": "generate_model_3d",
+  "out": "assets-src/ai/glb/nian_h35",
+  "upload": {
+   "front": "assets-src/ai/img/nian_1.png"
+  },
+  "args": {
+   "request_type": "generation",
+   "model": "tripo-h3.5",
+   "extra_params": {
+    "face_count": 60000,
+    "enable_pbr": false,
+    "texture_quality": "standard"
+   }
+  }
+ }
+]

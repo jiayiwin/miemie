@@ -1,0 +1,200 @@
+[
+ {
+  "tool": "generate_image",
+  "out": "assets-src/ai/flat/flat_hongbao",
+  "ref_images": [
+   "assets-src/concept/ref_small.jpg"
+  ],
+  "args": {
+   "model": "gpt-image-2.6-sunburst",
+   "prompt": "A single vertical rectangular Chinese red envelope with a rounded flap at the top, golden cloud borders and one big golden embroidered character 福 in the centre. Made of needle-felted wool with embroidered stitches, same material and craft style as the reference image. Strict flat orthographic front view, perfectly straight, no perspective, object fills most of the frame with a small margin, plain seamless light grey background, soft even light, no shadow, no other text, no watermark.",
+   "extra_params": {
+    "quality": "high",
+    "n": 1,
+    "name": "baang flat_hongbao",
+    "aspect_ratio": "3:4",
+    "image_size": "1K"
+   }
+  }
+ },
+ {
+  "tool": "generate_image",
+  "out": "assets-src/ai/flat/flat_fu",
+  "ref_images": [
+   "assets-src/concept/ref_small.jpg"
+  ],
+  "args": {
+   "model": "gpt-image-2.6-sunburst",
+   "prompt": "A single red felt square rotated 45 degrees (diamond orientation) with a golden embroidered border and one large bold golden calligraphy character 福 standing upright in the centre. Made of needle-felted wool with embroidered stitches, same material and craft style as the reference image. Strict flat orthographic front view, perfectly straight, no perspective, object fills most of the frame with a small margin, plain seamless light grey background, soft even light, no shadow, no other text, no watermark.",
+   "extra_params": {
+    "quality": "high",
+    "n": 1,
+    "name": "baang flat_fu",
+    "aspect_ratio": "1:1",
+    "image_size": "1K"
+   }
+  }
+ },
+ {
+  "tool": "generate_image",
+  "out": "assets-src/ai/flat/flat_couplet_a",
+  "ref_images": [
+   "assets-src/concept/ref_small.jpg"
+  ],
+  "args": {
+   "model": "gpt-image-2.6-sunburst",
+   "prompt": "A single long vertical red felt spring couplet strip with a thin golden border, seven golden embroidered Chinese calligraphy characters written top to bottom: 三羊开泰迎新岁. Correct characters, evenly spaced. Made of needle-felted wool with embroidered stitches, same material and craft style as the reference image. Strict flat orthographic front view, perfectly straight, no perspective, object fills most of the frame with a small margin, plain seamless light grey background, soft even light, no shadow, no other text, no watermark.",
+   "extra_params": {
+    "quality": "high",
+    "n": 1,
+    "name": "baang flat_couplet_a",
+    "aspect_ratio": "2:3",
+    "image_size": "1K"
+   }
+  }
+ },
+ {
+  "tool": "generate_image",
+  "out": "assets-src/ai/flat/flat_couplet_b",
+  "ref_images": [
+   "assets-src/concept/ref_small.jpg"
+  ],
+  "args": {
+   "model": "gpt-image-2.6-sunburst",
+   "prompt": "A single long vertical red felt spring couplet strip with a thin golden border, seven golden embroidered Chinese calligraphy characters written top to bottom: 万朵烟花贺丰年. Correct characters, evenly spaced. Made of needle-felted wool with embroidered stitches, same material and craft style as the reference image. Strict flat orthographic front view, perfectly straight, no perspective, object fills most of the frame with a small margin, plain seamless light grey background, soft even light, no shadow, no other text, no watermark.",
+   "extra_params": {
+    "quality": "high",
+    "n": 1,
+    "name": "baang flat_couplet_b",
+    "aspect_ratio": "2:3",
+    "image_size": "1K"
+   }
+  }
+ },
+ {
+  "tool": "generate_image",
+  "out": "assets-src/ai/flat/flat_mj_yang",
+  "ref_images": [
+   "assets-src/concept/ref_small.jpg"
+  ],
+  "args": {
+   "model": "gpt-image-2.6-sunburst",
+   "prompt": "The front face of a single cream white mahjong tile with rounded corners, one large embroidered red Chinese character 羊 in the centre with two tiny golden horns above it. Made of needle-felted wool with embroidered stitches, same material and craft style as the reference image. Strict flat orthographic front view, perfectly straight, no perspective, object fills most of the frame with a small margin, plain seamless light grey background, soft even light, no shadow, no other text, no watermark.",
+   "extra_params": {
+    "quality": "high",
+    "n": 1,
+    "name": "baang flat_mj_yang",
+    "aspect_ratio": "3:4",
+    "image_size": "1K"
+   }
+  }
+ },
+ {
+  "tool": "generate_image",
+  "out": "assets-src/ai/flat/flat_mj_fa",
+  "ref_images": [
+   "assets-src/concept/ref_small.jpg"
+  ],
+  "args": {
+   "model": "gpt-image-2.6-sunburst",
+   "prompt": "The front face of a single cream white mahjong tile with rounded corners, one large embroidered green Chinese character 發 in the centre. Made of needle-felted wool with embroidered stitches, same material and craft style as the reference image. Strict flat orthographic front view, perfectly straight, no perspective, object fills most of the frame with a small margin, plain seamless light grey background, soft even light, no shadow, no other text, no watermark.",
+   "extra_params": {
+    "quality": "high",
+    "n": 1,
+    "name": "baang flat_mj_fa",
+    "aspect_ratio": "3:4",
+    "image_size": "1K"
+   }
+  }
+ },
+ {
+  "tool": "generate_image",
+  "out": "assets-src/ai/flat/flat_mj_zhong",
+  "ref_images": [
+   "assets-src/concept/ref_small.jpg"
+  ],
+  "args": {
+   "model": "gpt-image-2.6-sunburst",
+   "prompt": "The front face of a single cream white mahjong tile with rounded corners, one large embroidered red Chinese character 中 in the centre. Made of needle-felted wool with embroidered stitches, same material and craft style as the reference image. Strict flat orthographic front view, perfectly straight, no perspective, object fills most of the frame with a small margin, plain seamless light grey background, soft even light, no shadow, no other text, no watermark.",
+   "extra_params": {
+    "quality": "high",
+    "n": 1,
+    "name": "baang flat_mj_zhong",
+    "aspect_ratio": "3:4",
+    "image_size": "1K"
+   }
+  }
+ },
+ {
+  "tool": "generate_image",
+  "out": "assets-src/ai/flat/flat_coin",
+  "ref_images": [
+   "assets-src/concept/ref_small.jpg"
+  ],
+  "args": {
+   "model": "gpt-image-2.6-sunburst",
+   "prompt": "A single round golden ancient Chinese coin with a square hole in the exact centre, four raised embroidered Chinese characters around the hole: 羊 at the top, 年 at the bottom, 大 on the right, 吉 on the left. Made of needle-felted wool with embroidered stitches, same material and craft style as the reference image. Strict flat orthographic front view, perfectly straight, no perspective, object fills most of the frame with a small margin, plain seamless light grey background, soft even light, no shadow, no other text, no watermark.",
+   "extra_params": {
+    "quality": "high",
+    "n": 1,
+    "name": "baang flat_coin",
+    "aspect_ratio": "1:1",
+    "image_size": "1K"
+   }
+  }
+ },
+ {
+  "tool": "generate_image",
+  "out": "assets-src/ai/flat/flat_card",
+  "ref_images": [
+   "assets-src/concept/ref_small.jpg"
+  ],
+  "args": {
+   "model": "gpt-image-2.6-sunburst",
+   "prompt": "A single cream white playing card with rounded corners, a big red heart in the middle with a tiny white lamb face inside it, a small red letter A with a tiny heart in the top left corner and the bottom right corner. Made of needle-felted wool with embroidered stitches, same material and craft style as the reference image. Strict flat orthographic front view, perfectly straight, no perspective, object fills most of the frame with a small margin, plain seamless light grey background, soft even light, no shadow, no other text, no watermark.",
+   "extra_params": {
+    "quality": "high",
+    "n": 1,
+    "name": "baang flat_card",
+    "aspect_ratio": "3:4",
+    "image_size": "1K"
+   }
+  }
+ },
+ {
+  "tool": "generate_image",
+  "out": "assets-src/ai/flat/flat_cardback",
+  "ref_images": [
+   "assets-src/concept/ref_small.jpg"
+  ],
+  "args": {
+   "model": "gpt-image-2.6-sunburst",
+   "prompt": "The back of a single playing card with rounded corners, red with a symmetrical golden cloud and firework pattern. Made of needle-felted wool with embroidered stitches, same material and craft style as the reference image. Strict flat orthographic front view, perfectly straight, no perspective, object fills most of the frame with a small margin, plain seamless light grey background, soft even light, no shadow, no other text, no watermark.",
+   "extra_params": {
+    "quality": "high",
+    "n": 1,
+    "name": "baang flat_cardback",
+    "aspect_ratio": "3:4",
+    "image_size": "1K"
+   }
+  }
+ },
+ {
+  "tool": "generate_image",
+  "out": "assets-src/ai/img/wall",
+  "ref_images": [
+   "assets-src/concept/ref_small.jpg"
+  ],
+  "args": {
+   "model": "gpt-image-2.6-flare",
+   "prompt": "One short straight section of a traditional Chinese courtyard wall: rectangular grey brick wall, slightly wider than tall, with a small dark tiled cap covered by snow on top, flat vertical ends so that several copies can be placed side by side. Straight front view. Made entirely of needle-felted wool with visible soft fibres and a few embroidered stitches, rounded chunky toy-like proportions, simple clean readable shapes, handcrafted miniature, same material and craft style as the reference image. Single object only, whole object visible and centred with generous margin, plain seamless light grey background, soft even studio lighting, no cast shadow, no ground plane, no text, no watermark.",
+   "extra_params": {
+    "aspect_ratio": "1:1",
+    "image_size": "1K",
+    "quality": "high",
+    "n": 1,
+    "name": "baang wall"
+   }
+  }
+ }
+]

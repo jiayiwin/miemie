@@ -1,0 +1,84 @@
+/* 小游戏版在 src/ui/ui.css 后面再盖一层。只放两边不一样的 */
+/* 混合模式画不了：羊毛底事先烘成一张图 */
+.load::before{background:radial-gradient(ellipse 80% 78% at 50% 46%,transparent 30%,rgba(8,11,40,.82) 100%),linear-gradient(rgba(34,46,106,.62),rgba(24,33,84,.62)),url("ui_load.jpg") 0 0/560px;background-blend-mode:normal}
+
+/* ===== 让开右上角的胶囊按钮。--cap：靠右的东西往下让多少；--pb：胶囊的底边；--pl：胶囊左边到屏幕右边 ===== */
+.clk{top:calc(16px + var(--st) + var(--cap))}
+.slim .clk,.short .clk{top:calc(9px + var(--st) + var(--cap))}
+.goal{top:calc(112px + var(--st) + var(--cap))}
+.slim .goal{top:calc(99px + var(--st) + var(--cap))}
+.short .goal{top:calc(98px + var(--st) + var(--cap))}
+.title .ro{top:calc(24px + var(--st) + var(--cap))}
+.mid .title .ro{top:calc(150px + var(--st) + var(--cap))}
+.slim .title .ro{top:auto}
+.short .title .ro{top:calc(12px + var(--st) + var(--cap))}
+.slim .fh{top:calc(14px + var(--st) + var(--cap))}
+.slim .zone{top:calc(24.5% + var(--cap))}
+.slim .call{top:calc(25% + var(--cap))}
+.slim .tick{top:calc(23% + var(--cap))}
+.slim .toasts.count .call{top:calc(23% + 140px + var(--cap))}
+.slim .cmb{top:calc(35.5% + var(--cap))}
+.short .cmb{top:calc(37% + var(--cap)*.6)}
+.mid .zone{top:calc(24.6% + var(--cap))}
+.mid .call{top:calc(25% + var(--cap))}
+.mid .menu .se{bottom:calc(var(--H) - 90px - var(--sb) - var(--st) - var(--cap))}
+.slim .menu .se{bottom:calc(var(--H) - 130px - var(--sb) - var(--st) - var(--cap))}
+/* 分享按钮挪到左边羊册上头，跟右边的“横屏”对着，字也露出来 */
+.mid .menu .sh{bottom:calc(var(--H) - 154px - var(--sb) - var(--st) - var(--cap))}
+.slim .menu .sh{left:13px;right:auto;bottom:62px;width:auto;height:46px;padding:2px 14px 3px 9px!important}
+.slim .menu .sh>span:not(.svg){display:inline}
+/* 羊册、结算、挑吉祥话这几张大面板 */
+.slim .album,.slim .luck{--dn:max(0px,calc(var(--pb) - 25px));top:calc(50% + 12px + var(--dn)/2)}
+.slim .album .scr,.slim .luck .scr{max-height:calc(var(--H) - 212px - var(--dn))}
+.mid .album,.mid .luck{--dn:max(0px,calc(var(--pb) - 40px));top:calc(50% + var(--dn)/2)}
+.mid .album .scr{max-height:calc(var(--H) - 176px - var(--dn))}
+.slim .res{--dr:max(0px,calc(var(--pb) - var(--st) - 5px));top:calc(50% + (var(--st) - var(--sb) + var(--dr))/2);height:calc(var(--H) - 26px - var(--sb) - var(--st) - var(--dr))}
+/* 面板矮了一截，引线图也跟着矮，底下那排图标才露得出头，看得出还能往下滑 */
+.slim .res .mb{height:clamp(calc(204px - var(--dr)),calc(var(--H) - 574px - var(--dr)),300px)}
+.short .album,.short .luck{--mr:calc(var(--pl) + 16px)}
+
+/* ===== 挑一句吉祥话 ===== */
+.luck{width:620px}
+.luck .body{padding:50px 22px 16px}
+.luck .scr{max-height:calc(var(--H) - 190px);padding:4px 6px 20px;-webkit-mask:linear-gradient(#000 calc(100% - 22px),transparent);mask:linear-gradient(#000 calc(100% - 22px),transparent)}
+.luck h3{font:18px/1.3 var(--kl);color:var(--red);margin:0 0 8px 6px}
+.luck .gp+.gp{margin-top:17px}
+.luck .gd{display:grid;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.luck .n3{grid-template-columns:repeat(6,minmax(0,1fr))}
+.luck .op{width:100%;font-size:17px}
+.slim .luck{width:376px}
+.slim .luck .body{padding:44px 12px 14px}
+.slim .luck .n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slim .luck .n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.short .luck{width:min(700px,calc(var(--W) - var(--ml) - var(--mr)))}
+.short .luck .body{padding:38px 14px 10px}
+.short .luck .scr{max-height:calc(var(--H) - 100px)}
+.short .luck .gp+.gp{margin-top:12px}
+.short .luck h3{font-size:16px;margin-bottom:6px}
+.slim .chip.tx1,.short .chip.tx1{min-width:58px}
+
+/* ===== 载入页：游戏标志、《健康游戏忠告》、适龄提示 ===== */
+.lgo{position:absolute;left:50%;top:calc(24px + var(--st));width:330px;transform:translate(-50%,0)}
+.lgo img{display:block;width:100%;aspect-ratio:1100/607;filter:drop-shadow(0 8px 9px rgba(5,4,20,.5))}
+.law{position:absolute;left:0;right:0;bottom:calc(54px + var(--sb));display:flex;justify-content:center;align-items:center;gap:16px;color:#D9DBF0}
+.law b{display:block;font:18px/1.3 var(--kl);color:var(--gold);margin-bottom:2px}
+.law p{font-size:15px;line-height:1.5}
+.age{flex:none;width:70px;padding:8px 4px 8px;text-align:center;color:var(--brown);rotate:-3deg}
+.age b{font:27px/1 var(--kl);color:var(--red);margin:0}
+.age span{display:block;font-size:11.5px;line-height:1.3;margin-top:3px;white-space:nowrap}
+.slim .lgo{width:262px;top:calc(var(--pb) + 8px)}
+.slim .trk{transform:translate(-50%,-52%)}
+.slim .txt{top:calc(50% + 106px)}
+.slim .law{bottom:calc(66px + var(--sb))}
+.slim .blink{bottom:calc(16px + var(--sb));font-size:13.5px}
+.short .lgo{left:calc(20px + var(--sl));top:calc(8px + var(--st));width:150px;transform:none}
+.short .trk{transform:translate(-50%,-64%)}
+.short .txt{top:calc(50% + 22px)}
+.short .law{left:calc(18px + var(--sl));right:calc(18px + var(--sr));bottom:calc(29px + var(--sb));gap:13px}
+.short .law b{grid-column:1/3;font-size:14px;margin:0}
+.short .law p{font-size:12.5px;line-height:1.45}
+.short .lw{display:grid;grid-template-columns:auto auto;gap:0 18px}
+.short .age{width:58px;padding:5px 3px 6px}
+.short .age b{font-size:22px;display:block}
+.short .age span{font-size:10px}
+.short .blink{bottom:calc(8px + var(--sb));font-size:12.5px}

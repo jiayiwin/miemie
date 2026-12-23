@@ -1,0 +1,23 @@
+node_modules/
+__pycache__/
+*.tsbuildinfo
+
+# 打包和测试的产物。开头的斜杠不能省：src/ui/build/ 是源码，要留在仓库里
+/dist/
+/dist-single/
+/dist-wx/
+/logs/
+/build/*
+# 例外：小游戏版的成品素材。其中的音乐要有原件才压得出来，不放进来，换台电脑就打不出小游戏包
+!/build/wx/
+/build/wx/*
+!/build/wx/pkg/
+
+# 素材原件（模型、贴图、音乐，约 730 MB）只留在本机。加工好的成品在 public/data，没有原件也能打包和运行
+/assets-src/**/*.png
+/assets-src/**/*.jpg
+/assets-src/**/*.webp
+/assets-src/**/*.glb
+/assets-src/**/*.wav
+/assets-src/**/*.mp3
+/assets-src/**/*.log
