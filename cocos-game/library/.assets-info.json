@@ -1,0 +1,1304 @@
+{
+  "version": "1.0.1",
+  "map": {
+    "bundles": {
+      "time": 1798117668071.364,
+      "uuid": "5ed04ad7-125a-4ab8-a996-9927974c63b3"
+    },
+    "scenes": {
+      "time": 1798117816908.1401,
+      "uuid": "1bb5eee0-bef7-4023-8678-2dd7d29fc9c8"
+    },
+    "scripts": {
+      "time": 1798117668072.8015,
+      "uuid": "b9b75abd-78d8-44c3-8044-593213c9de7f"
+    },
+    "bundles/music": {
+      "time": 1798117672420.0469,
+      "uuid": "f165a82e-2774-4a62-9e0b-cdb050aa520a"
+    },
+    "bundles/stage": {
+      "time": 1798117672420.38,
+      "uuid": "c4b94d74-15d7-4d2d-8fba-005a60e40f84"
+    },
+    "bundles/ui": {
+      "time": 1798117672421.5808,
+      "uuid": "f33498b4-4c09-4a83-a150-bc91b96be965"
+    },
+    "scripts/core": {
+      "time": 1798117668074.2434,
+      "uuid": "d85fb605-06ec-40de-a0dc-ff11b6aed6d2"
+    },
+    "scripts/game": {
+      "time": 1798117668075.1106,
+      "uuid": "71189c5f-322e-4e37-93f6-2e622de7a6aa"
+    },
+    "scripts/level": {
+      "time": 1798117668075.9944,
+      "uuid": "2c7d271b-4ec5-481e-8b87-4123a9f44bee"
+    },
+    "scripts/render": {
+      "time": 1798119486105.1685,
+      "uuid": "3cc6b8d5-8a8d-4429-80d9-c1495d17c20f"
+    },
+    "scripts/ui": {
+      "time": 1798117367509.8286,
+      "uuid": "f2302d21-1581-4dec-97e1-23bcfae396ef"
+    },
+    "bundles/stage/models": {
+      "time": 1798119490011.1226,
+      "uuid": "7ad074b2-1bbf-48d8-92ea-0adee044e051"
+    },
+    "bundles/stage/textures": {
+      "time": 1798119490024.832,
+      "uuid": "14815277-5e12-49af-b216-9a1731c2e17b"
+    },
+    "scripts/core/TouchStick.ts": {
+      "time": 1798119981389.7693,
+      "uuid": "483bbd61-1731-4d3e-82e3-c7754723d496"
+    },
+    "scripts/core/math.ts": {
+      "time": 1798117377074.2268,
+      "uuid": "80858404-b64b-4da9-a0ee-53ac0604a319"
+    },
+    "scripts/core/text.ts": {
+      "time": 1798117377074.7686,
+      "uuid": "0b295066-6543-4ad4-a12b-0b3682b35fd2"
+    },
+    "scripts/game/bot.ts": {
+      "time": 1798117377082.847,
+      "uuid": "b818a0b8-04a2-4555-8c05-634d9c22db8e"
+    },
+    "scripts/game/save.ts": {
+      "time": 1798117385280.0107,
+      "uuid": "557ca5de-07fc-49aa-8eb8-5a05d45e3081"
+    },
+    "scripts/game/sim.ts": {
+      "time": 1798117377082.4358,
+      "uuid": "47420999-b245-484e-be35-35a17da4c8b4"
+    },
+    "scripts/level/catalog.ts": {
+      "time": 1798117377078.2773,
+      "uuid": "422cf352-9ee2-4b07-bc16-0790c49353b3"
+    },
+    "scripts/level/layout.ts": {
+      "time": 1798117377078.7039,
+      "uuid": "e8041170-fb32-4b07-8e6a-0e63d9f8ca9a"
+    },
+    "scripts/level/world.ts": {
+      "time": 1798117377079.1409,
+      "uuid": "11ab7bb3-f267-42a7-aeee-48c188017a93"
+    },
+    "scripts/render/GameBootstrap.ts": {
+      "time": 1798120053696.238,
+      "uuid": "05987cd2-1193-4ea6-a8b7-dd81d1fd3098"
+    },
+    "bundles.meta": {
+      "time": 1798117668077.9395
+    },
+    "scenes.meta": {
+      "time": 1798117668078.2595
+    },
+    "scripts.meta": {
+      "time": 1798117668078.4834
+    },
+    "bundles/music.meta": {
+      "time": 1798118314775.2693
+    },
+    "bundles/stage.meta": {
+      "time": 1798118314775.0723
+    },
+    "bundles/ui.meta": {
+      "time": 1798118314775.434
+    },
+    "scripts/core.meta": {
+      "time": 1798117668080.1055
+    },
+    "scripts/game.meta": {
+      "time": 1798117668080.549
+    },
+    "scripts/level.meta": {
+      "time": 1798117668081.0425
+    },
+    "scripts/render.meta": {
+      "time": 1798117668081.4656
+    },
+    "scripts/ui.meta": {
+      "time": 1798117668082.0708
+    },
+    "bundles/stage/models.meta": {
+      "time": 1798117668082.5393
+    },
+    "bundles/stage/textures.meta": {
+      "time": 1798117668083.0652
+    },
+    "scripts/core/TouchStick.ts.meta": {
+      "time": 1798117668090.7798
+    },
+    "scripts/core/math.ts.meta": {
+      "time": 1798117668091.1968
+    },
+    "scripts/core/text.ts.meta": {
+      "time": 1798117668091.4595
+    },
+    "scripts/game/bot.ts.meta": {
+      "time": 1798117668091.7488
+    },
+    "scripts/game/save.ts.meta": {
+      "time": 1798117668092.003
+    },
+    "scripts/game/sim.ts.meta": {
+      "time": 1798117668096.4475
+    },
+    "scripts/level/catalog.ts.meta": {
+      "time": 1798117668096.8347
+    },
+    "scripts/level/layout.ts.meta": {
+      "time": 1798117668097.1572
+    },
+    "scripts/level/world.ts.meta": {
+      "time": 1798117668097.4165
+    },
+    "scripts/render/GameBootstrap.ts.meta": {
+      "time": 1798117668097.6663
+    },
+    "bundles/music/m_city.mp3": {
+      "time": 1798117444925.9656,
+      "uuid": "6ed02187-cb02-4b16-8732-8691119287e9"
+    },
+    "bundles/music/m_finale.mp3": {
+      "time": 1798117444927.1665,
+      "uuid": "74e6d777-06bd-4d66-9282-0ad167f2c9f3"
+    },
+    "bundles/music/m_street.mp3": {
+      "time": 1798117444924.845,
+      "uuid": "0b72358f-57a9-4023-b458-bcb5907914a7"
+    },
+    "bundles/music/m_table.mp3": {
+      "time": 1798117444922.5547,
+      "uuid": "059c5a24-3fd9-48a5-b15d-e987966ce305"
+    },
+    "bundles/music/m_title.mp3": {
+      "time": 1798117444921.4365,
+      "uuid": "7ccd54f5-033a-4ef9-a923-165707af75ec"
+    },
+    "bundles/music/m_yard.mp3": {
+      "time": 1798117444923.6387,
+      "uuid": "9666af47-21d9-4166-ad0b-c787c8dab729"
+    },
+    "bundles/stage/props_meta.json": {
+      "time": 1798117444908.769,
+      "uuid": "179fbb3c-698a-4061-aafe-e236d902314d"
+    },
+    "bundles/ui/icons.webp": {
+      "time": 1798117444932.2373,
+      "uuid": "3edf8f32-7563-4ee1-bee1-0a2ec0ce89f4"
+    },
+    "bundles/ui/logo.png": {
+      "time": 1798117444933.0537,
+      "uuid": "8d825b34-ec6a-47b5-9791-a1c5849851a7"
+    },
+    "bundles/ui/ui_art.png": {
+      "time": 1798117444928.5369,
+      "uuid": "d2494d1a-3041-4479-805f-38c9b674a8a7"
+    },
+    "bundles/ui/ui_emb.png": {
+      "time": 1798117444929.2275,
+      "uuid": "4e8a3767-87a2-42ab-ad80-3fc3938d5122"
+    },
+    "bundles/ui/ui_wool.jpg": {
+      "time": 1798117444927.8152,
+      "uuid": "81d08f92-5a30-4b0c-b8a2-8621a90606ff"
+    },
+    "bundles/ui/ui_yarn.png": {
+      "time": 1798117444929.697,
+      "uuid": "a590f5ce-b749-47da-848a-2539cec0b2f4"
+    },
+    "bundles/stage/models/apartment.glb": {
+      "time": 1798117444900.7542,
+      "uuid": "ec39fd2e-0927-4f3a-bfe8-fdbd6cc53712"
+    },
+    "bundles/stage/models/apple.glb": {
+      "time": 1798117444861.446,
+      "uuid": "a6f71fdf-afe9-4557-9e9e-bfecd6b3a69c"
+    },
+    "bundles/stage/models/arch.glb": {
+      "time": 1798117444896.5786,
+      "uuid": "3a629e17-719c-4b96-9a73-c34101998fd8"
+    },
+    "bundles/stage/models/auntie.glb": {
+      "time": 1798117444881.645,
+      "uuid": "25c89b90-00cb-4c7c-ae4e-1ce4a1740462"
+    },
+    "bundles/stage/models/babaofan.glb": {
+      "time": 1798117444867.8748,
+      "uuid": "43a941ff-1726-4997-9222-6ef8c65f66d9"
+    },
+    "bundles/stage/models/baijiu.glb": {
+      "time": 1798117444865.4622,
+      "uuid": "031757fd-2c23-4824-96a6-945a5de07f54"
+    },
+    "bundles/stage/models/basin.glb": {
+      "time": 1798117444873.3264,
+      "uuid": "585e6d57-f558-4e52-882b-d4594071fa28"
+    },
+    "bundles/stage/models/bench.glb": {
+      "time": 1798117444872.5474,
+      "uuid": "626ee32c-0e45-4aee-a887-9789930662ce"
+    },
+    "bundles/stage/models/bike.glb": {
+      "time": 1798117444878.2097,
+      "uuid": "97aab17d-0e28-4ae0-9860-cc4b84e71bc1"
+    },
+    "bundles/stage/models/billboard.glb": {
+      "time": 1798117444905.1108,
+      "uuid": "c8e800f1-97ef-421d-9ca7-f0a3f326f4e0"
+    },
+    "bundles/stage/models/boat.glb": {
+      "time": 1798117444905.5938,
+      "uuid": "9de837f9-3ff6-44e7-aefa-fb61ec7f5d55"
+    },
+    "bundles/stage/models/bowl.glb": {
+      "time": 1798117444863.0593,
+      "uuid": "4c1a8ae5-008a-4c2e-b324-06d081ab3d0a"
+    },
+    "bundles/stage/models/bridge.glb": {
+      "time": 1798117444904.5698,
+      "uuid": "a1cfa47a-f60e-413a-816b-b136d14382e6"
+    },
+    "bundles/stage/models/broom.glb": {
+      "time": 1798117444877.7942,
+      "uuid": "056992fb-2e4b-4201-a371-47e65b5b4cd6"
+    },
+    "bundles/stage/models/bus.glb": {
+      "time": 1798117444893.4678,
+      "uuid": "84a2e622-c320-40ee-84c5-3ba6ef0a9462"
+    },
+    "bundles/stage/models/cabbage.glb": {
+      "time": 1798117444873.5874,
+      "uuid": "0839d3f4-6c2b-4392-8a1e-19b169baab20"
+    },
+    "bundles/stage/models/cake.glb": {
+      "time": 1798117444871.2822,
+      "uuid": "c7f576cf-798c-4925-946a-fb03b75a79f6"
+    },
+    "bundles/stage/models/candle.glb": {
+      "time": 1798117444868.9314,
+      "uuid": "472e6a5a-d0bf-48c6-849b-0e603ee1f0dd"
+    },
+    "bundles/stage/models/candy_blue.glb": {
+      "time": 1798117444857.1958,
+      "uuid": "ac1c3e42-8bf6-43e0-8a94-8c66c348955e"
+    },
+    "bundles/stage/models/candy_red.glb": {
+      "time": 1798117444856.6726,
+      "uuid": "3d647cd7-c5d8-46bf-b425-0914ea1c74ce"
+    },
+    "bundles/stage/models/car.glb": {
+      "time": 1798117444892.2104,
+      "uuid": "ad386313-ea94-4d58-b39d-693de5111b45"
+    },
+    "bundles/stage/models/card.glb": {
+      "time": 1798117444859.249,
+      "uuid": "6448b3fb-22cb-4b64-bf1b-cdf5c8f5ea2c"
+    },
+    "bundles/stage/models/cat.glb": {
+      "time": 1798117444875.6353,
+      "uuid": "67230569-6ff2-4be7-8d8c-2735820db2b6"
+    },
+    "bundles/stage/models/chicken.glb": {
+      "time": 1798117444867.1553,
+      "uuid": "75658bc9-8173-4384-8106-1ba345377772"
+    },
+    "bundles/stage/models/chopstick.glb": {
+      "time": 1798117444859.5088,
+      "uuid": "6772dfdd-e2f1-4488-bc5f-2091708381fd"
+    },
+    "bundles/stage/models/citygate.glb": {
+      "time": 1798117444906.389,
+      "uuid": "7b0edf6d-1b71-45cc-85c8-45e94a30de9e"
+    },
+    "bundles/stage/models/citywall.glb": {
+      "time": 1798117444905.9094,
+      "uuid": "510e4931-8c5f-46e2-ac34-a6185458c323"
+    },
+    "bundles/stage/models/coder.glb": {
+      "time": 1798117444883.0627,
+      "uuid": "aa489e58-15a9-4011-a88b-0f9fc110e8bf"
+    },
+    "bundles/stage/models/coin.glb": {
+      "time": 1798117444857.6187,
+      "uuid": "1e50e0c1-2563-47cf-b673-83b95f45eaf7"
+    },
+    "bundles/stage/models/couplet.glb": {
+      "time": 1798117444880.1638,
+      "uuid": "9321eeaa-f92e-4acd-8b51-453c7d6324c0"
+    },
+    "bundles/stage/models/crab.glb": {
+      "time": 1798117444867.6125,
+      "uuid": "e25435e4-ab64-4542-8830-8f1652f2aceb"
+    },
+    "bundles/stage/models/cracker.glb": {
+      "time": 1798117444870.7188,
+      "uuid": "2defd18d-d1da-4d9d-9881-6627427a3aa6"
+    },
+    "bundles/stage/models/crackers.glb": {
+      "time": 1798117444871.0354,
+      "uuid": "58779a7e-2aea-4b86-8636-3ae815d0d286"
+    },
+    "bundles/stage/models/dice.glb": {
+      "time": 1798117444857.956,
+      "uuid": "c8d3c4ea-223e-4068-b840-5a97fe4aabbf"
+    },
+    "bundles/stage/models/dog.glb": {
+      "time": 1798117444875.994,
+      "uuid": "3565f25c-3eb7-4662-a045-3d5279abaf47"
+    },
+    "bundles/stage/models/drum.glb": {
+      "time": 1798117444889.522,
+      "uuid": "7b6f991a-ca8d-4fa4-8a72-ea82b5733a99"
+    },
+    "bundles/stage/models/drumtower.glb": {
+      "time": 1798117444902.2004,
+      "uuid": "689bdd10-894e-4943-bdbd-d1491c8bb1fa"
+    },
+    "bundles/stage/models/dumpling.glb": {
+      "time": 1798117444860.6401,
+      "uuid": "a810f62c-9009-44ac-acd6-a2e9f8ef537f"
+    },
+    "bundles/stage/models/dumplings.glb": {
+      "time": 1798117444866.3108,
+      "uuid": "11abc24e-2d0c-4571-8cf9-17dcef35d33e"
+    },
+    "bundles/stage/models/erti.glb": {
+      "time": 1798117444871.781,
+      "uuid": "09762535-2e07-4114-96f5-589d4298c241"
+    },
+    "bundles/stage/models/ferris.glb": {
+      "time": 1798117444903.1943,
+      "uuid": "2d4d0c3b-7e69-494a-9982-3e26b92ddfa5"
+    },
+    "bundles/stage/models/fish.glb": {
+      "time": 1798117444866.7275,
+      "uuid": "a5e1c944-3ae3-49ff-bc2a-b0b736da6659"
+    },
+    "bundles/stage/models/fruitbasket.glb": {
+      "time": 1798117444874.5046,
+      "uuid": "dd627a96-ffc4-4a48-8e1a-6d244c096013"
+    },
+    "bundles/stage/models/fu.glb": {
+      "time": 1798117444879.9841,
+      "uuid": "417469fb-9d7a-4e72-88de-90e943bdfd5d"
+    },
+    "bundles/stage/models/gate.glb": {
+      "time": 1798117444884.895,
+      "uuid": "8d1c117f-e22c-436c-95bd-953fd9b6b608"
+    },
+    "bundles/stage/models/giftbox.glb": {
+      "time": 1798117444873.8386,
+      "uuid": "33785988-4062-4958-ab65-dc31f5fbfbff"
+    },
+    "bundles/stage/models/glasses.glb": {
+      "time": 1798117444869.5068,
+      "uuid": "7742cfce-d42e-43c7-8a17-19efe0ddf106"
+    },
+    "bundles/stage/models/grandma.glb": {
+      "time": 1798117444880.6123,
+      "uuid": "5032eefa-a6cb-44ea-b70d-e8fd4abc1558"
+    },
+    "bundles/stage/models/grandpa.glb": {
+      "time": 1798117444881.1025,
+      "uuid": "91b36467-875a-494e-8cc4-259955eaaf56"
+    },
+    "bundles/stage/models/grove.glb": {
+      "time": 1798117444906.7166,
+      "uuid": "505e4c59-276e-4067-9788-bdcf70523e79"
+    },
+    "bundles/stage/models/hawstand.glb": {
+      "time": 1798117444888.606,
+      "uuid": "1c3154b5-4ef4-470d-b675-4d9690df9eec"
+    },
+    "bundles/stage/models/hen.glb": {
+      "time": 1798117444875.3916,
+      "uuid": "b570b0ba-f691-4fbf-85e7-337e2832e9d0"
+    },
+    "bundles/stage/models/hill.glb": {
+      "time": 1798117444906.9856,
+      "uuid": "c15c51bd-1e19-41e8-9e78-ad56324b06fc"
+    },
+    "bundles/stage/models/hongbao.glb": {
+      "time": 1798117444859.7505,
+      "uuid": "76c1ad39-201a-45c4-850d-c32a9b8c9b97"
+    },
+    "bundles/stage/models/hotpot.glb": {
+      "time": 1798117444868.303,
+      "uuid": "6862c194-c30f-4b96-b556-c106a37d552b"
+    },
+    "bundles/stage/models/house.glb": {
+      "time": 1798117444899.7747,
+      "uuid": "4c202773-2655-440d-974c-ec436359f186"
+    },
+    "bundles/stage/models/house2.glb": {
+      "time": 1798117444900.304,
+      "uuid": "c9f1207e-bda8-4636-bee4-cefdb73b8c61"
+    },
+    "bundles/stage/models/jar.glb": {
+      "time": 1798117444877.5383,
+      "uuid": "8e6630c5-7bf3-4d75-9aef-deb4efa7a3af"
+    },
+    "bundles/stage/models/jujube.glb": {
+      "time": 1798117444855.0562,
+      "uuid": "acc4248c-0bbe-4320-be98-d8735aaefb87"
+    },
+    "bundles/stage/models/kid.glb": {
+      "time": 1798117444882.5461,
+      "uuid": "18551d45-de4b-4936-b470-2c7554c414bd"
+    },
+    "bundles/stage/models/kumquat.glb": {
+      "time": 1798117444877.1938,
+      "uuid": "26b7ab20-908a-4c7b-a37e-50e990b97a66"
+    },
+    "bundles/stage/models/lambroll.glb": {
+      "time": 1798117444868.6738,
+      "uuid": "e95677f9-6c6e-4861-8fab-173961d3d6ab"
+    },
+    "bundles/stage/models/lamp_dragon.glb": {
+      "time": 1798117444896.1106,
+      "uuid": "cedb87e3-c845-4f9c-87dd-d2cbdb6a8ffe"
+    },
+    "bundles/stage/models/lamp_fish.glb": {
+      "time": 1798117444894.9717,
+      "uuid": "a15b6cb9-2fb7-45f7-b3ba-725ba0298a05"
+    },
+    "bundles/stage/models/lamp_horse.glb": {
+      "time": 1798117444895.47,
+      "uuid": "cd14a12b-4217-4268-9b62-0b429da7067a"
+    },
+    "bundles/stage/models/lamp_rabbit.glb": {
+      "time": 1798117444894.5317,
+      "uuid": "4c93d829-c8c7-4fba-a449-296aa2ec30f0"
+    },
+    "bundles/stage/models/lamppost.glb": {
+      "time": 1798117444890.5237,
+      "uuid": "696e03f7-1c4a-4326-bdc3-653c9ad86288"
+    },
+    "bundles/stage/models/lantern.glb": {
+      "time": 1798117444872.0457,
+      "uuid": "40185987-95d8-4c03-8406-cac2fc32dbd3"
+    },
+    "bundles/stage/models/lion.glb": {
+      "time": 1798117444890.1018,
+      "uuid": "b48e0d5e-11f9-4d63-9b6a-387ec094a06c"
+    },
+    "bundles/stage/models/loco.glb": {
+      "time": 1798117444904.1934,
+      "uuid": "07356bc6-3ea9-4f23-983e-dc93393ea483"
+    },
+    "bundles/stage/models/mahjong_fa.glb": {
+      "time": 1798117444858.6602,
+      "uuid": "c068bd40-7076-42fe-a0d3-74a3e29abd08"
+    },
+    "bundles/stage/models/mahjong_yang.glb": {
+      "time": 1798117444858.2996,
+      "uuid": "fc508e65-c3fd-4eff-9473-fe2eceeee62d"
+    },
+    "bundles/stage/models/mahjong_zhong.glb": {
+      "time": 1798117444858.9949,
+      "uuid": "edb55968-7eea-4369-afbb-21b6bab32af7"
+    },
+    "bundles/stage/models/milkbox.glb": {
+      "time": 1798117444874.0857,
+      "uuid": "d8982fbc-86b7-4bfb-9479-8a03970f0d0e"
+    },
+    "bundles/stage/models/millstone.glb": {
+      "time": 1798117444878.8574,
+      "uuid": "2e0ec995-fd27-4e73-861a-61e1da44af05"
+    },
+    "bundles/stage/models/nian.glb": {
+      "time": 1798117444898.1067,
+      "uuid": "f1183647-2409-4b36-8b76-a6bbc68155ea"
+    },
+    "bundles/stage/models/oldblock.glb": {
+      "time": 1798117444901.1929,
+      "uuid": "3c74c42b-a614-40e2-88d9-87a3ab2f4373"
+    },
+    "bundles/stage/models/orange.glb": {
+      "time": 1798117444861.0425,
+      "uuid": "619ea25a-af45-43b0-9bb5-0a3d714fbb0a"
+    },
+    "bundles/stage/models/pagoda.glb": {
+      "time": 1798117444901.6892,
+      "uuid": "c8a71ebc-5e7a-4631-8ea5-19fd5cf0c355"
+    },
+    "bundles/stage/models/parcel.glb": {
+      "time": 1798117444874.7908,
+      "uuid": "15a4218b-a730-4b81-9b62-1792b0fc0885"
+    },
+    "bundles/stage/models/parkbench.glb": {
+      "time": 1798117444893.763,
+      "uuid": "d8e45bfd-64e4-4203-afc0-2d024e2271eb"
+    },
+    "bundles/stage/models/peanut.glb": {
+      "time": 1798117444854.6233,
+      "uuid": "97fa1369-88e7-48e3-8ca9-e4c82cafc676"
+    },
+    "bundles/stage/models/phone.glb": {
+      "time": 1798117444864.226,
+      "uuid": "f3cdba11-75c6-49fb-a675-ef6d6ea2a3a3"
+    },
+    "bundles/stage/models/pine.glb": {
+      "time": 1798117444891.1252,
+      "uuid": "f3642223-cde4-47ef-9f1a-393a1579e693"
+    },
+    "bundles/stage/models/pistachio.glb": {
+      "time": 1798117444855.6892,
+      "uuid": "c097166b-8c91-45c0-98ea-1ab4d681e0ba"
+    },
+    "bundles/stage/models/plumtree.glb": {
+      "time": 1798117444885.3008,
+      "uuid": "49de5aea-9a34-4816-95e5-fe13eba81ef8"
+    },
+    "bundles/stage/models/remote.glb": {
+      "time": 1798117444864.5474,
+      "uuid": "43dcc764-4ede-4df2-81b1-dd5752008226"
+    },
+    "bundles/stage/models/rocket.glb": {
+      "time": 1798117444871.545,
+      "uuid": "1d9976ab-7c7a-43de-8957-f2280bb68f16"
+    },
+    "bundles/stage/models/sausage.glb": {
+      "time": 1798117444879.2217,
+      "uuid": "8a6945f4-8a40-48d3-983c-f4158ea82c4c"
+    },
+    "bundles/stage/models/scooter.glb": {
+      "time": 1798117444878.6086,
+      "uuid": "45cf7737-bfa7-471c-acc0-2f5ba752c172"
+    },
+    "bundles/stage/models/seed.glb": {
+      "time": 1798117444854.0784,
+      "uuid": "5aba7665-cd76-4c26-b417-202f9f863449"
+    },
+    "bundles/stage/models/sheep_cloud.glb": {
+      "time": 1798117444907.591,
+      "uuid": "b783b48f-4e33-4f33-941f-2930bd3c6acf"
+    },
+    "bundles/stage/models/sheep_cotton.glb": {
+      "time": 1798117444886.178,
+      "uuid": "7ca6bebe-12aa-4993-9ef9-54992b1d8ce5"
+    },
+    "bundles/stage/models/sheep_dance.glb": {
+      "time": 1798117444898.9387,
+      "uuid": "daa9bab2-5cee-41df-ab6e-10bc647912f6"
+    },
+    "bundles/stage/models/sheep_dumpling.glb": {
+      "time": 1798117444870.158,
+      "uuid": "59261588-3b0d-43f0-a401-1ff15bb02bc1"
+    },
+    "bundles/stage/models/sheep_hill.glb": {
+      "time": 1798117444908.0583,
+      "uuid": "5005a7a0-a087-47b9-8028-957bcc87372f"
+    },
+    "bundles/stage/models/sheep_lamp.glb": {
+      "time": 1798117444899.2915,
+      "uuid": "4d35f96a-4ef2-464b-87de-127f00eac92b"
+    },
+    "bundles/stage/models/sheep_lantern.glb": {
+      "time": 1798117444885.898,
+      "uuid": "62f29578-1293-4176-970e-bb51bd570978"
+    },
+    "bundles/stage/models/sheep_orange.glb": {
+      "time": 1798117444870.4546,
+      "uuid": "ecd8a41a-33d2-49e9-b0b7-9fdbb8b495a3"
+    },
+    "bundles/stage/models/sheep_snow.glb": {
+      "time": 1798117444885.5938,
+      "uuid": "1f3435a9-c218-49fe-bd7c-4344469f659b"
+    },
+    "bundles/stage/models/sheep_stone.glb": {
+      "time": 1798117444898.4424,
+      "uuid": "b10023d2-c977-4d6e-92b4-297dc018daec"
+    },
+    "bundles/stage/models/sheep_tangyuan.glb": {
+      "time": 1798117444869.8452,
+      "uuid": "e2a1261d-e51d-438e-9b42-1b07f7f2a0a1"
+    },
+    "bundles/stage/models/shop.glb": {
+      "time": 1798117444897.5813,
+      "uuid": "1b6cbd95-9a7e-4438-b207-1d8b5ed39947"
+    },
+    "bundles/stage/models/slipper.glb": {
+      "time": 1798117444872.7964,
+      "uuid": "d2134cad-99e6-4f57-afe4-132955b58de3"
+    },
+    "bundles/stage/models/snackbox.glb": {
+      "time": 1798117444869.244,
+      "uuid": "a3dc98b9-c4f7-4a92-b000-bd735ff479d0"
+    },
+    "bundles/stage/models/snowman.glb": {
+      "time": 1798117444876.3083,
+      "uuid": "79529f87-1fbf-4599-8197-fc143810ce51"
+    },
+    "bundles/stage/models/soda.glb": {
+      "time": 1798117444864.9797,
+      "uuid": "396178a2-e56f-4353-9831-1cfb87d00160"
+    },
+    "bundles/stage/models/speaker.glb": {
+      "time": 1798117444879.7815,
+      "uuid": "e6c3ad1d-7344-4ddc-9d70-28765a67e3fb"
+    },
+    "bundles/stage/models/spoon.glb": {
+      "time": 1798117444863.4539,
+      "uuid": "7a733390-dfc8-4e0d-923a-975a8a70b00b"
+    },
+    "bundles/stage/models/springroll.glb": {
+      "time": 1798117444861.8457,
+      "uuid": "39c947b5-7ac7-4a15-ae1b-5fd9e7e9f59f"
+    },
+    "bundles/stage/models/stage.glb": {
+      "time": 1798117444896.9626,
+      "uuid": "fb11c883-c81c-4f54-8fe6-b5a40da150fc"
+    },
+    "bundles/stage/models/stall_food.glb": {
+      "time": 1798117444886.6023,
+      "uuid": "fa281488-3ef9-4734-b87d-8697d03477ab"
+    },
+    "bundles/stage/models/stall_goods.glb": {
+      "time": 1798117444887.1885,
+      "uuid": "0b573f06-8a11-4e7c-aecc-2f66a9ef2899"
+    },
+    "bundles/stage/models/stall_lantern.glb": {
+      "time": 1798117444888.0498,
+      "uuid": "503667e2-4d9a-45c8-a1e7-e221691ade1c"
+    },
+    "bundles/stage/models/stonelion.glb": {
+      "time": 1798117444891.765,
+      "uuid": "ca441860-31f7-490b-8201-57ca07c4e1c3"
+    },
+    "bundles/stage/models/stool.glb": {
+      "time": 1798117444872.3025,
+      "uuid": "3db601cf-d98f-4e99-b2a9-dc0cfab19faf"
+    },
+    "bundles/stage/models/suitcase.glb": {
+      "time": 1798117444875.0632,
+      "uuid": "6917b834-4bfe-4e37-922a-bb62ce734a88"
+    },
+    "bundles/stage/models/table.glb": {
+      "time": 1798117444884.2559,
+      "uuid": "4c9df4ce-1ca2-4bec-95d6-8af5b3cdfe46"
+    },
+    "bundles/stage/models/tanghulu.glb": {
+      "time": 1798117444863.9226,
+      "uuid": "2da629c0-d929-4e45-bebe-8abe47c07f74"
+    },
+    "bundles/stage/models/tangyuan.glb": {
+      "time": 1798117444860.1326,
+      "uuid": "38af31d6-fae0-48d0-8b3b-5f0d11fa814d"
+    },
+    "bundles/stage/models/teacup.glb": {
+      "time": 1798117444862.6243,
+      "uuid": "bb8e182d-e3a2-409b-8c6a-a3e7d0dda0ce"
+    },
+    "bundles/stage/models/teapot.glb": {
+      "time": 1798117444865.8271,
+      "uuid": "abb0cd24-ad1b-46c8-aea6-9f7091af3836"
+    },
+    "bundles/stage/models/temple.glb": {
+      "time": 1798117444902.7612,
+      "uuid": "8226fb9e-a885-4a3c-a62f-04fd12fecf96"
+    },
+    "bundles/stage/models/thermos.glb": {
+      "time": 1798117444873.076,
+      "uuid": "d20cc9ba-b1ee-41ba-8514-159e411d5453"
+    },
+    "bundles/stage/models/train.glb": {
+      "time": 1798117444903.8853,
+      "uuid": "79434ff5-e0af-4026-98bc-5407c86dac76"
+    },
+    "bundles/stage/models/trike.glb": {
+      "time": 1798117444893.0967,
+      "uuid": "9c335204-1591-4b5e-9d31-45714eca7813"
+    },
+    "bundles/stage/models/tv.glb": {
+      "time": 1798117444879.4736,
+      "uuid": "fcef0014-38d8-4a8b-8fad-4bece9ad7576"
+    },
+    "bundles/stage/models/tvtower.glb": {
+      "time": 1798117444903.5537,
+      "uuid": "e0871c34-0f47-439e-b574-4ad5dfb2cfca"
+    },
+    "bundles/stage/models/uncle.glb": {
+      "time": 1798117444882.0867,
+      "uuid": "0c25457a-bb61-4b0f-a218-1ca845aeb688"
+    },
+    "bundles/stage/models/van.glb": {
+      "time": 1798117444892.6152,
+      "uuid": "3042963b-f93a-49b9-83bc-880a3cc61f94"
+    },
+    "bundles/stage/models/vendor.glb": {
+      "time": 1798117444889.1023,
+      "uuid": "2d6b99ac-0ce2-4112-aea2-1a77c7b49393"
+    },
+    "bundles/stage/models/wall.glb": {
+      "time": 1798117444883.6787,
+      "uuid": "9ee68130-54a5-421f-a0a4-e59aa52bcadc"
+    },
+    "bundles/stage/models/walnut.glb": {
+      "time": 1798117444856.1304,
+      "uuid": "9a3cb17b-a915-427f-bd71-2bc87a7839e3"
+    },
+    "bundles/stage/models/watertower.glb": {
+      "time": 1798117444904.8547,
+      "uuid": "dcf7886c-ffc1-4f3e-a29c-11a539999372"
+    },
+    "bundles/stage/models/winecup.glb": {
+      "time": 1798117444862.213,
+      "uuid": "be87ebb4-6266-4d1a-a499-d1d5bb545a21"
+    },
+    "bundles/stage/models/woodpile.glb": {
+      "time": 1798117444883.3586,
+      "uuid": "420770e0-64d7-496f-888a-2948b9fbe4b5"
+    },
+    "bundles/stage/textures/brick.jpg": {
+      "time": 1798117444919.2673,
+      "uuid": "ea6a40fa-143d-4c8d-9d37-0f588313c2d2"
+    },
+    "bundles/stage/textures/cloth.jpg": {
+      "time": 1798117444918.2769,
+      "uuid": "6380dd6f-21da-498b-9531-bed6d7c2dd69"
+    },
+    "bundles/stage/textures/slab.jpg": {
+      "time": 1798117444919.8188,
+      "uuid": "16855070-0630-4c6f-8d16-ef307196e760"
+    },
+    "bundles/stage/textures/snow.jpg": {
+      "time": 1798117444918.6711,
+      "uuid": "8fb42e14-40d3-49d8-8cbf-b5f822b296e2"
+    },
+    "bundles/stage/textures/tex0.jpg": {
+      "time": 1798118413941.0447,
+      "uuid": "0827764e-571d-4907-ab8d-612fabea2fb8"
+    },
+    "bundles/stage/textures/tex1.jpg": {
+      "time": 1798118414073.0461,
+      "uuid": "1ca17e52-48fe-4e88-8627-62f8d3a28bc7"
+    },
+    "bundles/stage/textures/tex2.jpg": {
+      "time": 1798118414137.6438,
+      "uuid": "e82ea136-ebcb-4ee5-9703-a3e675a6231f"
+    },
+    "bundles/stage/textures/wool.jpg": {
+      "time": 1798117444920.242,
+      "uuid": "7182074f-7026-467f-8863-2f787981cc18"
+    },
+    "bundles/music/m_city.mp3.meta": {
+      "time": 1798117672467.974
+    },
+    "bundles/music/m_table.mp3.meta": {
+      "time": 1798117672468.6243
+    },
+    "bundles/music/m_title.mp3.meta": {
+      "time": 1798117672468.8953
+    },
+    "bundles/music/m_finale.mp3.meta": {
+      "time": 1798117672474.7412
+    },
+    "bundles/music/m_street.mp3.meta": {
+      "time": 1798117672475.042
+    },
+    "bundles/stage/props_meta.json.meta": {
+      "time": 1798117672487.4731
+    },
+    "bundles/music/m_yard.mp3.meta": {
+      "time": 1798117672491.4265
+    },
+    "bundles/ui/icons.webp.meta": {
+      "time": 1798117672492.756
+    },
+    "bundles/ui/logo.png.meta": {
+      "time": 1798117672493.5254
+    },
+    "bundles/ui/ui_art.png.meta": {
+      "time": 1798117672494.5142
+    },
+    "bundles/ui/ui_emb.png.meta": {
+      "time": 1798117672518.147
+    },
+    "bundles/ui/ui_wool.jpg.meta": {
+      "time": 1798117672526.7864
+    },
+    "bundles/stage/models/apartment.glb.meta": {
+      "time": 1798117672528.9172
+    },
+    "bundles/stage/models/apple.glb.meta": {
+      "time": 1798117672534.5706
+    },
+    "bundles/ui/ui_yarn.png.meta": {
+      "time": 1798117672535.28
+    },
+    "bundles/stage/models/arch.glb.meta": {
+      "time": 1798117672541.6975
+    },
+    "bundles/stage/models/auntie.glb.meta": {
+      "time": 1798117672546.405
+    },
+    "bundles/stage/models/babaofan.glb.meta": {
+      "time": 1798117672548.4258
+    },
+    "bundles/stage/models/baijiu.glb.meta": {
+      "time": 1798117672552.5447
+    },
+    "bundles/stage/models/basin.glb.meta": {
+      "time": 1798117672554.853
+    },
+    "bundles/stage/models/bench.glb.meta": {
+      "time": 1798117672562.0342
+    },
+    "bundles/stage/models/bike.glb.meta": {
+      "time": 1798117672569.9375
+    },
+    "bundles/stage/models/billboard.glb.meta": {
+      "time": 1798117672571.504
+    },
+    "bundles/stage/models/boat.glb.meta": {
+      "time": 1798117672572.3093
+    },
+    "bundles/stage/models/bowl.glb.meta": {
+      "time": 1798117672577.3066
+    },
+    "bundles/stage/models/bridge.glb.meta": {
+      "time": 1798117672582.294
+    },
+    "bundles/stage/models/broom.glb.meta": {
+      "time": 1798117672588.7659
+    },
+    "bundles/stage/models/bus.glb.meta": {
+      "time": 1798117672589.1582
+    },
+    "bundles/stage/models/cabbage.glb.meta": {
+      "time": 1798117672591.3528
+    },
+    "bundles/stage/models/cake.glb.meta": {
+      "time": 1798117672595.7073
+    },
+    "bundles/stage/models/candle.glb.meta": {
+      "time": 1798117672601.5344
+    },
+    "bundles/stage/models/candy_blue.glb.meta": {
+      "time": 1798117672607.6377
+    },
+    "bundles/stage/models/candy_red.glb.meta": {
+      "time": 1798117672608.704
+    },
+    "bundles/stage/models/car.glb.meta": {
+      "time": 1798117672609.8574
+    },
+    "bundles/stage/models/card.glb.meta": {
+      "time": 1798117672622.004
+    },
+    "bundles/stage/models/cat.glb.meta": {
+      "time": 1798117672623.4521
+    },
+    "bundles/stage/models/chicken.glb.meta": {
+      "time": 1798117672634.0527
+    },
+    "bundles/stage/models/chopstick.glb.meta": {
+      "time": 1798117672634.7417
+    },
+    "bundles/stage/models/citygate.glb.meta": {
+      "time": 1798117672635.438
+    },
+    "bundles/stage/models/citywall.glb.meta": {
+      "time": 1798117672639.278
+    },
+    "bundles/stage/models/coder.glb.meta": {
+      "time": 1798117672643.5322
+    },
+    "bundles/stage/models/couplet.glb.meta": {
+      "time": 1798117672651.2432
+    },
+    "bundles/stage/models/crab.glb.meta": {
+      "time": 1798117672654.2952
+    },
+    "bundles/stage/models/coin.glb.meta": {
+      "time": 1798117672656.0056
+    },
+    "bundles/stage/models/cracker.glb.meta": {
+      "time": 1798117672662.7217
+    },
+    "bundles/stage/models/crackers.glb.meta": {
+      "time": 1798117672666.1143
+    },
+    "bundles/stage/models/dice.glb.meta": {
+      "time": 1798117672677.5464
+    },
+    "bundles/stage/models/dog.glb.meta": {
+      "time": 1798117672678.5554
+    },
+    "bundles/stage/models/drum.glb.meta": {
+      "time": 1798117672679.5015
+    },
+    "bundles/stage/models/drumtower.glb.meta": {
+      "time": 1798117672693.583
+    },
+    "bundles/stage/models/dumpling.glb.meta": {
+      "time": 1798117672694.5076
+    },
+    "bundles/stage/models/dumplings.glb.meta": {
+      "time": 1798117672707.4602
+    },
+    "bundles/stage/models/erti.glb.meta": {
+      "time": 1798117672707.9316
+    },
+    "bundles/stage/models/ferris.glb.meta": {
+      "time": 1798117672709.104
+    },
+    "bundles/stage/models/fish.glb.meta": {
+      "time": 1798117672716.2883
+    },
+    "bundles/stage/models/fruitbasket.glb.meta": {
+      "time": 1798117672718.3396
+    },
+    "bundles/stage/models/fu.glb.meta": {
+      "time": 1798117672728.5273
+    },
+    "bundles/stage/models/gate.glb.meta": {
+      "time": 1798117672728.8923
+    },
+    "bundles/stage/models/giftbox.glb.meta": {
+      "time": 1798117672737.6562
+    },
+    "bundles/stage/models/glasses.glb.meta": {
+      "time": 1798117672739.4927
+    },
+    "bundles/stage/models/grandma.glb.meta": {
+      "time": 1798117672743.6997
+    },
+    "bundles/stage/models/grove.glb.meta": {
+      "time": 1798117672751.0483
+    },
+    "bundles/stage/models/grandpa.glb.meta": {
+      "time": 1798117672752.579
+    },
+    "bundles/stage/models/hawstand.glb.meta": {
+      "time": 1798117672755.2603
+    },
+    "bundles/stage/models/hen.glb.meta": {
+      "time": 1798117672761.5596
+    },
+    "bundles/stage/models/hill.glb.meta": {
+      "time": 1798117672766.9792
+    },
+    "bundles/stage/models/hongbao.glb.meta": {
+      "time": 1798117672777.173
+    },
+    "bundles/stage/models/hotpot.glb.meta": {
+      "time": 1798117672777.9517
+    },
+    "bundles/stage/models/house.glb.meta": {
+      "time": 1798117672779.524
+    },
+    "bundles/stage/models/house2.glb.meta": {
+      "time": 1798117672785.664
+    },
+    "bundles/stage/models/jar.glb.meta": {
+      "time": 1798117672848.5193
+    },
+    "bundles/stage/models/jujube.glb.meta": {
+      "time": 1798117672859.0193
+    },
+    "bundles/stage/models/kid.glb.meta": {
+      "time": 1798117672860.9624
+    },
+    "bundles/stage/models/kumquat.glb.meta": {
+      "time": 1798117672865.9502
+    },
+    "bundles/stage/models/lambroll.glb.meta": {
+      "time": 1798117672870.4656
+    },
+    "bundles/stage/models/lamp_dragon.glb.meta": {
+      "time": 1798117672881.4434
+    },
+    "bundles/stage/models/lamp_fish.glb.meta": {
+      "time": 1798117672885.9424
+    },
+    "bundles/stage/models/lamp_horse.glb.meta": {
+      "time": 1798117672887.4785
+    },
+    "bundles/stage/models/lamp_rabbit.glb.meta": {
+      "time": 1798117672892.827
+    },
+    "bundles/stage/models/lamppost.glb.meta": {
+      "time": 1798117672893.6833
+    },
+    "bundles/stage/models/lantern.glb.meta": {
+      "time": 1798117672899.4954
+    },
+    "bundles/stage/models/lion.glb.meta": {
+      "time": 1798117672904.5552
+    },
+    "bundles/stage/models/loco.glb.meta": {
+      "time": 1798117672905.8936
+    },
+    "bundles/stage/models/mahjong_fa.glb.meta": {
+      "time": 1798117672906.73
+    },
+    "bundles/stage/models/mahjong_yang.glb.meta": {
+      "time": 1798117672908.3423
+    },
+    "bundles/stage/models/mahjong_zhong.glb.meta": {
+      "time": 1798117672920.9216
+    },
+    "bundles/stage/models/milkbox.glb.meta": {
+      "time": 1798117672925.1467
+    },
+    "bundles/stage/models/millstone.glb.meta": {
+      "time": 1798117672926.5295
+    },
+    "bundles/stage/models/nian.glb.meta": {
+      "time": 1798117672927.3865
+    },
+    "bundles/stage/models/oldblock.glb.meta": {
+      "time": 1798117672932.1785
+    },
+    "bundles/stage/models/orange.glb.meta": {
+      "time": 1798117672936.7
+    },
+    "bundles/stage/models/pagoda.glb.meta": {
+      "time": 1798117672940.5796
+    },
+    "bundles/stage/models/parcel.glb.meta": {
+      "time": 1798117672942.2305
+    },
+    "bundles/stage/models/parkbench.glb.meta": {
+      "time": 1798117672942.58
+    },
+    "bundles/stage/models/peanut.glb.meta": {
+      "time": 1798117672947.127
+    },
+    "bundles/stage/models/phone.glb.meta": {
+      "time": 1798117672955.47
+    },
+    "bundles/stage/models/pine.glb.meta": {
+      "time": 1798117672959.7312
+    },
+    "bundles/stage/models/pistachio.glb.meta": {
+      "time": 1798117672961.1597
+    },
+    "bundles/stage/models/plumtree.glb.meta": {
+      "time": 1798117672961.8691
+    },
+    "bundles/stage/models/remote.glb.meta": {
+      "time": 1798117672965.094
+    },
+    "bundles/stage/models/rocket.glb.meta": {
+      "time": 1798117672973.4302
+    },
+    "bundles/stage/models/sausage.glb.meta": {
+      "time": 1798117672978.7908
+    },
+    "bundles/stage/models/scooter.glb.meta": {
+      "time": 1798117672980.2622
+    },
+    "bundles/stage/models/seed.glb.meta": {
+      "time": 1798117672980.9417
+    },
+    "bundles/stage/models/sheep_cloud.glb.meta": {
+      "time": 1798117672985.1675
+    },
+    "bundles/stage/models/sheep_cotton.glb.meta": {
+      "time": 1798117672994.646
+    },
+    "bundles/stage/models/sheep_dance.glb.meta": {
+      "time": 1798117673001.2344
+    },
+    "bundles/stage/models/sheep_dumpling.glb.meta": {
+      "time": 1798117673002.8284
+    },
+    "bundles/stage/models/sheep_hill.glb.meta": {
+      "time": 1798117673003.1465
+    },
+    "bundles/stage/models/sheep_lamp.glb.meta": {
+      "time": 1798117673007.0254
+    },
+    "bundles/stage/models/sheep_lantern.glb.meta": {
+      "time": 1798117673011.7598
+    },
+    "bundles/stage/models/sheep_orange.glb.meta": {
+      "time": 1798117673023.7214
+    },
+    "bundles/stage/models/sheep_snow.glb.meta": {
+      "time": 1798117673025.2117
+    },
+    "bundles/stage/models/sheep_stone.glb.meta": {
+      "time": 1798117673025.8481
+    },
+    "bundles/stage/models/sheep_tangyuan.glb.meta": {
+      "time": 1798117673028.1606
+    },
+    "bundles/stage/models/shop.glb.meta": {
+      "time": 1798117673032.822
+    },
+    "bundles/stage/models/slipper.glb.meta": {
+      "time": 1798117673037.8066
+    },
+    "bundles/stage/models/snackbox.glb.meta": {
+      "time": 1798117673040.0283
+    },
+    "bundles/stage/models/snowman.glb.meta": {
+      "time": 1798117673041.9087
+    },
+    "bundles/stage/models/soda.glb.meta": {
+      "time": 1798117673044.3955
+    },
+    "bundles/stage/models/speaker.glb.meta": {
+      "time": 1798117673048.6902
+    },
+    "bundles/stage/models/spoon.glb.meta": {
+      "time": 1798117673060.6423
+    },
+    "bundles/stage/models/springroll.glb.meta": {
+      "time": 1798117673061.8599
+    },
+    "bundles/stage/models/stage.glb.meta": {
+      "time": 1798117673066.2805
+    },
+    "bundles/stage/models/stall_food.glb.meta": {
+      "time": 1798117673067.6836
+    },
+    "bundles/stage/models/stall_goods.glb.meta": {
+      "time": 1798117673073.8008
+    },
+    "bundles/stage/models/stall_lantern.glb.meta": {
+      "time": 1798117673085.5718
+    },
+    "bundles/stage/models/stool.glb.meta": {
+      "time": 1798117673087.8857
+    },
+    "bundles/stage/models/stonelion.glb.meta": {
+      "time": 1798117673088.5867
+    },
+    "bundles/stage/models/suitcase.glb.meta": {
+      "time": 1798117673093.349
+    },
+    "bundles/stage/models/table.glb.meta": {
+      "time": 1798117673094.3735
+    },
+    "bundles/stage/models/tanghulu.glb.meta": {
+      "time": 1798117673104.6907
+    },
+    "bundles/stage/models/tangyuan.glb.meta": {
+      "time": 1798117673105.3015
+    },
+    "bundles/stage/models/teacup.glb.meta": {
+      "time": 1798117673106.2678
+    },
+    "bundles/stage/models/teapot.glb.meta": {
+      "time": 1798117673115.1025
+    },
+    "bundles/stage/models/temple.glb.meta": {
+      "time": 1798117673116.2112
+    },
+    "bundles/stage/models/thermos.glb.meta": {
+      "time": 1798117673123.146
+    },
+    "bundles/stage/models/train.glb.meta": {
+      "time": 1798117673123.8882
+    },
+    "bundles/stage/models/trike.glb.meta": {
+      "time": 1798117673124.7373
+    },
+    "bundles/stage/models/tv.glb.meta": {
+      "time": 1798117673136.4646
+    },
+    "bundles/stage/models/tvtower.glb.meta": {
+      "time": 1798117673138.436
+    },
+    "bundles/stage/models/van.glb.meta": {
+      "time": 1798117673142.7075
+    },
+    "bundles/stage/models/uncle.glb.meta": {
+      "time": 1798117673143.0308
+    },
+    "bundles/stage/models/vendor.glb.meta": {
+      "time": 1798117673143.9412
+    },
+    "bundles/stage/models/wall.glb.meta": {
+      "time": 1798117673150.336
+    },
+    "bundles/stage/models/walnut.glb.meta": {
+      "time": 1798117673151.0366
+    },
+    "bundles/stage/models/watertower.glb.meta": {
+      "time": 1798117673153.6482
+    },
+    "bundles/stage/models/winecup.glb.meta": {
+      "time": 1798117673154.2468
+    },
+    "bundles/stage/models/woodpile.glb.meta": {
+      "time": 1798117673154.5322
+    },
+    "bundles/stage/textures/brick.jpg.meta": {
+      "time": 1798117673157.641
+    },
+    "bundles/stage/textures/cloth.jpg.meta": {
+      "time": 1798117673158.2927
+    },
+    "bundles/stage/textures/slab.jpg.meta": {
+      "time": 1798117673160.8525
+    },
+    "bundles/stage/textures/snow.jpg.meta": {
+      "time": 1798117673161.588
+    },
+    "bundles/stage/textures/tex0.jpg.meta": {
+      "time": 1798117673162.4133
+    },
+    "bundles/stage/textures/tex2.jpg.meta": {
+      "time": 1798117673164.915
+    },
+    "bundles/stage/textures/tex1.jpg.meta": {
+      "time": 1798117673165.8677
+    },
+    "bundles/stage/textures/wool.jpg.meta": {
+      "time": 1798117673166.4568
+    },
+    "bundles/stage/textures/tex3.webp.meta": {
+      "time": 1798117673167.5715
+    },
+    "scenes/Main.scene.meta": {
+      "time": 1798117816920.8342
+    },
+    "scenes/Main.scene": {
+      "time": 1798118720930.4834,
+      "uuid": "0bb4cc9f-5137-4953-9e51-f1371d3420cb"
+    },
+    "bundles/stage/textures/tex3.jpg": {
+      "time": 1798118414229.3489,
+      "uuid": "14a892c3-bdef-482c-8daa-51bb2c8f767f"
+    },
+    "bundles/stage/textures/tex3.jpg.meta": {
+      "time": 1798118449483.0999
+    },
+    "scripts/render/GameHud.ts": {
+      "time": 1798120028370.3315,
+      "uuid": "a8d42f07-6d61-48e6-bf37-c291ba0078a7"
+    },
+    "scripts/render/GameHud.ts.meta": {
+      "time": 1798119486122.538
+    },
+    "bundles/stage/models/hero.glb": {
+      "time": 1798119333810.0874,
+      "uuid": "82fd6124-1213-40c6-8ab7-5f89bcab9866"
+    },
+    "bundles/stage/textures/hero.jpg": {
+      "time": 1798119334002.1228,
+      "uuid": "4d53087a-a0b7-4d4d-8a06-8f8eb8c9aa69"
+    },
+    "bundles/stage/models/hero.glb.meta": {
+      "time": 1798119490074.6975
+    },
+    "bundles/stage/textures/hero.jpg.meta": {
+      "time": 1798119490080.6614
+    }
+  },
+  "missing": {}
+}

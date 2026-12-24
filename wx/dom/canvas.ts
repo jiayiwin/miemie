@@ -1,6 +1,7 @@
 /** 界面里的 <canvas> 和 <img>。画布的内容放在显卡里：贴图片（布片、针脚、字模）是四边形，直接画过去；
  *  描线、填色、写字先记着，要用的时候再到公用的 2D 草稿上画一遍，传上去合起来。
  *  小游戏的 2D 画布能力各家不齐，用到的都尽量少：没有 roundRect、filter、合成模式 */
+import { platform } from '../env';
 import { image } from '../files';
 import { rgba } from './css';
 import { dirt, HTMLElement } from './dom';
@@ -28,7 +29,7 @@ export function sketch(w: number, h: number, f: (x: Real) => void): Sheet {
 /** 草稿上 (sx,sy) 起 w×h 那块，放到目标的 (x,y) */
 export function from(l: List, s: Sheet, sx: number, sy: number, w: number, h: number, x: number, y: number) { const W = way.cv, fx = W.bytes || W.mul ? MULT : PLAIN; if (W.flip && !W.bytes) l.quad(s.t!, sx, s.h - sy, w, -h, ID, x, y, w, h, WHITE, fx, 0); else l.quad(s.t!, sx, sy, w, h, ID, x, y, w, h, WHITE, fx, 0); }
 /** 大张的草稿不用了就还回去。每隔一会儿叫一次 */
-export function tidy() { clock++; for (let i = 0; i < sheets.length; i++) { const s = sheets[i]; if (s && s.w * s.h > 6e5 && clock - s.at > 2) { drop(s.t); s.c.width = s.c.height = 1; sheets[i] = null; } } }
+export function tidy() { clock++; for (let i = 0; i < sheets.length; i++) { const s = sheets[i]; if (s && s.w * s.h > (platform === 'android' ? 2e5 : 5e5) && clock - s.at > 1) { drop(s.t); s.c.width = s.c.height = 1; sheets[i] = null; } } }
 
 /* ================= 开局先量一量 ================= */
 /** 半透明的红在上、绿在下，传上去再读回来，看看这台机器是怎么个传法 */
@@ -79,7 +80,7 @@ export class CanvasEl extends HTMLElement {
   constructor() { super('canvas'); bags.register(this, this.bag); }
   get width() { return this.iw; } set width(v: number) { this.size(v, this.ih); } get height() { return this.ih; } set height(v: number) { this.size(this.iw, v); }
   /** 哪怕还是原来的数，也算擦干净重来 */
-  private size(w: number, h: number) { w = Math.max(0, Math.floor(w)) || 0; h = Math.max(0, Math.floor(h)) || 0; if (this.g) enter(); if (owner === this) { imm.reset(); owner = null; } else if (this.bag.t) pour(); if (w !== this.iw || h !== this.ih) { this.iw = w; this.ih = h; this.relay(); } this.touch(); this.blank = true; this.c?.reset(); const t = this.bag.t; if (t && (t.w !== w || t.h !== h)) { drop(t); this.bag.t = null; } }
+  private size(w: number, h: number) { w = Math.max(0, Math.floor(w)) || 0; h = Math.max(0, Math.floor(h)) || 0; if (this.g) { w = Math.min(2048, w); h = Math.min(2048, h); enter(); } if (owner === this) { imm.reset(); owner = null; } else if (this.bag.t) pour(); if (w !== this.iw || h !== this.ih) { this.iw = w; this.ih = h; this.relay(); } this.touch(); this.blank = true; this.c?.reset(); const t = this.bag.t; if (t && (t.w !== w || t.h !== h)) { drop(t); this.bag.t = null; } }
   /** 要往上画了：没有贴图就建，有旧东西就擦 */
   room(): Tex { let t = this.bag.t; if (!t) { t = this.bag.t = tex(Math.max(1, this.iw), Math.max(1, this.ih), !!this.g); target(t); wipe(); } else if (this.blank && !this.g) { target(t); wipe(); } return t; }
   /** 要用它的内容了：把欠的都画完。空的返回 null */
@@ -164,6 +165,7 @@ class Ctx {
     if (src instanceof CanvasEl && Math.abs(w * m[0]) + Math.abs(w * m[1]) < sw * 0.55 && !t.up) mips(t); this.push(); const z = fade(this.globalAlpha);
     if (this.shady) { const [X, Y, X1, Y1] = this.flat(x, y, w, h), ox = Math.floor(X), oy = Math.floor(Y), W = Math.ceil(X1) - ox, H = Math.ceil(Y1) - oy, c = rgba(this.shadowColor); pour(); const s = haze(W, H, this.shadowBlur / 2, (l, q) => l.quad(t, sx, sy, sw, sh, mul(q, shift([m[0], m[1], m[2], m[3], m[4] - ox, m[5] - oy], 0, 0)), x, y, w, h)); this.el.own(); imm.quad(s.t, 0, 0, s.w, s.h, ID, ox - s.pad + this.shadowOffsetX, oy - s.pad + this.shadowOffsetY, s.w / s.k, s.h / s.k, tint(c[0], c[1], c[2], c[3] * this.globalAlpha), FLAT); pour(); this.el.own(); }
     imm.quad(t, sx, sy, sw, sh, m, x, y, w, h, z, PLAIN, a.length > 4 ? 0.5 : 0);
+
   }
   /** 把记着的那几笔画到贴图上 */
   bake() {
@@ -181,12 +183,54 @@ const one = new List();
 /* ================= 毛毡压布机用的“第二个 WebGL” ================= */
 /** 小游戏里离屏画布不一定开得出 WebGL。这里给它一个假的，其实画在自己的一张贴图上，用的还是屏幕那个上下文。
  *  只接 src/ui/felt.ts 里 Press 用到的那些 */
-const CALL = 'createShader shaderSource compileShader getShaderParameter getShaderInfoLog createProgram attachShader bindAttribLocation linkProgram useProgram getUniformLocation createBuffer bindBuffer bufferData enableVertexAttribArray vertexAttribPointer enable disable blendFunc uniform1i uniform1f uniform2f uniform3f uniform4f createTexture activeTexture bindTexture pixelStorei generateMipmap texParameteri deleteTexture viewport scissor clearColor clear drawArrays'.split(' ');
-const NUM = 'VERTEX_SHADER FRAGMENT_SHADER COMPILE_STATUS ARRAY_BUFFER STATIC_DRAW FLOAT BLEND ONE ONE_MINUS_SRC_ALPHA TEXTURE0 TEXTURE1 TEXTURE_2D UNPACK_FLIP_Y_WEBGL UNPACK_ALIGNMENT R8 RED UNSIGNED_BYTE TEXTURE_MIN_FILTER LINEAR_MIPMAP_LINEAR LINEAR TEXTURE_MAG_FILTER TEXTURE_WRAP_S TEXTURE_WRAP_T REPEAT CLAMP_TO_EDGE R16F SCISSOR_TEST COLOR_BUFFER_BIT TRIANGLE_STRIP'.split(' ');
+const CALL = 'createShader shaderSource compileShader getShaderParameter getShaderInfoLog createProgram attachShader bindAttribLocation linkProgram useProgram getUniformLocation createBuffer bindBuffer bufferData enableVertexAttribArray vertexAttribPointer enable disable blendFunc uniform1i uniform1f uniform2f uniform3f uniform4f createTexture activeTexture bindTexture pixelStorei generateMipmap texParameteri deleteTexture viewport scissor clearColor clear drawArrays readPixels'.split(' ');
+const NUM = 'VERTEX_SHADER FRAGMENT_SHADER COMPILE_STATUS ARRAY_BUFFER STATIC_DRAW FLOAT BLEND ONE ONE_MINUS_SRC_ALPHA TEXTURE0 TEXTURE1 TEXTURE_2D UNPACK_FLIP_Y_WEBGL UNPACK_ALIGNMENT R8 RED UNSIGNED_BYTE TEXTURE_MIN_FILTER LINEAR_MIPMAP_LINEAR LINEAR TEXTURE_MAG_FILTER TEXTURE_WRAP_S TEXTURE_WRAP_T REPEAT CLAMP_TO_EDGE R16F SCISSOR_TEST COLOR_BUFFER_BIT TRIANGLE_STRIP RGBA'.split(' ');
+const f32to16 = (() => {
+  const f = new Float32Array(1), u = new Uint32Array(f.buffer);
+  return (v: number): number => {
+    f[0] = v; const x = u[0], s = (x >> 16) & 0x8000, e = ((x >> 23) & 0xff) - 112, m = x & 0x7fffff;
+    if (e <= 0) return s; if (e >= 31) return s | 0x7bff; return s | (e << 10) | (m >> 13);
+  };
+})();
 class Second {
-  private va: WebGLVertexArrayObject | null = null; private pics: unknown[] = []; [k: string]: unknown;
-  constructor(private el: CanvasEl) { const G = gl as unknown as Record<string, (...a: unknown[]) => unknown>; for (const k of NUM) this[k] = G[k]; for (const k of CALL) this[k] = (...a: unknown[]) => { this.on(); return G[k](...a); }; }
+  private va: WebGLVertexArrayObject | null = null; private pics: unknown[] = []; private vp: [number, number, number, number] = [0, 0, 1, 1]; private checked = false; [k: string]: unknown;
+  constructor(private el: CanvasEl) {
+    const G = gl as unknown as Record<string, (...a: unknown[]) => unknown>; for (const k of NUM) this[k] = G[k];
+    for (const k of CALL) this[k] = (...a: unknown[]) => {
+      this.on();
+      if (k === 'viewport') this.vp = [a[0] as number, a[1] as number, a[2] as number, a[3] as number];
+      // 注意：微信小游戏原生 WebGL 绑定方法必须带 this = gl 调用，不能 G[k](...a) 脱绑调用
+      const r = G[k].apply(gl, a);
+
+      return r;
+    };
+  }
   private on() { if (!this.va) { enter(); this.va = gl.createVertexArray(); } lend(this, this.el.room(), this.va); }
-  /** 图片要换成微信的真图；单通道的一律按四通道传，iPhone 的高性能+模式只认这个 */
-  texImage2D(...a: unknown[]) { const g = gl, s = a[a.length - 1]; this.on(); if (a.length === 6) { const p = (s as ImgEl).from as Pic | null, r = p?.real; if (r) { this.pics.push(r); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, r as TexImageSource); } else g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255])); } else (g.texImage2D as (...a: unknown[]) => void)(...a); }
+  /** 图片要换成微信的真图；单通道的按平台兼容性转换：RGBA8 / R16F+HALF_FLOAT（避免安卓 GLES3 不认 R8 或 R16F+FLOAT 导致贴图上传失败） */
+  private texErr = 0;
+  texImage2D(...a: unknown[]) {
+    const g = gl, s = a[a.length - 1]; this.on();
+    if (a.length === 6) { const p = (s as ImgEl).from as Pic | null, r = p?.real; if (r) { this.pics.push(r); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, r as TexImageSource); } else g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255])); return; }
+    if (a.length === 9 && a[2] === g.R8 && a[6] === g.RED && a[7] === g.UNSIGNED_BYTE && s instanceof Uint8Array) {
+      const n = (a[3] as number) * (a[4] as number), d = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = s[i]; d[i * 4 + 3] = 255; }
+      g.texImage2D(a[0] as number, a[1] as number, g.RGBA8, a[3] as number, a[4] as number, 0, g.RGBA, g.UNSIGNED_BYTE, d); return;
+    }
+    if (a.length === 9 && a[2] === g.R16F && a[6] === g.RED && a[7] === g.FLOAT && s instanceof Float32Array) {
+      while (g.getError()) { /* 清掉旧账 */ }
+      g.pixelStorei(g.UNPACK_ALIGNMENT, 4);
+      const n = s.length, h = new Uint16Array(n * 4);
+      for (let i = 0; i < n; i++) { const v = f32to16(s[i]); h[i * 4] = v; h[i * 4 + 3] = 0x3c00; }
+      g.texImage2D(a[0] as number, a[1] as number, g.RGBA16F, a[3] as number, a[4] as number, 0, g.RGBA, g.HALF_FLOAT, h);
+      const err = g.getError();
+      if (err) {
+        const f4 = new Float32Array(n * 4);
+        for (let i = 0; i < n; i++) { f4[i * 4] = s[i]; f4[i * 4 + 3] = 1; }
+        g.texImage2D(a[0] as number, a[1] as number, g.RGBA32F, a[3] as number, a[4] as number, 0, g.RGBA, g.FLOAT, f4);
+        const err2 = g.getError();
+        if (err2 && this.texErr < 3) { this.texErr++; console.warn('[wx-press-tex]', err, err2, a[3], a[4]); }
+      }
+      return;
+    }
+    (g.texImage2D as (...a: unknown[]) => void).apply(g, a);
+  }
 }

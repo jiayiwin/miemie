@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "40185987-95d8-4c03-8406-cac2fc32dbd3",
+  "files": [],
+  "subMetas": {
+    "f8e4a": {
+      "importer": "gltf-mesh",
+      "uuid": "40185987-95d8-4c03-8406-cac2fc32dbd3@f8e4a",
+      "displayName": "",
+      "id": "f8e4a",
+      "name": "lantern.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 300
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9adbf": {
+      "importer": "gltf-scene",
+      "uuid": "40185987-95d8-4c03-8406-cac2fc32dbd3@9adbf",
+      "displayName": "",
+      "id": "9adbf",
+      "name": "lantern.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "40185987-95d8-4c03-8406-cac2fc32dbd3@f8e4a"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "40185987-95d8-4c03-8406-cac2fc32dbd3@9adbf"
+      ]
+    }
+  }
+}

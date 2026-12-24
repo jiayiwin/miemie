@@ -1,0 +1,3332 @@
+{
+  "5ed04ad7-125a-4ab8-a996-9927974c63b3": {
+    "url": "db://assets/bundles",
+    "value": {},
+    "versionCode": 1
+  },
+  "1bb5eee0-bef7-4023-8678-2dd7d29fc9c8": {
+    "url": "db://assets/scenes",
+    "value": {},
+    "versionCode": 1
+  },
+  "b9b75abd-78d8-44c3-8044-593213c9de7f": {
+    "url": "db://assets/scripts",
+    "value": {},
+    "versionCode": 1
+  },
+  "f165a82e-2774-4a62-9e0b-cdb050aa520a": {
+    "url": "db://assets/bundles/music",
+    "value": {},
+    "versionCode": 1
+  },
+  "c4b94d74-15d7-4d2d-8fba-005a60e40f84": {
+    "url": "db://assets/bundles/stage",
+    "value": {},
+    "versionCode": 1
+  },
+  "f33498b4-4c09-4a83-a150-bc91b96be965": {
+    "url": "db://assets/bundles/ui",
+    "value": {},
+    "versionCode": 1
+  },
+  "d85fb605-06ec-40de-a0dc-ff11b6aed6d2": {
+    "url": "db://assets/scripts/core",
+    "value": {},
+    "versionCode": 1
+  },
+  "71189c5f-322e-4e37-93f6-2e622de7a6aa": {
+    "url": "db://assets/scripts/game",
+    "value": {},
+    "versionCode": 1
+  },
+  "2c7d271b-4ec5-481e-8b87-4123a9f44bee": {
+    "url": "db://assets/scripts/level",
+    "value": {},
+    "versionCode": 1
+  },
+  "3cc6b8d5-8a8d-4429-80d9-c1495d17c20f": {
+    "url": "db://assets/scripts/render",
+    "value": {},
+    "versionCode": 1
+  },
+  "f2302d21-1581-4dec-97e1-23bcfae396ef": {
+    "url": "db://assets/scripts/ui",
+    "value": {},
+    "versionCode": 1
+  },
+  "7ad074b2-1bbf-48d8-92ea-0adee044e051": {
+    "url": "db://assets/bundles/stage/models",
+    "value": {},
+    "versionCode": 1
+  },
+  "14815277-5e12-49af-b216-9a1731c2e17b": {
+    "url": "db://assets/bundles/stage/textures",
+    "value": {},
+    "versionCode": 1
+  },
+  "483bbd61-1731-4d3e-82e3-c7754723d496": {
+    "url": "db://assets/scripts/core/TouchStick.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "80858404-b64b-4da9-a0ee-53ac0604a319": {
+    "url": "db://assets/scripts/core/math.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "0b295066-6543-4ad4-a12b-0b3682b35fd2": {
+    "url": "db://assets/scripts/core/text.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "b818a0b8-04a2-4555-8c05-634d9c22db8e": {
+    "url": "db://assets/scripts/game/bot.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "557ca5de-07fc-49aa-8eb8-5a05d45e3081": {
+    "url": "db://assets/scripts/game/save.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "47420999-b245-484e-be35-35a17da4c8b4": {
+    "url": "db://assets/scripts/game/sim.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "422cf352-9ee2-4b07-bc16-0790c49353b3": {
+    "url": "db://assets/scripts/level/catalog.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "e8041170-fb32-4b07-8e6a-0e63d9f8ca9a": {
+    "url": "db://assets/scripts/level/layout.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "11ab7bb3-f267-42a7-aeee-48c188017a93": {
+    "url": "db://assets/scripts/level/world.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "05987cd2-1193-4ea6-a8b7-dd81d1fd3098": {
+    "url": "db://assets/scripts/render/GameBootstrap.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "6ed02187-cb02-4b16-8732-8691119287e9": {
+    "url": "db://assets/bundles/music/m_city.mp3",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "74e6d777-06bd-4d66-9282-0ad167f2c9f3": {
+    "url": "db://assets/bundles/music/m_finale.mp3",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "0b72358f-57a9-4023-b458-bcb5907914a7": {
+    "url": "db://assets/bundles/music/m_street.mp3",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "059c5a24-3fd9-48a5-b15d-e987966ce305": {
+    "url": "db://assets/bundles/music/m_table.mp3",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "7ccd54f5-033a-4ef9-a923-165707af75ec": {
+    "url": "db://assets/bundles/music/m_title.mp3",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "9666af47-21d9-4166-ad0b-c787c8dab729": {
+    "url": "db://assets/bundles/music/m_yard.mp3",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "179fbb3c-698a-4061-aafe-e236d902314d": {
+    "url": "db://assets/bundles/stage/props_meta.json",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "3edf8f32-7563-4ee1-bee1-0a2ec0ce89f4": {
+    "url": "db://assets/bundles/ui/icons.webp",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "8d825b34-ec6a-47b5-9791-a1c5849851a7": {
+    "url": "db://assets/bundles/ui/logo.png",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "d2494d1a-3041-4479-805f-38c9b674a8a7": {
+    "url": "db://assets/bundles/ui/ui_art.png",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "4e8a3767-87a2-42ab-ad80-3fc3938d5122": {
+    "url": "db://assets/bundles/ui/ui_emb.png",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "81d08f92-5a30-4b0c-b8a2-8621a90606ff": {
+    "url": "db://assets/bundles/ui/ui_wool.jpg",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "3edf8f32-7563-4ee1-bee1-0a2ec0ce89f4@6c48a": {
+    "url": "db://assets/bundles/ui/icons.webp@6c48a",
+    "value": {
+      "depends": [
+        "3edf8f32-7563-4ee1-bee1-0a2ec0ce89f4"
+      ]
+    },
+    "versionCode": 1
+  },
+  "a590f5ce-b749-47da-848a-2539cec0b2f4": {
+    "url": "db://assets/bundles/ui/ui_yarn.png",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "8d825b34-ec6a-47b5-9791-a1c5849851a7@6c48a": {
+    "url": "db://assets/bundles/ui/logo.png@6c48a",
+    "value": {
+      "depends": [
+        "8d825b34-ec6a-47b5-9791-a1c5849851a7"
+      ]
+    },
+    "versionCode": 1
+  },
+  "ec39fd2e-0927-4f3a-bfe8-fdbd6cc53712": {
+    "url": "db://assets/bundles/stage/models/apartment.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "d2494d1a-3041-4479-805f-38c9b674a8a7@6c48a": {
+    "url": "db://assets/bundles/ui/ui_art.png@6c48a",
+    "value": {
+      "depends": [
+        "d2494d1a-3041-4479-805f-38c9b674a8a7"
+      ]
+    },
+    "versionCode": 1
+  },
+  "a6f71fdf-afe9-4557-9e9e-bfecd6b3a69c": {
+    "url": "db://assets/bundles/stage/models/apple.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "4e8a3767-87a2-42ab-ad80-3fc3938d5122@6c48a": {
+    "url": "db://assets/bundles/ui/ui_emb.png@6c48a",
+    "value": {
+      "depends": [
+        "4e8a3767-87a2-42ab-ad80-3fc3938d5122"
+      ]
+    },
+    "versionCode": 1
+  },
+  "3a629e17-719c-4b96-9a73-c34101998fd8": {
+    "url": "db://assets/bundles/stage/models/arch.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "ec39fd2e-0927-4f3a-bfe8-fdbd6cc53712@45454": {
+    "url": "db://assets/bundles/stage/models/apartment.glb@45454",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "81d08f92-5a30-4b0c-b8a2-8621a90606ff@6c48a": {
+    "url": "db://assets/bundles/ui/ui_wool.jpg@6c48a",
+    "value": {
+      "depends": [
+        "81d08f92-5a30-4b0c-b8a2-8621a90606ff"
+      ]
+    },
+    "versionCode": 1
+  },
+  "25c89b90-00cb-4c7c-ae4e-1ce4a1740462": {
+    "url": "db://assets/bundles/stage/models/auntie.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "a6f71fdf-afe9-4557-9e9e-bfecd6b3a69c@21616": {
+    "url": "db://assets/bundles/stage/models/apple.glb@21616",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "ec39fd2e-0927-4f3a-bfe8-fdbd6cc53712@aba47": {
+    "url": "db://assets/bundles/stage/models/apartment.glb@aba47",
+    "value": {
+      "depends": [
+        "ec39fd2e-0927-4f3a-bfe8-fdbd6cc53712@45454"
+      ]
+    },
+    "versionCode": 1
+  },
+  "43a941ff-1726-4997-9222-6ef8c65f66d9": {
+    "url": "db://assets/bundles/stage/models/babaofan.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "a6f71fdf-afe9-4557-9e9e-bfecd6b3a69c@28cd4": {
+    "url": "db://assets/bundles/stage/models/apple.glb@28cd4",
+    "value": {
+      "depends": [
+        "a6f71fdf-afe9-4557-9e9e-bfecd6b3a69c@21616"
+      ]
+    },
+    "versionCode": 1
+  },
+  "031757fd-2c23-4824-96a6-945a5de07f54": {
+    "url": "db://assets/bundles/stage/models/baijiu.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "a590f5ce-b749-47da-848a-2539cec0b2f4@6c48a": {
+    "url": "db://assets/bundles/ui/ui_yarn.png@6c48a",
+    "value": {
+      "depends": [
+        "a590f5ce-b749-47da-848a-2539cec0b2f4"
+      ]
+    },
+    "versionCode": 1
+  },
+  "3a629e17-719c-4b96-9a73-c34101998fd8@18681": {
+    "url": "db://assets/bundles/stage/models/arch.glb@18681",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "585e6d57-f558-4e52-882b-d4594071fa28": {
+    "url": "db://assets/bundles/stage/models/basin.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "3a629e17-719c-4b96-9a73-c34101998fd8@4d84c": {
+    "url": "db://assets/bundles/stage/models/arch.glb@4d84c",
+    "value": {
+      "depends": [
+        "3a629e17-719c-4b96-9a73-c34101998fd8@18681"
+      ]
+    },
+    "versionCode": 1
+  },
+  "626ee32c-0e45-4aee-a887-9789930662ce": {
+    "url": "db://assets/bundles/stage/models/bench.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "25c89b90-00cb-4c7c-ae4e-1ce4a1740462@ef9c4": {
+    "url": "db://assets/bundles/stage/models/auntie.glb@ef9c4",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "43a941ff-1726-4997-9222-6ef8c65f66d9@754e4": {
+    "url": "db://assets/bundles/stage/models/babaofan.glb@754e4",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "031757fd-2c23-4824-96a6-945a5de07f54@f43a2": {
+    "url": "db://assets/bundles/stage/models/baijiu.glb@f43a2",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "25c89b90-00cb-4c7c-ae4e-1ce4a1740462@de550": {
+    "url": "db://assets/bundles/stage/models/auntie.glb@de550",
+    "value": {
+      "depends": [
+        "25c89b90-00cb-4c7c-ae4e-1ce4a1740462@ef9c4"
+      ]
+    },
+    "versionCode": 1
+  },
+  "97aab17d-0e28-4ae0-9860-cc4b84e71bc1": {
+    "url": "db://assets/bundles/stage/models/bike.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "585e6d57-f558-4e52-882b-d4594071fa28@1715a": {
+    "url": "db://assets/bundles/stage/models/basin.glb@1715a",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "43a941ff-1726-4997-9222-6ef8c65f66d9@dd008": {
+    "url": "db://assets/bundles/stage/models/babaofan.glb@dd008",
+    "value": {
+      "depends": [
+        "43a941ff-1726-4997-9222-6ef8c65f66d9@754e4"
+      ]
+    },
+    "versionCode": 1
+  },
+  "c8e800f1-97ef-421d-9ca7-f0a3f326f4e0": {
+    "url": "db://assets/bundles/stage/models/billboard.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "031757fd-2c23-4824-96a6-945a5de07f54@a5d83": {
+    "url": "db://assets/bundles/stage/models/baijiu.glb@a5d83",
+    "value": {
+      "depends": [
+        "031757fd-2c23-4824-96a6-945a5de07f54@f43a2"
+      ]
+    },
+    "versionCode": 1
+  },
+  "9de837f9-3ff6-44e7-aefa-fb61ec7f5d55": {
+    "url": "db://assets/bundles/stage/models/boat.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "626ee32c-0e45-4aee-a887-9789930662ce@afd92": {
+    "url": "db://assets/bundles/stage/models/bench.glb@afd92",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "585e6d57-f558-4e52-882b-d4594071fa28@f970d": {
+    "url": "db://assets/bundles/stage/models/basin.glb@f970d",
+    "value": {
+      "depends": [
+        "585e6d57-f558-4e52-882b-d4594071fa28@1715a"
+      ]
+    },
+    "versionCode": 1
+  },
+  "4c1a8ae5-008a-4c2e-b324-06d081ab3d0a": {
+    "url": "db://assets/bundles/stage/models/bowl.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "97aab17d-0e28-4ae0-9860-cc4b84e71bc1@43710": {
+    "url": "db://assets/bundles/stage/models/bike.glb@43710",
+    "value": {
+      "depends": [
+        "97aab17d-0e28-4ae0-9860-cc4b84e71bc1@a0d4f"
+      ]
+    },
+    "versionCode": 1
+  },
+  "626ee32c-0e45-4aee-a887-9789930662ce@507ff": {
+    "url": "db://assets/bundles/stage/models/bench.glb@507ff",
+    "value": {
+      "depends": [
+        "626ee32c-0e45-4aee-a887-9789930662ce@afd92"
+      ]
+    },
+    "versionCode": 1
+  },
+  "a1cfa47a-f60e-413a-816b-b136d14382e6": {
+    "url": "db://assets/bundles/stage/models/bridge.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "c8e800f1-97ef-421d-9ca7-f0a3f326f4e0@e40b3": {
+    "url": "db://assets/bundles/stage/models/billboard.glb@e40b3",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "9de837f9-3ff6-44e7-aefa-fb61ec7f5d55@fb037": {
+    "url": "db://assets/bundles/stage/models/boat.glb@fb037",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "97aab17d-0e28-4ae0-9860-cc4b84e71bc1@a0d4f": {
+    "url": "db://assets/bundles/stage/models/bike.glb@a0d4f",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "056992fb-2e4b-4201-a371-47e65b5b4cd6": {
+    "url": "db://assets/bundles/stage/models/broom.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "4c1a8ae5-008a-4c2e-b324-06d081ab3d0a@1354f": {
+    "url": "db://assets/bundles/stage/models/bowl.glb@1354f",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "c8e800f1-97ef-421d-9ca7-f0a3f326f4e0@b3e34": {
+    "url": "db://assets/bundles/stage/models/billboard.glb@b3e34",
+    "value": {
+      "depends": [
+        "c8e800f1-97ef-421d-9ca7-f0a3f326f4e0@e40b3"
+      ]
+    },
+    "versionCode": 1
+  },
+  "84a2e622-c320-40ee-84c5-3ba6ef0a9462": {
+    "url": "db://assets/bundles/stage/models/bus.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "9de837f9-3ff6-44e7-aefa-fb61ec7f5d55@8e067": {
+    "url": "db://assets/bundles/stage/models/boat.glb@8e067",
+    "value": {
+      "depends": [
+        "9de837f9-3ff6-44e7-aefa-fb61ec7f5d55@fb037"
+      ]
+    },
+    "versionCode": 1
+  },
+  "0839d3f4-6c2b-4392-8a1e-19b169baab20": {
+    "url": "db://assets/bundles/stage/models/cabbage.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "4c1a8ae5-008a-4c2e-b324-06d081ab3d0a@bb3a8": {
+    "url": "db://assets/bundles/stage/models/bowl.glb@bb3a8",
+    "value": {
+      "depends": [
+        "4c1a8ae5-008a-4c2e-b324-06d081ab3d0a@1354f"
+      ]
+    },
+    "versionCode": 1
+  },
+  "a1cfa47a-f60e-413a-816b-b136d14382e6@2599c": {
+    "url": "db://assets/bundles/stage/models/bridge.glb@2599c",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "c7f576cf-798c-4925-946a-fb03b75a79f6": {
+    "url": "db://assets/bundles/stage/models/cake.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "a1cfa47a-f60e-413a-816b-b136d14382e6@c8923": {
+    "url": "db://assets/bundles/stage/models/bridge.glb@c8923",
+    "value": {
+      "depends": [
+        "a1cfa47a-f60e-413a-816b-b136d14382e6@2599c"
+      ]
+    },
+    "versionCode": 1
+  },
+  "472e6a5a-d0bf-48c6-849b-0e603ee1f0dd": {
+    "url": "db://assets/bundles/stage/models/candle.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "056992fb-2e4b-4201-a371-47e65b5b4cd6@982c5": {
+    "url": "db://assets/bundles/stage/models/broom.glb@982c5",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "84a2e622-c320-40ee-84c5-3ba6ef0a9462@e50ed": {
+    "url": "db://assets/bundles/stage/models/bus.glb@e50ed",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "0839d3f4-6c2b-4392-8a1e-19b169baab20@1f905": {
+    "url": "db://assets/bundles/stage/models/cabbage.glb@1f905",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "056992fb-2e4b-4201-a371-47e65b5b4cd6@fadd6": {
+    "url": "db://assets/bundles/stage/models/broom.glb@fadd6",
+    "value": {
+      "depends": [
+        "056992fb-2e4b-4201-a371-47e65b5b4cd6@982c5"
+      ]
+    },
+    "versionCode": 1
+  },
+  "84a2e622-c320-40ee-84c5-3ba6ef0a9462@d3cbc": {
+    "url": "db://assets/bundles/stage/models/bus.glb@d3cbc",
+    "value": {
+      "depends": [
+        "84a2e622-c320-40ee-84c5-3ba6ef0a9462@e50ed"
+      ]
+    },
+    "versionCode": 1
+  },
+  "ac1c3e42-8bf6-43e0-8a94-8c66c348955e": {
+    "url": "db://assets/bundles/stage/models/candy_blue.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "3d647cd7-c5d8-46bf-b425-0914ea1c74ce": {
+    "url": "db://assets/bundles/stage/models/candy_red.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "c7f576cf-798c-4925-946a-fb03b75a79f6@201d2": {
+    "url": "db://assets/bundles/stage/models/cake.glb@201d2",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "0839d3f4-6c2b-4392-8a1e-19b169baab20@ad5e1": {
+    "url": "db://assets/bundles/stage/models/cabbage.glb@ad5e1",
+    "value": {
+      "depends": [
+        "0839d3f4-6c2b-4392-8a1e-19b169baab20@1f905"
+      ]
+    },
+    "versionCode": 1
+  },
+  "ad386313-ea94-4d58-b39d-693de5111b45": {
+    "url": "db://assets/bundles/stage/models/car.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "472e6a5a-d0bf-48c6-849b-0e603ee1f0dd@c91e2": {
+    "url": "db://assets/bundles/stage/models/candle.glb@c91e2",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "c7f576cf-798c-4925-946a-fb03b75a79f6@5d8bf": {
+    "url": "db://assets/bundles/stage/models/cake.glb@5d8bf",
+    "value": {
+      "depends": [
+        "c7f576cf-798c-4925-946a-fb03b75a79f6@201d2"
+      ]
+    },
+    "versionCode": 1
+  },
+  "6448b3fb-22cb-4b64-bf1b-cdf5c8f5ea2c": {
+    "url": "db://assets/bundles/stage/models/card.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "472e6a5a-d0bf-48c6-849b-0e603ee1f0dd@2c581": {
+    "url": "db://assets/bundles/stage/models/candle.glb@2c581",
+    "value": {
+      "depends": [
+        "472e6a5a-d0bf-48c6-849b-0e603ee1f0dd@c91e2"
+      ]
+    },
+    "versionCode": 1
+  },
+  "67230569-6ff2-4be7-8d8c-2735820db2b6": {
+    "url": "db://assets/bundles/stage/models/cat.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "ac1c3e42-8bf6-43e0-8a94-8c66c348955e@dd7ac": {
+    "url": "db://assets/bundles/stage/models/candy_blue.glb@dd7ac",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "3d647cd7-c5d8-46bf-b425-0914ea1c74ce@7dd2b": {
+    "url": "db://assets/bundles/stage/models/candy_red.glb@7dd2b",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "ad386313-ea94-4d58-b39d-693de5111b45@453ac": {
+    "url": "db://assets/bundles/stage/models/car.glb@453ac",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "ac1c3e42-8bf6-43e0-8a94-8c66c348955e@3bf37": {
+    "url": "db://assets/bundles/stage/models/candy_blue.glb@3bf37",
+    "value": {
+      "depends": [
+        "ac1c3e42-8bf6-43e0-8a94-8c66c348955e@dd7ac"
+      ]
+    },
+    "versionCode": 1
+  },
+  "75658bc9-8173-4384-8106-1ba345377772": {
+    "url": "db://assets/bundles/stage/models/chicken.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "3d647cd7-c5d8-46bf-b425-0914ea1c74ce@7d0d4": {
+    "url": "db://assets/bundles/stage/models/candy_red.glb@7d0d4",
+    "value": {
+      "depends": [
+        "3d647cd7-c5d8-46bf-b425-0914ea1c74ce@7dd2b"
+      ]
+    },
+    "versionCode": 1
+  },
+  "6772dfdd-e2f1-4488-bc5f-2091708381fd": {
+    "url": "db://assets/bundles/stage/models/chopstick.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "ad386313-ea94-4d58-b39d-693de5111b45@aa365": {
+    "url": "db://assets/bundles/stage/models/car.glb@aa365",
+    "value": {
+      "depends": [
+        "ad386313-ea94-4d58-b39d-693de5111b45@453ac"
+      ]
+    },
+    "versionCode": 1
+  },
+  "6448b3fb-22cb-4b64-bf1b-cdf5c8f5ea2c@c2af2": {
+    "url": "db://assets/bundles/stage/models/card.glb@c2af2",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "7b0edf6d-1b71-45cc-85c8-45e94a30de9e": {
+    "url": "db://assets/bundles/stage/models/citygate.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "67230569-6ff2-4be7-8d8c-2735820db2b6@549cc": {
+    "url": "db://assets/bundles/stage/models/cat.glb@549cc",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "6448b3fb-22cb-4b64-bf1b-cdf5c8f5ea2c@473d2": {
+    "url": "db://assets/bundles/stage/models/card.glb@473d2",
+    "value": {
+      "depends": [
+        "6448b3fb-22cb-4b64-bf1b-cdf5c8f5ea2c@c2af2"
+      ]
+    },
+    "versionCode": 1
+  },
+  "510e4931-8c5f-46e2-ac34-a6185458c323": {
+    "url": "db://assets/bundles/stage/models/citywall.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "67230569-6ff2-4be7-8d8c-2735820db2b6@818ee": {
+    "url": "db://assets/bundles/stage/models/cat.glb@818ee",
+    "value": {
+      "depends": [
+        "67230569-6ff2-4be7-8d8c-2735820db2b6@549cc"
+      ]
+    },
+    "versionCode": 1
+  },
+  "aa489e58-15a9-4011-a88b-0f9fc110e8bf": {
+    "url": "db://assets/bundles/stage/models/coder.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "75658bc9-8173-4384-8106-1ba345377772@cbf48": {
+    "url": "db://assets/bundles/stage/models/chicken.glb@cbf48",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "6772dfdd-e2f1-4488-bc5f-2091708381fd@44173": {
+    "url": "db://assets/bundles/stage/models/chopstick.glb@44173",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "7b0edf6d-1b71-45cc-85c8-45e94a30de9e@1af65": {
+    "url": "db://assets/bundles/stage/models/citygate.glb@1af65",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "aa489e58-15a9-4011-a88b-0f9fc110e8bf@41346": {
+    "url": "db://assets/bundles/stage/models/coder.glb@41346",
+    "value": {
+      "depends": [
+        "aa489e58-15a9-4011-a88b-0f9fc110e8bf@61490"
+      ]
+    },
+    "versionCode": 1
+  },
+  "75658bc9-8173-4384-8106-1ba345377772@d5bbb": {
+    "url": "db://assets/bundles/stage/models/chicken.glb@d5bbb",
+    "value": {
+      "depends": [
+        "75658bc9-8173-4384-8106-1ba345377772@cbf48"
+      ]
+    },
+    "versionCode": 1
+  },
+  "1e50e0c1-2563-47cf-b673-83b95f45eaf7": {
+    "url": "db://assets/bundles/stage/models/coin.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "6772dfdd-e2f1-4488-bc5f-2091708381fd@bbd59": {
+    "url": "db://assets/bundles/stage/models/chopstick.glb@bbd59",
+    "value": {
+      "depends": [
+        "6772dfdd-e2f1-4488-bc5f-2091708381fd@44173"
+      ]
+    },
+    "versionCode": 1
+  },
+  "9321eeaa-f92e-4acd-8b51-453c7d6324c0": {
+    "url": "db://assets/bundles/stage/models/couplet.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "7b0edf6d-1b71-45cc-85c8-45e94a30de9e@74bb8": {
+    "url": "db://assets/bundles/stage/models/citygate.glb@74bb8",
+    "value": {
+      "depends": [
+        "7b0edf6d-1b71-45cc-85c8-45e94a30de9e@1af65"
+      ]
+    },
+    "versionCode": 1
+  },
+  "510e4931-8c5f-46e2-ac34-a6185458c323@5c84f": {
+    "url": "db://assets/bundles/stage/models/citywall.glb@5c84f",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "e25435e4-ab64-4542-8830-8f1652f2aceb": {
+    "url": "db://assets/bundles/stage/models/crab.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "510e4931-8c5f-46e2-ac34-a6185458c323@d005f": {
+    "url": "db://assets/bundles/stage/models/citywall.glb@d005f",
+    "value": {
+      "depends": [
+        "510e4931-8c5f-46e2-ac34-a6185458c323@5c84f"
+      ]
+    },
+    "versionCode": 1
+  },
+  "2defd18d-d1da-4d9d-9881-6627427a3aa6": {
+    "url": "db://assets/bundles/stage/models/cracker.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "aa489e58-15a9-4011-a88b-0f9fc110e8bf@61490": {
+    "url": "db://assets/bundles/stage/models/coder.glb@61490",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "58779a7e-2aea-4b86-8636-3ae815d0d286": {
+    "url": "db://assets/bundles/stage/models/crackers.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "9321eeaa-f92e-4acd-8b51-453c7d6324c0@66734": {
+    "url": "db://assets/bundles/stage/models/couplet.glb@66734",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "e25435e4-ab64-4542-8830-8f1652f2aceb@61175": {
+    "url": "db://assets/bundles/stage/models/crab.glb@61175",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "1e50e0c1-2563-47cf-b673-83b95f45eaf7@5092a": {
+    "url": "db://assets/bundles/stage/models/coin.glb@5092a",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "9321eeaa-f92e-4acd-8b51-453c7d6324c0@a7d42": {
+    "url": "db://assets/bundles/stage/models/couplet.glb@a7d42",
+    "value": {
+      "depends": [
+        "9321eeaa-f92e-4acd-8b51-453c7d6324c0@66734"
+      ]
+    },
+    "versionCode": 1
+  },
+  "c8d3c4ea-223e-4068-b840-5a97fe4aabbf": {
+    "url": "db://assets/bundles/stage/models/dice.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "e25435e4-ab64-4542-8830-8f1652f2aceb@b5c3f": {
+    "url": "db://assets/bundles/stage/models/crab.glb@b5c3f",
+    "value": {
+      "depends": [
+        "e25435e4-ab64-4542-8830-8f1652f2aceb@61175"
+      ]
+    },
+    "versionCode": 1
+  },
+  "3565f25c-3eb7-4662-a045-3d5279abaf47": {
+    "url": "db://assets/bundles/stage/models/dog.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "2defd18d-d1da-4d9d-9881-6627427a3aa6@3239e": {
+    "url": "db://assets/bundles/stage/models/cracker.glb@3239e",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "1e50e0c1-2563-47cf-b673-83b95f45eaf7@8038b": {
+    "url": "db://assets/bundles/stage/models/coin.glb@8038b",
+    "value": {
+      "depends": [
+        "1e50e0c1-2563-47cf-b673-83b95f45eaf7@5092a"
+      ]
+    },
+    "versionCode": 1
+  },
+  "7b6f991a-ca8d-4fa4-8a72-ea82b5733a99": {
+    "url": "db://assets/bundles/stage/models/drum.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "58779a7e-2aea-4b86-8636-3ae815d0d286@ec959": {
+    "url": "db://assets/bundles/stage/models/crackers.glb@ec959",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "2defd18d-d1da-4d9d-9881-6627427a3aa6@9f341": {
+    "url": "db://assets/bundles/stage/models/cracker.glb@9f341",
+    "value": {
+      "depends": [
+        "2defd18d-d1da-4d9d-9881-6627427a3aa6@3239e"
+      ]
+    },
+    "versionCode": 1
+  },
+  "689bdd10-894e-4943-bdbd-d1491c8bb1fa": {
+    "url": "db://assets/bundles/stage/models/drumtower.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "58779a7e-2aea-4b86-8636-3ae815d0d286@86ae6": {
+    "url": "db://assets/bundles/stage/models/crackers.glb@86ae6",
+    "value": {
+      "depends": [
+        "58779a7e-2aea-4b86-8636-3ae815d0d286@ec959"
+      ]
+    },
+    "versionCode": 1
+  },
+  "a810f62c-9009-44ac-acd6-a2e9f8ef537f": {
+    "url": "db://assets/bundles/stage/models/dumpling.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "7b6f991a-ca8d-4fa4-8a72-ea82b5733a99@21910": {
+    "url": "db://assets/bundles/stage/models/drum.glb@21910",
+    "value": {
+      "depends": [
+        "7b6f991a-ca8d-4fa4-8a72-ea82b5733a99@91ba9"
+      ]
+    },
+    "versionCode": 1
+  },
+  "c8d3c4ea-223e-4068-b840-5a97fe4aabbf@92cef": {
+    "url": "db://assets/bundles/stage/models/dice.glb@92cef",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "3565f25c-3eb7-4662-a045-3d5279abaf47@0d32b": {
+    "url": "db://assets/bundles/stage/models/dog.glb@0d32b",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "c8d3c4ea-223e-4068-b840-5a97fe4aabbf@bb6cc": {
+    "url": "db://assets/bundles/stage/models/dice.glb@bb6cc",
+    "value": {
+      "depends": [
+        "c8d3c4ea-223e-4068-b840-5a97fe4aabbf@92cef"
+      ]
+    },
+    "versionCode": 1
+  },
+  "11abc24e-2d0c-4571-8cf9-17dcef35d33e": {
+    "url": "db://assets/bundles/stage/models/dumplings.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "3565f25c-3eb7-4662-a045-3d5279abaf47@c6a4f": {
+    "url": "db://assets/bundles/stage/models/dog.glb@c6a4f",
+    "value": {
+      "depends": [
+        "3565f25c-3eb7-4662-a045-3d5279abaf47@0d32b"
+      ]
+    },
+    "versionCode": 1
+  },
+  "09762535-2e07-4114-96f5-589d4298c241": {
+    "url": "db://assets/bundles/stage/models/erti.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "7b6f991a-ca8d-4fa4-8a72-ea82b5733a99@91ba9": {
+    "url": "db://assets/bundles/stage/models/drum.glb@91ba9",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "689bdd10-894e-4943-bdbd-d1491c8bb1fa@111ff": {
+    "url": "db://assets/bundles/stage/models/drumtower.glb@111ff",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "2d4d0c3b-7e69-494a-9982-3e26b92ddfa5": {
+    "url": "db://assets/bundles/stage/models/ferris.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "a810f62c-9009-44ac-acd6-a2e9f8ef537f@293d7": {
+    "url": "db://assets/bundles/stage/models/dumpling.glb@293d7",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "689bdd10-894e-4943-bdbd-d1491c8bb1fa@55d3e": {
+    "url": "db://assets/bundles/stage/models/drumtower.glb@55d3e",
+    "value": {
+      "depends": [
+        "689bdd10-894e-4943-bdbd-d1491c8bb1fa@111ff"
+      ]
+    },
+    "versionCode": 1
+  },
+  "a5e1c944-3ae3-49ff-bc2a-b0b736da6659": {
+    "url": "db://assets/bundles/stage/models/fish.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "a810f62c-9009-44ac-acd6-a2e9f8ef537f@17b25": {
+    "url": "db://assets/bundles/stage/models/dumpling.glb@17b25",
+    "value": {
+      "depends": [
+        "a810f62c-9009-44ac-acd6-a2e9f8ef537f@293d7"
+      ]
+    },
+    "versionCode": 1
+  },
+  "dd627a96-ffc4-4a48-8e1a-6d244c096013": {
+    "url": "db://assets/bundles/stage/models/fruitbasket.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "11abc24e-2d0c-4571-8cf9-17dcef35d33e@5a015": {
+    "url": "db://assets/bundles/stage/models/dumplings.glb@5a015",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "09762535-2e07-4114-96f5-589d4298c241@92d07": {
+    "url": "db://assets/bundles/stage/models/erti.glb@92d07",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "2d4d0c3b-7e69-494a-9982-3e26b92ddfa5@957c3": {
+    "url": "db://assets/bundles/stage/models/ferris.glb@957c3",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "11abc24e-2d0c-4571-8cf9-17dcef35d33e@0618a": {
+    "url": "db://assets/bundles/stage/models/dumplings.glb@0618a",
+    "value": {
+      "depends": [
+        "11abc24e-2d0c-4571-8cf9-17dcef35d33e@5a015"
+      ]
+    },
+    "versionCode": 1
+  },
+  "09762535-2e07-4114-96f5-589d4298c241@8d00b": {
+    "url": "db://assets/bundles/stage/models/erti.glb@8d00b",
+    "value": {
+      "depends": [
+        "09762535-2e07-4114-96f5-589d4298c241@92d07"
+      ]
+    },
+    "versionCode": 1
+  },
+  "417469fb-9d7a-4e72-88de-90e943bdfd5d": {
+    "url": "db://assets/bundles/stage/models/fu.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "8d1c117f-e22c-436c-95bd-953fd9b6b608": {
+    "url": "db://assets/bundles/stage/models/gate.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "2d4d0c3b-7e69-494a-9982-3e26b92ddfa5@e4d8a": {
+    "url": "db://assets/bundles/stage/models/ferris.glb@e4d8a",
+    "value": {
+      "depends": [
+        "2d4d0c3b-7e69-494a-9982-3e26b92ddfa5@957c3"
+      ]
+    },
+    "versionCode": 1
+  },
+  "a5e1c944-3ae3-49ff-bc2a-b0b736da6659@9a0a8": {
+    "url": "db://assets/bundles/stage/models/fish.glb@9a0a8",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "33785988-4062-4958-ab65-dc31f5fbfbff": {
+    "url": "db://assets/bundles/stage/models/giftbox.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "dd627a96-ffc4-4a48-8e1a-6d244c096013@dd779": {
+    "url": "db://assets/bundles/stage/models/fruitbasket.glb@dd779",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "a5e1c944-3ae3-49ff-bc2a-b0b736da6659@f4901": {
+    "url": "db://assets/bundles/stage/models/fish.glb@f4901",
+    "value": {
+      "depends": [
+        "a5e1c944-3ae3-49ff-bc2a-b0b736da6659@9a0a8"
+      ]
+    },
+    "versionCode": 1
+  },
+  "7742cfce-d42e-43c7-8a17-19efe0ddf106": {
+    "url": "db://assets/bundles/stage/models/glasses.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "dd627a96-ffc4-4a48-8e1a-6d244c096013@85be0": {
+    "url": "db://assets/bundles/stage/models/fruitbasket.glb@85be0",
+    "value": {
+      "depends": [
+        "dd627a96-ffc4-4a48-8e1a-6d244c096013@dd779"
+      ]
+    },
+    "versionCode": 1
+  },
+  "5032eefa-a6cb-44ea-b70d-e8fd4abc1558": {
+    "url": "db://assets/bundles/stage/models/grandma.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "8d1c117f-e22c-436c-95bd-953fd9b6b608@49b95": {
+    "url": "db://assets/bundles/stage/models/gate.glb@49b95",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "417469fb-9d7a-4e72-88de-90e943bdfd5d@833a5": {
+    "url": "db://assets/bundles/stage/models/fu.glb@833a5",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "33785988-4062-4958-ab65-dc31f5fbfbff@8d988": {
+    "url": "db://assets/bundles/stage/models/giftbox.glb@8d988",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "417469fb-9d7a-4e72-88de-90e943bdfd5d@54a78": {
+    "url": "db://assets/bundles/stage/models/fu.glb@54a78",
+    "value": {
+      "depends": [
+        "417469fb-9d7a-4e72-88de-90e943bdfd5d@833a5"
+      ]
+    },
+    "versionCode": 1
+  },
+  "8d1c117f-e22c-436c-95bd-953fd9b6b608@fc03b": {
+    "url": "db://assets/bundles/stage/models/gate.glb@fc03b",
+    "value": {
+      "depends": [
+        "8d1c117f-e22c-436c-95bd-953fd9b6b608@49b95"
+      ]
+    },
+    "versionCode": 1
+  },
+  "91b36467-875a-494e-8cc4-259955eaaf56": {
+    "url": "db://assets/bundles/stage/models/grandpa.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "505e4c59-276e-4067-9788-bdcf70523e79": {
+    "url": "db://assets/bundles/stage/models/grove.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "7742cfce-d42e-43c7-8a17-19efe0ddf106@c7ffb": {
+    "url": "db://assets/bundles/stage/models/glasses.glb@c7ffb",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "33785988-4062-4958-ab65-dc31f5fbfbff@e6e4a": {
+    "url": "db://assets/bundles/stage/models/giftbox.glb@e6e4a",
+    "value": {
+      "depends": [
+        "33785988-4062-4958-ab65-dc31f5fbfbff@8d988"
+      ]
+    },
+    "versionCode": 1
+  },
+  "1c3154b5-4ef4-470d-b675-4d9690df9eec": {
+    "url": "db://assets/bundles/stage/models/hawstand.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "5032eefa-a6cb-44ea-b70d-e8fd4abc1558@2db9b": {
+    "url": "db://assets/bundles/stage/models/grandma.glb@2db9b",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "7742cfce-d42e-43c7-8a17-19efe0ddf106@c48a8": {
+    "url": "db://assets/bundles/stage/models/glasses.glb@c48a8",
+    "value": {
+      "depends": [
+        "7742cfce-d42e-43c7-8a17-19efe0ddf106@c7ffb"
+      ]
+    },
+    "versionCode": 1
+  },
+  "b570b0ba-f691-4fbf-85e7-337e2832e9d0": {
+    "url": "db://assets/bundles/stage/models/hen.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "5032eefa-a6cb-44ea-b70d-e8fd4abc1558@32e2d": {
+    "url": "db://assets/bundles/stage/models/grandma.glb@32e2d",
+    "value": {
+      "depends": [
+        "5032eefa-a6cb-44ea-b70d-e8fd4abc1558@2db9b"
+      ]
+    },
+    "versionCode": 1
+  },
+  "c15c51bd-1e19-41e8-9e78-ad56324b06fc": {
+    "url": "db://assets/bundles/stage/models/hill.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "505e4c59-276e-4067-9788-bdcf70523e79@cd98b": {
+    "url": "db://assets/bundles/stage/models/grove.glb@cd98b",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "91b36467-875a-494e-8cc4-259955eaaf56@7c827": {
+    "url": "db://assets/bundles/stage/models/grandpa.glb@7c827",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "505e4c59-276e-4067-9788-bdcf70523e79@436cf": {
+    "url": "db://assets/bundles/stage/models/grove.glb@436cf",
+    "value": {
+      "depends": [
+        "505e4c59-276e-4067-9788-bdcf70523e79@cd98b"
+      ]
+    },
+    "versionCode": 1
+  },
+  "76c1ad39-201a-45c4-850d-c32a9b8c9b97": {
+    "url": "db://assets/bundles/stage/models/hongbao.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "1c3154b5-4ef4-470d-b675-4d9690df9eec@1e793": {
+    "url": "db://assets/bundles/stage/models/hawstand.glb@1e793",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "91b36467-875a-494e-8cc4-259955eaaf56@7732e": {
+    "url": "db://assets/bundles/stage/models/grandpa.glb@7732e",
+    "value": {
+      "depends": [
+        "91b36467-875a-494e-8cc4-259955eaaf56@7c827"
+      ]
+    },
+    "versionCode": 1
+  },
+  "6862c194-c30f-4b96-b556-c106a37d552b": {
+    "url": "db://assets/bundles/stage/models/hotpot.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "b570b0ba-f691-4fbf-85e7-337e2832e9d0@523a4": {
+    "url": "db://assets/bundles/stage/models/hen.glb@523a4",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "1c3154b5-4ef4-470d-b675-4d9690df9eec@2d233": {
+    "url": "db://assets/bundles/stage/models/hawstand.glb@2d233",
+    "value": {
+      "depends": [
+        "1c3154b5-4ef4-470d-b675-4d9690df9eec@1e793"
+      ]
+    },
+    "versionCode": 1
+  },
+  "4c202773-2655-440d-974c-ec436359f186": {
+    "url": "db://assets/bundles/stage/models/house.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "c15c51bd-1e19-41e8-9e78-ad56324b06fc@e6dd0": {
+    "url": "db://assets/bundles/stage/models/hill.glb@e6dd0",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "b570b0ba-f691-4fbf-85e7-337e2832e9d0@a020c": {
+    "url": "db://assets/bundles/stage/models/hen.glb@a020c",
+    "value": {
+      "depends": [
+        "b570b0ba-f691-4fbf-85e7-337e2832e9d0@523a4"
+      ]
+    },
+    "versionCode": 1
+  },
+  "c9f1207e-bda8-4636-bee4-cefdb73b8c61": {
+    "url": "db://assets/bundles/stage/models/house2.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "c15c51bd-1e19-41e8-9e78-ad56324b06fc@10c5c": {
+    "url": "db://assets/bundles/stage/models/hill.glb@10c5c",
+    "value": {
+      "depends": [
+        "c15c51bd-1e19-41e8-9e78-ad56324b06fc@e6dd0"
+      ]
+    },
+    "versionCode": 1
+  },
+  "8e6630c5-7bf3-4d75-9aef-deb4efa7a3af": {
+    "url": "db://assets/bundles/stage/models/jar.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "76c1ad39-201a-45c4-850d-c32a9b8c9b97@f76a5": {
+    "url": "db://assets/bundles/stage/models/hongbao.glb@f76a5",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "6862c194-c30f-4b96-b556-c106a37d552b@cebc5": {
+    "url": "db://assets/bundles/stage/models/hotpot.glb@cebc5",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "4c202773-2655-440d-974c-ec436359f186@98521": {
+    "url": "db://assets/bundles/stage/models/house.glb@98521",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "76c1ad39-201a-45c4-850d-c32a9b8c9b97@75b1b": {
+    "url": "db://assets/bundles/stage/models/hongbao.glb@75b1b",
+    "value": {
+      "depends": [
+        "76c1ad39-201a-45c4-850d-c32a9b8c9b97@f76a5"
+      ]
+    },
+    "versionCode": 1
+  },
+  "acc4248c-0bbe-4320-be98-d8735aaefb87": {
+    "url": "db://assets/bundles/stage/models/jujube.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "6862c194-c30f-4b96-b556-c106a37d552b@9b9ea": {
+    "url": "db://assets/bundles/stage/models/hotpot.glb@9b9ea",
+    "value": {
+      "depends": [
+        "6862c194-c30f-4b96-b556-c106a37d552b@cebc5"
+      ]
+    },
+    "versionCode": 1
+  },
+  "18551d45-de4b-4936-b470-2c7554c414bd": {
+    "url": "db://assets/bundles/stage/models/kid.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "c9f1207e-bda8-4636-bee4-cefdb73b8c61@dcd59": {
+    "url": "db://assets/bundles/stage/models/house2.glb@dcd59",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "4c202773-2655-440d-974c-ec436359f186@87aed": {
+    "url": "db://assets/bundles/stage/models/house.glb@87aed",
+    "value": {
+      "depends": [
+        "4c202773-2655-440d-974c-ec436359f186@98521"
+      ]
+    },
+    "versionCode": 1
+  },
+  "26b7ab20-908a-4c7b-a37e-50e990b97a66": {
+    "url": "db://assets/bundles/stage/models/kumquat.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "c9f1207e-bda8-4636-bee4-cefdb73b8c61@9603d": {
+    "url": "db://assets/bundles/stage/models/house2.glb@9603d",
+    "value": {
+      "depends": [
+        "c9f1207e-bda8-4636-bee4-cefdb73b8c61@dcd59"
+      ]
+    },
+    "versionCode": 1
+  },
+  "e95677f9-6c6e-4861-8fab-173961d3d6ab": {
+    "url": "db://assets/bundles/stage/models/lambroll.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "8e6630c5-7bf3-4d75-9aef-deb4efa7a3af@284d1": {
+    "url": "db://assets/bundles/stage/models/jar.glb@284d1",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "8e6630c5-7bf3-4d75-9aef-deb4efa7a3af@a3791": {
+    "url": "db://assets/bundles/stage/models/jar.glb@a3791",
+    "value": {
+      "depends": [
+        "8e6630c5-7bf3-4d75-9aef-deb4efa7a3af@284d1"
+      ]
+    },
+    "versionCode": 1
+  },
+  "acc4248c-0bbe-4320-be98-d8735aaefb87@b8a4a": {
+    "url": "db://assets/bundles/stage/models/jujube.glb@b8a4a",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "cedb87e3-c845-4f9c-87dd-d2cbdb6a8ffe": {
+    "url": "db://assets/bundles/stage/models/lamp_dragon.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "18551d45-de4b-4936-b470-2c7554c414bd@2bedc": {
+    "url": "db://assets/bundles/stage/models/kid.glb@2bedc",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "acc4248c-0bbe-4320-be98-d8735aaefb87@a67d4": {
+    "url": "db://assets/bundles/stage/models/jujube.glb@a67d4",
+    "value": {
+      "depends": [
+        "acc4248c-0bbe-4320-be98-d8735aaefb87@b8a4a"
+      ]
+    },
+    "versionCode": 1
+  },
+  "26b7ab20-908a-4c7b-a37e-50e990b97a66@24ffe": {
+    "url": "db://assets/bundles/stage/models/kumquat.glb@24ffe",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "a15b6cb9-2fb7-45f7-b3ba-725ba0298a05": {
+    "url": "db://assets/bundles/stage/models/lamp_fish.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "18551d45-de4b-4936-b470-2c7554c414bd@622b1": {
+    "url": "db://assets/bundles/stage/models/kid.glb@622b1",
+    "value": {
+      "depends": [
+        "18551d45-de4b-4936-b470-2c7554c414bd@2bedc"
+      ]
+    },
+    "versionCode": 1
+  },
+  "e95677f9-6c6e-4861-8fab-173961d3d6ab@b322b": {
+    "url": "db://assets/bundles/stage/models/lambroll.glb@b322b",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "cd14a12b-4217-4268-9b62-0b429da7067a": {
+    "url": "db://assets/bundles/stage/models/lamp_horse.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "26b7ab20-908a-4c7b-a37e-50e990b97a66@951f2": {
+    "url": "db://assets/bundles/stage/models/kumquat.glb@951f2",
+    "value": {
+      "depends": [
+        "26b7ab20-908a-4c7b-a37e-50e990b97a66@24ffe"
+      ]
+    },
+    "versionCode": 1
+  },
+  "4c93d829-c8c7-4fba-a449-296aa2ec30f0": {
+    "url": "db://assets/bundles/stage/models/lamp_rabbit.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "e95677f9-6c6e-4861-8fab-173961d3d6ab@e74e2": {
+    "url": "db://assets/bundles/stage/models/lambroll.glb@e74e2",
+    "value": {
+      "depends": [
+        "e95677f9-6c6e-4861-8fab-173961d3d6ab@b322b"
+      ]
+    },
+    "versionCode": 1
+  },
+  "696e03f7-1c4a-4326-bdc3-653c9ad86288": {
+    "url": "db://assets/bundles/stage/models/lamppost.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "cedb87e3-c845-4f9c-87dd-d2cbdb6a8ffe@6a6e7": {
+    "url": "db://assets/bundles/stage/models/lamp_dragon.glb@6a6e7",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "cd14a12b-4217-4268-9b62-0b429da7067a@88433": {
+    "url": "db://assets/bundles/stage/models/lamp_horse.glb@88433",
+    "value": {
+      "depends": [
+        "cd14a12b-4217-4268-9b62-0b429da7067a@a966f"
+      ]
+    },
+    "versionCode": 1
+  },
+  "a15b6cb9-2fb7-45f7-b3ba-725ba0298a05@5f7aa": {
+    "url": "db://assets/bundles/stage/models/lamp_fish.glb@5f7aa",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "cedb87e3-c845-4f9c-87dd-d2cbdb6a8ffe@ab3b2": {
+    "url": "db://assets/bundles/stage/models/lamp_dragon.glb@ab3b2",
+    "value": {
+      "depends": [
+        "cedb87e3-c845-4f9c-87dd-d2cbdb6a8ffe@6a6e7"
+      ]
+    },
+    "versionCode": 1
+  },
+  "4c93d829-c8c7-4fba-a449-296aa2ec30f0@96057": {
+    "url": "db://assets/bundles/stage/models/lamp_rabbit.glb@96057",
+    "value": {
+      "depends": [
+        "4c93d829-c8c7-4fba-a449-296aa2ec30f0@4cfa3"
+      ]
+    },
+    "versionCode": 1
+  },
+  "40185987-95d8-4c03-8406-cac2fc32dbd3": {
+    "url": "db://assets/bundles/stage/models/lantern.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "a15b6cb9-2fb7-45f7-b3ba-725ba0298a05@8fafa": {
+    "url": "db://assets/bundles/stage/models/lamp_fish.glb@8fafa",
+    "value": {
+      "depends": [
+        "a15b6cb9-2fb7-45f7-b3ba-725ba0298a05@5f7aa"
+      ]
+    },
+    "versionCode": 1
+  },
+  "b48e0d5e-11f9-4d63-9b6a-387ec094a06c": {
+    "url": "db://assets/bundles/stage/models/lion.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "696e03f7-1c4a-4326-bdc3-653c9ad86288@8789d": {
+    "url": "db://assets/bundles/stage/models/lamppost.glb@8789d",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "cd14a12b-4217-4268-9b62-0b429da7067a@a966f": {
+    "url": "db://assets/bundles/stage/models/lamp_horse.glb@a966f",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "07356bc6-3ea9-4f23-983e-dc93393ea483": {
+    "url": "db://assets/bundles/stage/models/loco.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "4c93d829-c8c7-4fba-a449-296aa2ec30f0@4cfa3": {
+    "url": "db://assets/bundles/stage/models/lamp_rabbit.glb@4cfa3",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "c068bd40-7076-42fe-a0d3-74a3e29abd08": {
+    "url": "db://assets/bundles/stage/models/mahjong_fa.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "696e03f7-1c4a-4326-bdc3-653c9ad86288@3ee26": {
+    "url": "db://assets/bundles/stage/models/lamppost.glb@3ee26",
+    "value": {
+      "depends": [
+        "696e03f7-1c4a-4326-bdc3-653c9ad86288@8789d"
+      ]
+    },
+    "versionCode": 1
+  },
+  "fc508e65-c3fd-4eff-9473-fe2eceeee62d": {
+    "url": "db://assets/bundles/stage/models/mahjong_yang.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "40185987-95d8-4c03-8406-cac2fc32dbd3@f8e4a": {
+    "url": "db://assets/bundles/stage/models/lantern.glb@f8e4a",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "40185987-95d8-4c03-8406-cac2fc32dbd3@9adbf": {
+    "url": "db://assets/bundles/stage/models/lantern.glb@9adbf",
+    "value": {
+      "depends": [
+        "40185987-95d8-4c03-8406-cac2fc32dbd3@f8e4a"
+      ]
+    },
+    "versionCode": 1
+  },
+  "edb55968-7eea-4369-afbb-21b6bab32af7": {
+    "url": "db://assets/bundles/stage/models/mahjong_zhong.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "b48e0d5e-11f9-4d63-9b6a-387ec094a06c@052e5": {
+    "url": "db://assets/bundles/stage/models/lion.glb@052e5",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "07356bc6-3ea9-4f23-983e-dc93393ea483@d7352": {
+    "url": "db://assets/bundles/stage/models/loco.glb@d7352",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "c068bd40-7076-42fe-a0d3-74a3e29abd08@4b7b4": {
+    "url": "db://assets/bundles/stage/models/mahjong_fa.glb@4b7b4",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "fc508e65-c3fd-4eff-9473-fe2eceeee62d@68f82": {
+    "url": "db://assets/bundles/stage/models/mahjong_yang.glb@68f82",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "b48e0d5e-11f9-4d63-9b6a-387ec094a06c@8dd08": {
+    "url": "db://assets/bundles/stage/models/lion.glb@8dd08",
+    "value": {
+      "depends": [
+        "b48e0d5e-11f9-4d63-9b6a-387ec094a06c@052e5"
+      ]
+    },
+    "versionCode": 1
+  },
+  "d8982fbc-86b7-4bfb-9479-8a03970f0d0e": {
+    "url": "db://assets/bundles/stage/models/milkbox.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "07356bc6-3ea9-4f23-983e-dc93393ea483@7336f": {
+    "url": "db://assets/bundles/stage/models/loco.glb@7336f",
+    "value": {
+      "depends": [
+        "07356bc6-3ea9-4f23-983e-dc93393ea483@d7352"
+      ]
+    },
+    "versionCode": 1
+  },
+  "2e0ec995-fd27-4e73-861a-61e1da44af05": {
+    "url": "db://assets/bundles/stage/models/millstone.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "c068bd40-7076-42fe-a0d3-74a3e29abd08@133cc": {
+    "url": "db://assets/bundles/stage/models/mahjong_fa.glb@133cc",
+    "value": {
+      "depends": [
+        "c068bd40-7076-42fe-a0d3-74a3e29abd08@4b7b4"
+      ]
+    },
+    "versionCode": 1
+  },
+  "f1183647-2409-4b36-8b76-a6bbc68155ea": {
+    "url": "db://assets/bundles/stage/models/nian.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "fc508e65-c3fd-4eff-9473-fe2eceeee62d@96b73": {
+    "url": "db://assets/bundles/stage/models/mahjong_yang.glb@96b73",
+    "value": {
+      "depends": [
+        "fc508e65-c3fd-4eff-9473-fe2eceeee62d@68f82"
+      ]
+    },
+    "versionCode": 1
+  },
+  "3c74c42b-a614-40e2-88d9-87a3ab2f4373": {
+    "url": "db://assets/bundles/stage/models/oldblock.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "edb55968-7eea-4369-afbb-21b6bab32af7@415e3": {
+    "url": "db://assets/bundles/stage/models/mahjong_zhong.glb@415e3",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "edb55968-7eea-4369-afbb-21b6bab32af7@9a976": {
+    "url": "db://assets/bundles/stage/models/mahjong_zhong.glb@9a976",
+    "value": {
+      "depends": [
+        "edb55968-7eea-4369-afbb-21b6bab32af7@415e3"
+      ]
+    },
+    "versionCode": 1
+  },
+  "619ea25a-af45-43b0-9bb5-0a3d714fbb0a": {
+    "url": "db://assets/bundles/stage/models/orange.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "d8982fbc-86b7-4bfb-9479-8a03970f0d0e@9d404": {
+    "url": "db://assets/bundles/stage/models/milkbox.glb@9d404",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "2e0ec995-fd27-4e73-861a-61e1da44af05@0cf13": {
+    "url": "db://assets/bundles/stage/models/millstone.glb@0cf13",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "f1183647-2409-4b36-8b76-a6bbc68155ea@7ef04": {
+    "url": "db://assets/bundles/stage/models/nian.glb@7ef04",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "d8982fbc-86b7-4bfb-9479-8a03970f0d0e@8bef0": {
+    "url": "db://assets/bundles/stage/models/milkbox.glb@8bef0",
+    "value": {
+      "depends": [
+        "d8982fbc-86b7-4bfb-9479-8a03970f0d0e@9d404"
+      ]
+    },
+    "versionCode": 1
+  },
+  "c8a71ebc-5e7a-4631-8ea5-19fd5cf0c355": {
+    "url": "db://assets/bundles/stage/models/pagoda.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "3c74c42b-a614-40e2-88d9-87a3ab2f4373@c8973": {
+    "url": "db://assets/bundles/stage/models/oldblock.glb@c8973",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "2e0ec995-fd27-4e73-861a-61e1da44af05@4985f": {
+    "url": "db://assets/bundles/stage/models/millstone.glb@4985f",
+    "value": {
+      "depends": [
+        "2e0ec995-fd27-4e73-861a-61e1da44af05@0cf13"
+      ]
+    },
+    "versionCode": 1
+  },
+  "15a4218b-a730-4b81-9b62-1792b0fc0885": {
+    "url": "db://assets/bundles/stage/models/parcel.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "f1183647-2409-4b36-8b76-a6bbc68155ea@9ee09": {
+    "url": "db://assets/bundles/stage/models/nian.glb@9ee09",
+    "value": {
+      "depends": [
+        "f1183647-2409-4b36-8b76-a6bbc68155ea@7ef04"
+      ]
+    },
+    "versionCode": 1
+  },
+  "d8e45bfd-64e4-4203-afc0-2d024e2271eb": {
+    "url": "db://assets/bundles/stage/models/parkbench.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "3c74c42b-a614-40e2-88d9-87a3ab2f4373@70fda": {
+    "url": "db://assets/bundles/stage/models/oldblock.glb@70fda",
+    "value": {
+      "depends": [
+        "3c74c42b-a614-40e2-88d9-87a3ab2f4373@c8973"
+      ]
+    },
+    "versionCode": 1
+  },
+  "97fa1369-88e7-48e3-8ca9-e4c82cafc676": {
+    "url": "db://assets/bundles/stage/models/peanut.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "619ea25a-af45-43b0-9bb5-0a3d714fbb0a@deaaf": {
+    "url": "db://assets/bundles/stage/models/orange.glb@deaaf",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "619ea25a-af45-43b0-9bb5-0a3d714fbb0a@09d3f": {
+    "url": "db://assets/bundles/stage/models/orange.glb@09d3f",
+    "value": {
+      "depends": [
+        "619ea25a-af45-43b0-9bb5-0a3d714fbb0a@deaaf"
+      ]
+    },
+    "versionCode": 1
+  },
+  "f3cdba11-75c6-49fb-a675-ef6d6ea2a3a3": {
+    "url": "db://assets/bundles/stage/models/phone.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "c8a71ebc-5e7a-4631-8ea5-19fd5cf0c355@7a924": {
+    "url": "db://assets/bundles/stage/models/pagoda.glb@7a924",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "15a4218b-a730-4b81-9b62-1792b0fc0885@02c23": {
+    "url": "db://assets/bundles/stage/models/parcel.glb@02c23",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "d8e45bfd-64e4-4203-afc0-2d024e2271eb@15d7d": {
+    "url": "db://assets/bundles/stage/models/parkbench.glb@15d7d",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "c8a71ebc-5e7a-4631-8ea5-19fd5cf0c355@dccb3": {
+    "url": "db://assets/bundles/stage/models/pagoda.glb@dccb3",
+    "value": {
+      "depends": [
+        "c8a71ebc-5e7a-4631-8ea5-19fd5cf0c355@7a924"
+      ]
+    },
+    "versionCode": 1
+  },
+  "f3642223-cde4-47ef-9f1a-393a1579e693": {
+    "url": "db://assets/bundles/stage/models/pine.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "97fa1369-88e7-48e3-8ca9-e4c82cafc676@ae738": {
+    "url": "db://assets/bundles/stage/models/peanut.glb@ae738",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "15a4218b-a730-4b81-9b62-1792b0fc0885@97f64": {
+    "url": "db://assets/bundles/stage/models/parcel.glb@97f64",
+    "value": {
+      "depends": [
+        "15a4218b-a730-4b81-9b62-1792b0fc0885@02c23"
+      ]
+    },
+    "versionCode": 1
+  },
+  "d8e45bfd-64e4-4203-afc0-2d024e2271eb@3a48e": {
+    "url": "db://assets/bundles/stage/models/parkbench.glb@3a48e",
+    "value": {
+      "depends": [
+        "d8e45bfd-64e4-4203-afc0-2d024e2271eb@15d7d"
+      ]
+    },
+    "versionCode": 1
+  },
+  "c097166b-8c91-45c0-98ea-1ab4d681e0ba": {
+    "url": "db://assets/bundles/stage/models/pistachio.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "49de5aea-9a34-4816-95e5-fe13eba81ef8": {
+    "url": "db://assets/bundles/stage/models/plumtree.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "97fa1369-88e7-48e3-8ca9-e4c82cafc676@629cb": {
+    "url": "db://assets/bundles/stage/models/peanut.glb@629cb",
+    "value": {
+      "depends": [
+        "97fa1369-88e7-48e3-8ca9-e4c82cafc676@ae738"
+      ]
+    },
+    "versionCode": 1
+  },
+  "43dcc764-4ede-4df2-81b1-dd5752008226": {
+    "url": "db://assets/bundles/stage/models/remote.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "f3cdba11-75c6-49fb-a675-ef6d6ea2a3a3@31fa8": {
+    "url": "db://assets/bundles/stage/models/phone.glb@31fa8",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "f3cdba11-75c6-49fb-a675-ef6d6ea2a3a3@480a6": {
+    "url": "db://assets/bundles/stage/models/phone.glb@480a6",
+    "value": {
+      "depends": [
+        "f3cdba11-75c6-49fb-a675-ef6d6ea2a3a3@31fa8"
+      ]
+    },
+    "versionCode": 1
+  },
+  "1d9976ab-7c7a-43de-8957-f2280bb68f16": {
+    "url": "db://assets/bundles/stage/models/rocket.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "f3642223-cde4-47ef-9f1a-393a1579e693@f6ce2": {
+    "url": "db://assets/bundles/stage/models/pine.glb@f6ce2",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "c097166b-8c91-45c0-98ea-1ab4d681e0ba@e46b1": {
+    "url": "db://assets/bundles/stage/models/pistachio.glb@e46b1",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "49de5aea-9a34-4816-95e5-fe13eba81ef8@429a8": {
+    "url": "db://assets/bundles/stage/models/plumtree.glb@429a8",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "f3642223-cde4-47ef-9f1a-393a1579e693@45b12": {
+    "url": "db://assets/bundles/stage/models/pine.glb@45b12",
+    "value": {
+      "depends": [
+        "f3642223-cde4-47ef-9f1a-393a1579e693@f6ce2"
+      ]
+    },
+    "versionCode": 1
+  },
+  "8a6945f4-8a40-48d3-983c-f4158ea82c4c": {
+    "url": "db://assets/bundles/stage/models/sausage.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "43dcc764-4ede-4df2-81b1-dd5752008226@dab1d": {
+    "url": "db://assets/bundles/stage/models/remote.glb@dab1d",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "c097166b-8c91-45c0-98ea-1ab4d681e0ba@51c6d": {
+    "url": "db://assets/bundles/stage/models/pistachio.glb@51c6d",
+    "value": {
+      "depends": [
+        "c097166b-8c91-45c0-98ea-1ab4d681e0ba@e46b1"
+      ]
+    },
+    "versionCode": 1
+  },
+  "45cf7737-bfa7-471c-acc0-2f5ba752c172": {
+    "url": "db://assets/bundles/stage/models/scooter.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "49de5aea-9a34-4816-95e5-fe13eba81ef8@3bc1b": {
+    "url": "db://assets/bundles/stage/models/plumtree.glb@3bc1b",
+    "value": {
+      "depends": [
+        "49de5aea-9a34-4816-95e5-fe13eba81ef8@429a8"
+      ]
+    },
+    "versionCode": 1
+  },
+  "5aba7665-cd76-4c26-b417-202f9f863449": {
+    "url": "db://assets/bundles/stage/models/seed.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "43dcc764-4ede-4df2-81b1-dd5752008226@0f3a9": {
+    "url": "db://assets/bundles/stage/models/remote.glb@0f3a9",
+    "value": {
+      "depends": [
+        "43dcc764-4ede-4df2-81b1-dd5752008226@dab1d"
+      ]
+    },
+    "versionCode": 1
+  },
+  "b783b48f-4e33-4f33-941f-2930bd3c6acf": {
+    "url": "db://assets/bundles/stage/models/sheep_cloud.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "1d9976ab-7c7a-43de-8957-f2280bb68f16@40182": {
+    "url": "db://assets/bundles/stage/models/rocket.glb@40182",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "1d9976ab-7c7a-43de-8957-f2280bb68f16@b0f85": {
+    "url": "db://assets/bundles/stage/models/rocket.glb@b0f85",
+    "value": {
+      "depends": [
+        "1d9976ab-7c7a-43de-8957-f2280bb68f16@40182"
+      ]
+    },
+    "versionCode": 1
+  },
+  "7ca6bebe-12aa-4993-9ef9-54992b1d8ce5": {
+    "url": "db://assets/bundles/stage/models/sheep_cotton.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "8a6945f4-8a40-48d3-983c-f4158ea82c4c@0a5ee": {
+    "url": "db://assets/bundles/stage/models/sausage.glb@0a5ee",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "45cf7737-bfa7-471c-acc0-2f5ba752c172@a4b6c": {
+    "url": "db://assets/bundles/stage/models/scooter.glb@a4b6c",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "5aba7665-cd76-4c26-b417-202f9f863449@9a6d2": {
+    "url": "db://assets/bundles/stage/models/seed.glb@9a6d2",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "8a6945f4-8a40-48d3-983c-f4158ea82c4c@0f310": {
+    "url": "db://assets/bundles/stage/models/sausage.glb@0f310",
+    "value": {
+      "depends": [
+        "8a6945f4-8a40-48d3-983c-f4158ea82c4c@0a5ee"
+      ]
+    },
+    "versionCode": 1
+  },
+  "b783b48f-4e33-4f33-941f-2930bd3c6acf@a420d": {
+    "url": "db://assets/bundles/stage/models/sheep_cloud.glb@a420d",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "daa9bab2-5cee-41df-ab6e-10bc647912f6": {
+    "url": "db://assets/bundles/stage/models/sheep_dance.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "45cf7737-bfa7-471c-acc0-2f5ba752c172@437d3": {
+    "url": "db://assets/bundles/stage/models/scooter.glb@437d3",
+    "value": {
+      "depends": [
+        "45cf7737-bfa7-471c-acc0-2f5ba752c172@a4b6c"
+      ]
+    },
+    "versionCode": 1
+  },
+  "59261588-3b0d-43f0-a401-1ff15bb02bc1": {
+    "url": "db://assets/bundles/stage/models/sheep_dumpling.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "5aba7665-cd76-4c26-b417-202f9f863449@d7a88": {
+    "url": "db://assets/bundles/stage/models/seed.glb@d7a88",
+    "value": {
+      "depends": [
+        "5aba7665-cd76-4c26-b417-202f9f863449@9a6d2"
+      ]
+    },
+    "versionCode": 1
+  },
+  "5005a7a0-a087-47b9-8028-957bcc87372f": {
+    "url": "db://assets/bundles/stage/models/sheep_hill.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "b783b48f-4e33-4f33-941f-2930bd3c6acf@4a024": {
+    "url": "db://assets/bundles/stage/models/sheep_cloud.glb@4a024",
+    "value": {
+      "depends": [
+        "b783b48f-4e33-4f33-941f-2930bd3c6acf@a420d"
+      ]
+    },
+    "versionCode": 1
+  },
+  "4d35f96a-4ef2-464b-87de-127f00eac92b": {
+    "url": "db://assets/bundles/stage/models/sheep_lamp.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "7ca6bebe-12aa-4993-9ef9-54992b1d8ce5@042e1": {
+    "url": "db://assets/bundles/stage/models/sheep_cotton.glb@042e1",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "7ca6bebe-12aa-4993-9ef9-54992b1d8ce5@cc5c8": {
+    "url": "db://assets/bundles/stage/models/sheep_cotton.glb@cc5c8",
+    "value": {
+      "depends": [
+        "7ca6bebe-12aa-4993-9ef9-54992b1d8ce5@042e1"
+      ]
+    },
+    "versionCode": 1
+  },
+  "62f29578-1293-4176-970e-bb51bd570978": {
+    "url": "db://assets/bundles/stage/models/sheep_lantern.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "daa9bab2-5cee-41df-ab6e-10bc647912f6@babd5": {
+    "url": "db://assets/bundles/stage/models/sheep_dance.glb@babd5",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "59261588-3b0d-43f0-a401-1ff15bb02bc1@a2940": {
+    "url": "db://assets/bundles/stage/models/sheep_dumpling.glb@a2940",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "5005a7a0-a087-47b9-8028-957bcc87372f@6477a": {
+    "url": "db://assets/bundles/stage/models/sheep_hill.glb@6477a",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "daa9bab2-5cee-41df-ab6e-10bc647912f6@617b3": {
+    "url": "db://assets/bundles/stage/models/sheep_dance.glb@617b3",
+    "value": {
+      "depends": [
+        "daa9bab2-5cee-41df-ab6e-10bc647912f6@babd5"
+      ]
+    },
+    "versionCode": 1
+  },
+  "ecd8a41a-33d2-49e9-b0b7-9fdbb8b495a3": {
+    "url": "db://assets/bundles/stage/models/sheep_orange.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "4d35f96a-4ef2-464b-87de-127f00eac92b@250b3": {
+    "url": "db://assets/bundles/stage/models/sheep_lamp.glb@250b3",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "59261588-3b0d-43f0-a401-1ff15bb02bc1@18eba": {
+    "url": "db://assets/bundles/stage/models/sheep_dumpling.glb@18eba",
+    "value": {
+      "depends": [
+        "59261588-3b0d-43f0-a401-1ff15bb02bc1@a2940"
+      ]
+    },
+    "versionCode": 1
+  },
+  "5005a7a0-a087-47b9-8028-957bcc87372f@28d1e": {
+    "url": "db://assets/bundles/stage/models/sheep_hill.glb@28d1e",
+    "value": {
+      "depends": [
+        "5005a7a0-a087-47b9-8028-957bcc87372f@6477a"
+      ]
+    },
+    "versionCode": 1
+  },
+  "1f3435a9-c218-49fe-bd7c-4344469f659b": {
+    "url": "db://assets/bundles/stage/models/sheep_snow.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "b10023d2-c977-4d6e-92b4-297dc018daec": {
+    "url": "db://assets/bundles/stage/models/sheep_stone.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "62f29578-1293-4176-970e-bb51bd570978@a291e": {
+    "url": "db://assets/bundles/stage/models/sheep_lantern.glb@a291e",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "4d35f96a-4ef2-464b-87de-127f00eac92b@addea": {
+    "url": "db://assets/bundles/stage/models/sheep_lamp.glb@addea",
+    "value": {
+      "depends": [
+        "4d35f96a-4ef2-464b-87de-127f00eac92b@250b3"
+      ]
+    },
+    "versionCode": 1
+  },
+  "e2a1261d-e51d-438e-9b42-1b07f7f2a0a1": {
+    "url": "db://assets/bundles/stage/models/sheep_tangyuan.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "62f29578-1293-4176-970e-bb51bd570978@d731d": {
+    "url": "db://assets/bundles/stage/models/sheep_lantern.glb@d731d",
+    "value": {
+      "depends": [
+        "62f29578-1293-4176-970e-bb51bd570978@a291e"
+      ]
+    },
+    "versionCode": 1
+  },
+  "1b6cbd95-9a7e-4438-b207-1d8b5ed39947": {
+    "url": "db://assets/bundles/stage/models/shop.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "ecd8a41a-33d2-49e9-b0b7-9fdbb8b495a3@d3d9d": {
+    "url": "db://assets/bundles/stage/models/sheep_orange.glb@d3d9d",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "1f3435a9-c218-49fe-bd7c-4344469f659b@1c3ec": {
+    "url": "db://assets/bundles/stage/models/sheep_snow.glb@1c3ec",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "b10023d2-c977-4d6e-92b4-297dc018daec@da747": {
+    "url": "db://assets/bundles/stage/models/sheep_stone.glb@da747",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "ecd8a41a-33d2-49e9-b0b7-9fdbb8b495a3@c8080": {
+    "url": "db://assets/bundles/stage/models/sheep_orange.glb@c8080",
+    "value": {
+      "depends": [
+        "ecd8a41a-33d2-49e9-b0b7-9fdbb8b495a3@d3d9d"
+      ]
+    },
+    "versionCode": 1
+  },
+  "d2134cad-99e6-4f57-afe4-132955b58de3": {
+    "url": "db://assets/bundles/stage/models/slipper.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "e2a1261d-e51d-438e-9b42-1b07f7f2a0a1@23ece": {
+    "url": "db://assets/bundles/stage/models/sheep_tangyuan.glb@23ece",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "1f3435a9-c218-49fe-bd7c-4344469f659b@4275f": {
+    "url": "db://assets/bundles/stage/models/sheep_snow.glb@4275f",
+    "value": {
+      "depends": [
+        "1f3435a9-c218-49fe-bd7c-4344469f659b@1c3ec"
+      ]
+    },
+    "versionCode": 1
+  },
+  "a3dc98b9-c4f7-4a92-b000-bd735ff479d0": {
+    "url": "db://assets/bundles/stage/models/snackbox.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "b10023d2-c977-4d6e-92b4-297dc018daec@f1d39": {
+    "url": "db://assets/bundles/stage/models/sheep_stone.glb@f1d39",
+    "value": {
+      "depends": [
+        "b10023d2-c977-4d6e-92b4-297dc018daec@da747"
+      ]
+    },
+    "versionCode": 1
+  },
+  "79529f87-1fbf-4599-8197-fc143810ce51": {
+    "url": "db://assets/bundles/stage/models/snowman.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "1b6cbd95-9a7e-4438-b207-1d8b5ed39947@208dd": {
+    "url": "db://assets/bundles/stage/models/shop.glb@208dd",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "e2a1261d-e51d-438e-9b42-1b07f7f2a0a1@00459": {
+    "url": "db://assets/bundles/stage/models/sheep_tangyuan.glb@00459",
+    "value": {
+      "depends": [
+        "e2a1261d-e51d-438e-9b42-1b07f7f2a0a1@23ece"
+      ]
+    },
+    "versionCode": 1
+  },
+  "396178a2-e56f-4353-9831-1cfb87d00160": {
+    "url": "db://assets/bundles/stage/models/soda.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "1b6cbd95-9a7e-4438-b207-1d8b5ed39947@3b21b": {
+    "url": "db://assets/bundles/stage/models/shop.glb@3b21b",
+    "value": {
+      "depends": [
+        "1b6cbd95-9a7e-4438-b207-1d8b5ed39947@208dd"
+      ]
+    },
+    "versionCode": 1
+  },
+  "e6c3ad1d-7344-4ddc-9d70-28765a67e3fb": {
+    "url": "db://assets/bundles/stage/models/speaker.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "d2134cad-99e6-4f57-afe4-132955b58de3@4679d": {
+    "url": "db://assets/bundles/stage/models/slipper.glb@4679d",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "a3dc98b9-c4f7-4a92-b000-bd735ff479d0@66bb1": {
+    "url": "db://assets/bundles/stage/models/snackbox.glb@66bb1",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "d2134cad-99e6-4f57-afe4-132955b58de3@dc569": {
+    "url": "db://assets/bundles/stage/models/slipper.glb@dc569",
+    "value": {
+      "depends": [
+        "d2134cad-99e6-4f57-afe4-132955b58de3@4679d"
+      ]
+    },
+    "versionCode": 1
+  },
+  "7a733390-dfc8-4e0d-923a-975a8a70b00b": {
+    "url": "db://assets/bundles/stage/models/spoon.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "79529f87-1fbf-4599-8197-fc143810ce51@35ab5": {
+    "url": "db://assets/bundles/stage/models/snowman.glb@35ab5",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "396178a2-e56f-4353-9831-1cfb87d00160@a8df0": {
+    "url": "db://assets/bundles/stage/models/soda.glb@a8df0",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "a3dc98b9-c4f7-4a92-b000-bd735ff479d0@04d2e": {
+    "url": "db://assets/bundles/stage/models/snackbox.glb@04d2e",
+    "value": {
+      "depends": [
+        "a3dc98b9-c4f7-4a92-b000-bd735ff479d0@66bb1"
+      ]
+    },
+    "versionCode": 1
+  },
+  "39c947b5-7ac7-4a15-ae1b-5fd9e7e9f59f": {
+    "url": "db://assets/bundles/stage/models/springroll.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "79529f87-1fbf-4599-8197-fc143810ce51@cc236": {
+    "url": "db://assets/bundles/stage/models/snowman.glb@cc236",
+    "value": {
+      "depends": [
+        "79529f87-1fbf-4599-8197-fc143810ce51@35ab5"
+      ]
+    },
+    "versionCode": 1
+  },
+  "fb11c883-c81c-4f54-8fe6-b5a40da150fc": {
+    "url": "db://assets/bundles/stage/models/stage.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "e6c3ad1d-7344-4ddc-9d70-28765a67e3fb@da327": {
+    "url": "db://assets/bundles/stage/models/speaker.glb@da327",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "396178a2-e56f-4353-9831-1cfb87d00160@fdc1e": {
+    "url": "db://assets/bundles/stage/models/soda.glb@fdc1e",
+    "value": {
+      "depends": [
+        "396178a2-e56f-4353-9831-1cfb87d00160@a8df0"
+      ]
+    },
+    "versionCode": 1
+  },
+  "fa281488-3ef9-4734-b87d-8697d03477ab": {
+    "url": "db://assets/bundles/stage/models/stall_food.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "e6c3ad1d-7344-4ddc-9d70-28765a67e3fb@0799d": {
+    "url": "db://assets/bundles/stage/models/speaker.glb@0799d",
+    "value": {
+      "depends": [
+        "e6c3ad1d-7344-4ddc-9d70-28765a67e3fb@da327"
+      ]
+    },
+    "versionCode": 1
+  },
+  "0b573f06-8a11-4e7c-aecc-2f66a9ef2899": {
+    "url": "db://assets/bundles/stage/models/stall_goods.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "7a733390-dfc8-4e0d-923a-975a8a70b00b@52cc4": {
+    "url": "db://assets/bundles/stage/models/spoon.glb@52cc4",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "39c947b5-7ac7-4a15-ae1b-5fd9e7e9f59f@5c4bf": {
+    "url": "db://assets/bundles/stage/models/springroll.glb@5c4bf",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "fb11c883-c81c-4f54-8fe6-b5a40da150fc@38690": {
+    "url": "db://assets/bundles/stage/models/stage.glb@38690",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "7a733390-dfc8-4e0d-923a-975a8a70b00b@f5c7e": {
+    "url": "db://assets/bundles/stage/models/spoon.glb@f5c7e",
+    "value": {
+      "depends": [
+        "7a733390-dfc8-4e0d-923a-975a8a70b00b@52cc4"
+      ]
+    },
+    "versionCode": 1
+  },
+  "503667e2-4d9a-45c8-a1e7-e221691ade1c": {
+    "url": "db://assets/bundles/stage/models/stall_lantern.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "39c947b5-7ac7-4a15-ae1b-5fd9e7e9f59f@9e6e9": {
+    "url": "db://assets/bundles/stage/models/springroll.glb@9e6e9",
+    "value": {
+      "depends": [
+        "39c947b5-7ac7-4a15-ae1b-5fd9e7e9f59f@5c4bf"
+      ]
+    },
+    "versionCode": 1
+  },
+  "fa281488-3ef9-4734-b87d-8697d03477ab@60f52": {
+    "url": "db://assets/bundles/stage/models/stall_food.glb@60f52",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "ca441860-31f7-490b-8201-57ca07c4e1c3": {
+    "url": "db://assets/bundles/stage/models/stonelion.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "fb11c883-c81c-4f54-8fe6-b5a40da150fc@81ee0": {
+    "url": "db://assets/bundles/stage/models/stage.glb@81ee0",
+    "value": {
+      "depends": [
+        "fb11c883-c81c-4f54-8fe6-b5a40da150fc@38690"
+      ]
+    },
+    "versionCode": 1
+  },
+  "3db601cf-d98f-4e99-b2a9-dc0cfab19faf": {
+    "url": "db://assets/bundles/stage/models/stool.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "0b573f06-8a11-4e7c-aecc-2f66a9ef2899@66cd4": {
+    "url": "db://assets/bundles/stage/models/stall_goods.glb@66cd4",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "fa281488-3ef9-4734-b87d-8697d03477ab@f4ea5": {
+    "url": "db://assets/bundles/stage/models/stall_food.glb@f4ea5",
+    "value": {
+      "depends": [
+        "fa281488-3ef9-4734-b87d-8697d03477ab@60f52"
+      ]
+    },
+    "versionCode": 1
+  },
+  "6917b834-4bfe-4e37-922a-bb62ce734a88": {
+    "url": "db://assets/bundles/stage/models/suitcase.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "0b573f06-8a11-4e7c-aecc-2f66a9ef2899@ab992": {
+    "url": "db://assets/bundles/stage/models/stall_goods.glb@ab992",
+    "value": {
+      "depends": [
+        "0b573f06-8a11-4e7c-aecc-2f66a9ef2899@66cd4"
+      ]
+    },
+    "versionCode": 1
+  },
+  "4c9df4ce-1ca2-4bec-95d6-8af5b3cdfe46": {
+    "url": "db://assets/bundles/stage/models/table.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "503667e2-4d9a-45c8-a1e7-e221691ade1c@60618": {
+    "url": "db://assets/bundles/stage/models/stall_lantern.glb@60618",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "6917b834-4bfe-4e37-922a-bb62ce734a88@15321": {
+    "url": "db://assets/bundles/stage/models/suitcase.glb@15321",
+    "value": {
+      "depends": [
+        "6917b834-4bfe-4e37-922a-bb62ce734a88@92e7a"
+      ]
+    },
+    "versionCode": 1
+  },
+  "3db601cf-d98f-4e99-b2a9-dc0cfab19faf@129dd": {
+    "url": "db://assets/bundles/stage/models/stool.glb@129dd",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "ca441860-31f7-490b-8201-57ca07c4e1c3@23228": {
+    "url": "db://assets/bundles/stage/models/stonelion.glb@23228",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "503667e2-4d9a-45c8-a1e7-e221691ade1c@6b851": {
+    "url": "db://assets/bundles/stage/models/stall_lantern.glb@6b851",
+    "value": {
+      "depends": [
+        "503667e2-4d9a-45c8-a1e7-e221691ade1c@60618"
+      ]
+    },
+    "versionCode": 1
+  },
+  "2da629c0-d929-4e45-bebe-8abe47c07f74": {
+    "url": "db://assets/bundles/stage/models/tanghulu.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "4c9df4ce-1ca2-4bec-95d6-8af5b3cdfe46@94121": {
+    "url": "db://assets/bundles/stage/models/table.glb@94121",
+    "value": {
+      "depends": [
+        "4c9df4ce-1ca2-4bec-95d6-8af5b3cdfe46@49ac4"
+      ]
+    },
+    "versionCode": 1
+  },
+  "3db601cf-d98f-4e99-b2a9-dc0cfab19faf@956ad": {
+    "url": "db://assets/bundles/stage/models/stool.glb@956ad",
+    "value": {
+      "depends": [
+        "3db601cf-d98f-4e99-b2a9-dc0cfab19faf@129dd"
+      ]
+    },
+    "versionCode": 1
+  },
+  "38af31d6-fae0-48d0-8b3b-5f0d11fa814d": {
+    "url": "db://assets/bundles/stage/models/tangyuan.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "ca441860-31f7-490b-8201-57ca07c4e1c3@6a375": {
+    "url": "db://assets/bundles/stage/models/stonelion.glb@6a375",
+    "value": {
+      "depends": [
+        "ca441860-31f7-490b-8201-57ca07c4e1c3@23228"
+      ]
+    },
+    "versionCode": 1
+  },
+  "bb8e182d-e3a2-409b-8c6a-a3e7d0dda0ce": {
+    "url": "db://assets/bundles/stage/models/teacup.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "6917b834-4bfe-4e37-922a-bb62ce734a88@92e7a": {
+    "url": "db://assets/bundles/stage/models/suitcase.glb@92e7a",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "abb0cd24-ad1b-46c8-aea6-9f7091af3836": {
+    "url": "db://assets/bundles/stage/models/teapot.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "4c9df4ce-1ca2-4bec-95d6-8af5b3cdfe46@49ac4": {
+    "url": "db://assets/bundles/stage/models/table.glb@49ac4",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "8226fb9e-a885-4a3c-a62f-04fd12fecf96": {
+    "url": "db://assets/bundles/stage/models/temple.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "2da629c0-d929-4e45-bebe-8abe47c07f74@4a9b5": {
+    "url": "db://assets/bundles/stage/models/tanghulu.glb@4a9b5",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "38af31d6-fae0-48d0-8b3b-5f0d11fa814d@4592d": {
+    "url": "db://assets/bundles/stage/models/tangyuan.glb@4592d",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "bb8e182d-e3a2-409b-8c6a-a3e7d0dda0ce@59c10": {
+    "url": "db://assets/bundles/stage/models/teacup.glb@59c10",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "2da629c0-d929-4e45-bebe-8abe47c07f74@4f97a": {
+    "url": "db://assets/bundles/stage/models/tanghulu.glb@4f97a",
+    "value": {
+      "depends": [
+        "2da629c0-d929-4e45-bebe-8abe47c07f74@4a9b5"
+      ]
+    },
+    "versionCode": 1
+  },
+  "d20cc9ba-b1ee-41ba-8514-159e411d5453": {
+    "url": "db://assets/bundles/stage/models/thermos.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "38af31d6-fae0-48d0-8b3b-5f0d11fa814d@d2e0e": {
+    "url": "db://assets/bundles/stage/models/tangyuan.glb@d2e0e",
+    "value": {
+      "depends": [
+        "38af31d6-fae0-48d0-8b3b-5f0d11fa814d@4592d"
+      ]
+    },
+    "versionCode": 1
+  },
+  "79434ff5-e0af-4026-98bc-5407c86dac76": {
+    "url": "db://assets/bundles/stage/models/train.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "bb8e182d-e3a2-409b-8c6a-a3e7d0dda0ce@8d413": {
+    "url": "db://assets/bundles/stage/models/teacup.glb@8d413",
+    "value": {
+      "depends": [
+        "bb8e182d-e3a2-409b-8c6a-a3e7d0dda0ce@59c10"
+      ]
+    },
+    "versionCode": 1
+  },
+  "9c335204-1591-4b5e-9d31-45714eca7813": {
+    "url": "db://assets/bundles/stage/models/trike.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "abb0cd24-ad1b-46c8-aea6-9f7091af3836@d68fa": {
+    "url": "db://assets/bundles/stage/models/teapot.glb@d68fa",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "8226fb9e-a885-4a3c-a62f-04fd12fecf96@ed3bd": {
+    "url": "db://assets/bundles/stage/models/temple.glb@ed3bd",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "abb0cd24-ad1b-46c8-aea6-9f7091af3836@46b05": {
+    "url": "db://assets/bundles/stage/models/teapot.glb@46b05",
+    "value": {
+      "depends": [
+        "abb0cd24-ad1b-46c8-aea6-9f7091af3836@d68fa"
+      ]
+    },
+    "versionCode": 1
+  },
+  "fcef0014-38d8-4a8b-8fad-4bece9ad7576": {
+    "url": "db://assets/bundles/stage/models/tv.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "8226fb9e-a885-4a3c-a62f-04fd12fecf96@ecd71": {
+    "url": "db://assets/bundles/stage/models/temple.glb@ecd71",
+    "value": {
+      "depends": [
+        "8226fb9e-a885-4a3c-a62f-04fd12fecf96@ed3bd"
+      ]
+    },
+    "versionCode": 1
+  },
+  "e0871c34-0f47-439e-b574-4ad5dfb2cfca": {
+    "url": "db://assets/bundles/stage/models/tvtower.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "d20cc9ba-b1ee-41ba-8514-159e411d5453@f096a": {
+    "url": "db://assets/bundles/stage/models/thermos.glb@f096a",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "79434ff5-e0af-4026-98bc-5407c86dac76@7e193": {
+    "url": "db://assets/bundles/stage/models/train.glb@7e193",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "9c335204-1591-4b5e-9d31-45714eca7813@4c752": {
+    "url": "db://assets/bundles/stage/models/trike.glb@4c752",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "d20cc9ba-b1ee-41ba-8514-159e411d5453@d2ce0": {
+    "url": "db://assets/bundles/stage/models/thermos.glb@d2ce0",
+    "value": {
+      "depends": [
+        "d20cc9ba-b1ee-41ba-8514-159e411d5453@f096a"
+      ]
+    },
+    "versionCode": 1
+  },
+  "0c25457a-bb61-4b0f-a218-1ca845aeb688": {
+    "url": "db://assets/bundles/stage/models/uncle.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "79434ff5-e0af-4026-98bc-5407c86dac76@5f093": {
+    "url": "db://assets/bundles/stage/models/train.glb@5f093",
+    "value": {
+      "depends": [
+        "79434ff5-e0af-4026-98bc-5407c86dac76@7e193"
+      ]
+    },
+    "versionCode": 1
+  },
+  "3042963b-f93a-49b9-83bc-880a3cc61f94": {
+    "url": "db://assets/bundles/stage/models/van.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "9c335204-1591-4b5e-9d31-45714eca7813@46dc0": {
+    "url": "db://assets/bundles/stage/models/trike.glb@46dc0",
+    "value": {
+      "depends": [
+        "9c335204-1591-4b5e-9d31-45714eca7813@4c752"
+      ]
+    },
+    "versionCode": 1
+  },
+  "2d6b99ac-0ce2-4112-aea2-1a77c7b49393": {
+    "url": "db://assets/bundles/stage/models/vendor.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "fcef0014-38d8-4a8b-8fad-4bece9ad7576@6217e": {
+    "url": "db://assets/bundles/stage/models/tv.glb@6217e",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "e0871c34-0f47-439e-b574-4ad5dfb2cfca@35325": {
+    "url": "db://assets/bundles/stage/models/tvtower.glb@35325",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "0c25457a-bb61-4b0f-a218-1ca845aeb688@53359": {
+    "url": "db://assets/bundles/stage/models/uncle.glb@53359",
+    "value": {
+      "depends": [
+        "0c25457a-bb61-4b0f-a218-1ca845aeb688@b9ced"
+      ]
+    },
+    "versionCode": 1
+  },
+  "fcef0014-38d8-4a8b-8fad-4bece9ad7576@7eb5c": {
+    "url": "db://assets/bundles/stage/models/tv.glb@7eb5c",
+    "value": {
+      "depends": [
+        "fcef0014-38d8-4a8b-8fad-4bece9ad7576@6217e"
+      ]
+    },
+    "versionCode": 1
+  },
+  "9ee68130-54a5-421f-a0a4-e59aa52bcadc": {
+    "url": "db://assets/bundles/stage/models/wall.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "2d6b99ac-0ce2-4112-aea2-1a77c7b49393@52044": {
+    "url": "db://assets/bundles/stage/models/vendor.glb@52044",
+    "value": {
+      "depends": [
+        "2d6b99ac-0ce2-4112-aea2-1a77c7b49393@3f503"
+      ]
+    },
+    "versionCode": 1
+  },
+  "e0871c34-0f47-439e-b574-4ad5dfb2cfca@7725a": {
+    "url": "db://assets/bundles/stage/models/tvtower.glb@7725a",
+    "value": {
+      "depends": [
+        "e0871c34-0f47-439e-b574-4ad5dfb2cfca@35325"
+      ]
+    },
+    "versionCode": 1
+  },
+  "9a3cb17b-a915-427f-bd71-2bc87a7839e3": {
+    "url": "db://assets/bundles/stage/models/walnut.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "3042963b-f93a-49b9-83bc-880a3cc61f94@f95e0": {
+    "url": "db://assets/bundles/stage/models/van.glb@f95e0",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "3042963b-f93a-49b9-83bc-880a3cc61f94@62c51": {
+    "url": "db://assets/bundles/stage/models/van.glb@62c51",
+    "value": {
+      "depends": [
+        "3042963b-f93a-49b9-83bc-880a3cc61f94@f95e0"
+      ]
+    },
+    "versionCode": 1
+  },
+  "0c25457a-bb61-4b0f-a218-1ca845aeb688@b9ced": {
+    "url": "db://assets/bundles/stage/models/uncle.glb@b9ced",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "dcf7886c-ffc1-4f3e-a29c-11a539999372": {
+    "url": "db://assets/bundles/stage/models/watertower.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "be87ebb4-6266-4d1a-a499-d1d5bb545a21": {
+    "url": "db://assets/bundles/stage/models/winecup.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "2d6b99ac-0ce2-4112-aea2-1a77c7b49393@3f503": {
+    "url": "db://assets/bundles/stage/models/vendor.glb@3f503",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "420770e0-64d7-496f-888a-2948b9fbe4b5": {
+    "url": "db://assets/bundles/stage/models/woodpile.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "9ee68130-54a5-421f-a0a4-e59aa52bcadc@1d0c0": {
+    "url": "db://assets/bundles/stage/models/wall.glb@1d0c0",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "9a3cb17b-a915-427f-bd71-2bc87a7839e3@650a5": {
+    "url": "db://assets/bundles/stage/models/walnut.glb@650a5",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "9ee68130-54a5-421f-a0a4-e59aa52bcadc@e87ad": {
+    "url": "db://assets/bundles/stage/models/wall.glb@e87ad",
+    "value": {
+      "depends": [
+        "9ee68130-54a5-421f-a0a4-e59aa52bcadc@1d0c0"
+      ]
+    },
+    "versionCode": 1
+  },
+  "ea6a40fa-143d-4c8d-9d37-0f588313c2d2": {
+    "url": "db://assets/bundles/stage/textures/brick.jpg",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "9a3cb17b-a915-427f-bd71-2bc87a7839e3@dd3c3": {
+    "url": "db://assets/bundles/stage/models/walnut.glb@dd3c3",
+    "value": {
+      "depends": [
+        "9a3cb17b-a915-427f-bd71-2bc87a7839e3@650a5"
+      ]
+    },
+    "versionCode": 1
+  },
+  "6380dd6f-21da-498b-9531-bed6d7c2dd69": {
+    "url": "db://assets/bundles/stage/textures/cloth.jpg",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "dcf7886c-ffc1-4f3e-a29c-11a539999372@ba5da": {
+    "url": "db://assets/bundles/stage/models/watertower.glb@ba5da",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "be87ebb4-6266-4d1a-a499-d1d5bb545a21@6457c": {
+    "url": "db://assets/bundles/stage/models/winecup.glb@6457c",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "420770e0-64d7-496f-888a-2948b9fbe4b5@ff0e0": {
+    "url": "db://assets/bundles/stage/models/woodpile.glb@ff0e0",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "dcf7886c-ffc1-4f3e-a29c-11a539999372@dfda3": {
+    "url": "db://assets/bundles/stage/models/watertower.glb@dfda3",
+    "value": {
+      "depends": [
+        "dcf7886c-ffc1-4f3e-a29c-11a539999372@ba5da"
+      ]
+    },
+    "versionCode": 1
+  },
+  "16855070-0630-4c6f-8d16-ef307196e760": {
+    "url": "db://assets/bundles/stage/textures/slab.jpg",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "be87ebb4-6266-4d1a-a499-d1d5bb545a21@f6fcb": {
+    "url": "db://assets/bundles/stage/models/winecup.glb@f6fcb",
+    "value": {
+      "depends": [
+        "be87ebb4-6266-4d1a-a499-d1d5bb545a21@6457c"
+      ]
+    },
+    "versionCode": 1
+  },
+  "420770e0-64d7-496f-888a-2948b9fbe4b5@f738a": {
+    "url": "db://assets/bundles/stage/models/woodpile.glb@f738a",
+    "value": {
+      "depends": [
+        "420770e0-64d7-496f-888a-2948b9fbe4b5@ff0e0"
+      ]
+    },
+    "versionCode": 1
+  },
+  "8fb42e14-40d3-49d8-8cbf-b5f822b296e2": {
+    "url": "db://assets/bundles/stage/textures/snow.jpg",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "0827764e-571d-4907-ab8d-612fabea2fb8": {
+    "url": "db://assets/bundles/stage/textures/tex0.jpg",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "ea6a40fa-143d-4c8d-9d37-0f588313c2d2@6c48a": {
+    "url": "db://assets/bundles/stage/textures/brick.jpg@6c48a",
+    "value": {
+      "depends": [
+        "ea6a40fa-143d-4c8d-9d37-0f588313c2d2"
+      ]
+    },
+    "versionCode": 1
+  },
+  "1ca17e52-48fe-4e88-8627-62f8d3a28bc7": {
+    "url": "db://assets/bundles/stage/textures/tex1.jpg",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "6380dd6f-21da-498b-9531-bed6d7c2dd69@6c48a": {
+    "url": "db://assets/bundles/stage/textures/cloth.jpg@6c48a",
+    "value": {
+      "depends": [
+        "6380dd6f-21da-498b-9531-bed6d7c2dd69"
+      ]
+    },
+    "versionCode": 1
+  },
+  "e82ea136-ebcb-4ee5-9703-a3e675a6231f": {
+    "url": "db://assets/bundles/stage/textures/tex2.jpg",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "16855070-0630-4c6f-8d16-ef307196e760@6c48a": {
+    "url": "db://assets/bundles/stage/textures/slab.jpg@6c48a",
+    "value": {
+      "depends": [
+        "16855070-0630-4c6f-8d16-ef307196e760"
+      ]
+    },
+    "versionCode": 1
+  },
+  "2fe38fec-a6a3-48f5-9458-336459cc0d50": {
+    "url": "db://assets/bundles/stage/textures/tex3.webp",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "8fb42e14-40d3-49d8-8cbf-b5f822b296e2@6c48a": {
+    "url": "db://assets/bundles/stage/textures/snow.jpg@6c48a",
+    "value": {
+      "depends": [
+        "8fb42e14-40d3-49d8-8cbf-b5f822b296e2"
+      ]
+    },
+    "versionCode": 1
+  },
+  "7182074f-7026-467f-8863-2f787981cc18": {
+    "url": "db://assets/bundles/stage/textures/wool.jpg",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "0827764e-571d-4907-ab8d-612fabea2fb8@6c48a": {
+    "url": "db://assets/bundles/stage/textures/tex0.jpg@6c48a",
+    "value": {
+      "depends": [
+        "0827764e-571d-4907-ab8d-612fabea2fb8"
+      ]
+    },
+    "versionCode": 1
+  },
+  "e82ea136-ebcb-4ee5-9703-a3e675a6231f@6c48a": {
+    "url": "db://assets/bundles/stage/textures/tex2.jpg@6c48a",
+    "value": {
+      "depends": [
+        "e82ea136-ebcb-4ee5-9703-a3e675a6231f"
+      ]
+    },
+    "versionCode": 1
+  },
+  "1ca17e52-48fe-4e88-8627-62f8d3a28bc7@6c48a": {
+    "url": "db://assets/bundles/stage/textures/tex1.jpg@6c48a",
+    "value": {
+      "depends": [
+        "1ca17e52-48fe-4e88-8627-62f8d3a28bc7"
+      ]
+    },
+    "versionCode": 1
+  },
+  "7182074f-7026-467f-8863-2f787981cc18@6c48a": {
+    "url": "db://assets/bundles/stage/textures/wool.jpg@6c48a",
+    "value": {
+      "depends": [
+        "7182074f-7026-467f-8863-2f787981cc18"
+      ]
+    },
+    "versionCode": 1
+  },
+  "2fe38fec-a6a3-48f5-9458-336459cc0d50@6c48a": {
+    "url": "db://assets/bundles/stage/textures/tex3.webp@6c48a",
+    "value": {
+      "depends": [
+        "2fe38fec-a6a3-48f5-9458-336459cc0d50"
+      ]
+    },
+    "versionCode": 1
+  },
+  "0bb4cc9f-5137-4953-9e51-f1371d3420cb": {
+    "url": "db://assets/scenes/Main.scene",
+    "value": {
+      "depends": [
+        "c8f66d17-351a-48da-a12c-0212d28575c4"
+      ],
+      "dependScripts": [
+        "05987cd2-1193-4ea6-a8b7-dd81d1fd3098"
+      ]
+    },
+    "versionCode": 2
+  },
+  "14a892c3-bdef-482c-8daa-51bb2c8f767f": {
+    "url": "db://assets/bundles/stage/textures/tex3.jpg",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "14a892c3-bdef-482c-8daa-51bb2c8f767f@6c48a": {
+    "url": "db://assets/bundles/stage/textures/tex3.jpg@6c48a",
+    "value": {
+      "depends": [
+        "14a892c3-bdef-482c-8daa-51bb2c8f767f"
+      ]
+    },
+    "versionCode": 1
+  },
+  "a8d42f07-6d61-48e6-bf37-c291ba0078a7": {
+    "url": "db://assets/scripts/render/GameHud.ts",
+    "value": {},
+    "versionCode": 1
+  },
+  "82fd6124-1213-40c6-8ab7-5f89bcab9866": {
+    "url": "db://assets/bundles/stage/models/hero.glb",
+    "value": {},
+    "versionCode": 3
+  },
+  "82fd6124-1213-40c6-8ab7-5f89bcab9866@b7a0c": {
+    "url": "db://assets/bundles/stage/models/hero.glb@b7a0c",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "82fd6124-1213-40c6-8ab7-5f89bcab9866@d034d": {
+    "url": "db://assets/bundles/stage/models/hero.glb@d034d",
+    "value": {
+      "depends": [
+        "82fd6124-1213-40c6-8ab7-5f89bcab9866@b7a0c"
+      ]
+    },
+    "versionCode": 1
+  },
+  "4d53087a-a0b7-4d4d-8a06-8f8eb8c9aa69": {
+    "url": "db://assets/bundles/stage/textures/hero.jpg",
+    "value": {
+      "depends": []
+    },
+    "versionCode": 1
+  },
+  "4d53087a-a0b7-4d4d-8a06-8f8eb8c9aa69@6c48a": {
+    "url": "db://assets/bundles/stage/textures/hero.jpg@6c48a",
+    "value": {
+      "depends": [
+        "4d53087a-a0b7-4d4d-8a06-8f8eb8c9aa69"
+      ]
+    },
+    "versionCode": 1
+  }
+}

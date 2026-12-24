@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "7b0edf6d-1b71-45cc-85c8-45e94a30de9e",
+  "files": [],
+  "subMetas": {
+    "1af65": {
+      "importer": "gltf-mesh",
+      "uuid": "7b0edf6d-1b71-45cc-85c8-45e94a30de9e@1af65",
+      "displayName": "",
+      "id": "1af65",
+      "name": "citygate.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 999
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "74bb8": {
+      "importer": "gltf-scene",
+      "uuid": "7b0edf6d-1b71-45cc-85c8-45e94a30de9e@74bb8",
+      "displayName": "",
+      "id": "74bb8",
+      "name": "citygate.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "7b0edf6d-1b71-45cc-85c8-45e94a30de9e@1af65"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "7b0edf6d-1b71-45cc-85c8-45e94a30de9e@74bb8"
+      ]
+    }
+  }
+}

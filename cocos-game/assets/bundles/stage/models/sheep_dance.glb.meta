@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "daa9bab2-5cee-41df-ab6e-10bc647912f6",
+  "files": [],
+  "subMetas": {
+    "babd5": {
+      "importer": "gltf-mesh",
+      "uuid": "daa9bab2-5cee-41df-ab6e-10bc647912f6@babd5",
+      "displayName": "",
+      "id": "babd5",
+      "name": "sheep_dance.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 960
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "617b3": {
+      "importer": "gltf-scene",
+      "uuid": "daa9bab2-5cee-41df-ab6e-10bc647912f6@617b3",
+      "displayName": "",
+      "id": "617b3",
+      "name": "sheep_dance.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "daa9bab2-5cee-41df-ab6e-10bc647912f6@babd5"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "daa9bab2-5cee-41df-ab6e-10bc647912f6@617b3"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "c068bd40-7076-42fe-a0d3-74a3e29abd08",
+  "files": [],
+  "subMetas": {
+    "4b7b4": {
+      "importer": "gltf-mesh",
+      "uuid": "c068bd40-7076-42fe-a0d3-74a3e29abd08@4b7b4",
+      "displayName": "",
+      "id": "4b7b4",
+      "name": "mahjong_fa.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 132
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "133cc": {
+      "importer": "gltf-scene",
+      "uuid": "c068bd40-7076-42fe-a0d3-74a3e29abd08@133cc",
+      "displayName": "",
+      "id": "133cc",
+      "name": "mahjong_fa.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "c068bd40-7076-42fe-a0d3-74a3e29abd08@4b7b4"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "c068bd40-7076-42fe-a0d3-74a3e29abd08@133cc"
+      ]
+    }
+  }
+}

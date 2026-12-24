@@ -1,0 +1,22 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "f33498b4-4c09-4a83-a150-bc91b96be965",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "ui",
+    "priority": 6,
+    "compressionType": {
+      "mini-game": "subpackage",
+      "wechatgame": "subpackage",
+      "default": "merge_dep"
+    },
+    "isRemoteBundle": {
+      "mini-game": false,
+      "wechatgame": false
+    }
+  }
+}

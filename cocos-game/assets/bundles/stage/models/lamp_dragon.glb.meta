@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "cedb87e3-c845-4f9c-87dd-d2cbdb6a8ffe",
+  "files": [],
+  "subMetas": {
+    "6a6e7": {
+      "importer": "gltf-mesh",
+      "uuid": "cedb87e3-c845-4f9c-87dd-d2cbdb6a8ffe@6a6e7",
+      "displayName": "",
+      "id": "6a6e7",
+      "name": "lamp_dragon.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 999
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ab3b2": {
+      "importer": "gltf-scene",
+      "uuid": "cedb87e3-c845-4f9c-87dd-d2cbdb6a8ffe@ab3b2",
+      "displayName": "",
+      "id": "ab3b2",
+      "name": "lamp_dragon.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "cedb87e3-c845-4f9c-87dd-d2cbdb6a8ffe@6a6e7"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "cedb87e3-c845-4f9c-87dd-d2cbdb6a8ffe@ab3b2"
+      ]
+    }
+  }
+}

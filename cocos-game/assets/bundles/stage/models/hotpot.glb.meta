@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "6862c194-c30f-4b96-b556-c106a37d552b",
+  "files": [],
+  "subMetas": {
+    "cebc5": {
+      "importer": "gltf-mesh",
+      "uuid": "6862c194-c30f-4b96-b556-c106a37d552b@cebc5",
+      "displayName": "",
+      "id": "cebc5",
+      "name": "hotpot.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 999
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9b9ea": {
+      "importer": "gltf-scene",
+      "uuid": "6862c194-c30f-4b96-b556-c106a37d552b@9b9ea",
+      "displayName": "",
+      "id": "9b9ea",
+      "name": "hotpot.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "6862c194-c30f-4b96-b556-c106a37d552b@cebc5"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "6862c194-c30f-4b96-b556-c106a37d552b@9b9ea"
+      ]
+    }
+  }
+}

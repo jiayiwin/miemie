@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "26b7ab20-908a-4c7b-a37e-50e990b97a66",
+  "files": [],
+  "subMetas": {
+    "24ffe": {
+      "importer": "gltf-mesh",
+      "uuid": "26b7ab20-908a-4c7b-a37e-50e990b97a66@24ffe",
+      "displayName": "",
+      "id": "24ffe",
+      "name": "kumquat.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 1388
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "951f2": {
+      "importer": "gltf-scene",
+      "uuid": "26b7ab20-908a-4c7b-a37e-50e990b97a66@951f2",
+      "displayName": "",
+      "id": "951f2",
+      "name": "kumquat.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "26b7ab20-908a-4c7b-a37e-50e990b97a66@24ffe"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "26b7ab20-908a-4c7b-a37e-50e990b97a66@951f2"
+      ]
+    }
+  }
+}

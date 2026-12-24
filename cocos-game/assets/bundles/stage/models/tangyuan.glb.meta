@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "38af31d6-fae0-48d0-8b3b-5f0d11fa814d",
+  "files": [],
+  "subMetas": {
+    "4592d": {
+      "importer": "gltf-mesh",
+      "uuid": "38af31d6-fae0-48d0-8b3b-5f0d11fa814d@4592d",
+      "displayName": "",
+      "id": "4592d",
+      "name": "tangyuan.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 270
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d2e0e": {
+      "importer": "gltf-scene",
+      "uuid": "38af31d6-fae0-48d0-8b3b-5f0d11fa814d@d2e0e",
+      "displayName": "",
+      "id": "d2e0e",
+      "name": "tangyuan.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "38af31d6-fae0-48d0-8b3b-5f0d11fa814d@4592d"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "38af31d6-fae0-48d0-8b3b-5f0d11fa814d@d2e0e"
+      ]
+    }
+  }
+}

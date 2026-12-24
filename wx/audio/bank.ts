@@ -2,6 +2,7 @@
  *  所以打包前先按同一套配方烘好，压成几条 MP3（tools/wx_audio.mjs），进了游戏再解开、照着表切成一件一件。
  *  get() 的规矩不变：还没切好就返回 null，把它在的那条提到最前，这一声跳过 */
 import type { F32 } from '../../src/audio/dsp';
+import { platform } from '../env';
 import { bytes, text } from '../files';
 import { decode, sheet } from './nodes';
 export { nearest } from '../../src/audio/range';
@@ -35,7 +36,7 @@ export class Bank {
     try { this.table = JSON.parse(await text('sfx.json')) as Table; } catch (e) { console.warn('音色表没读到，这回没有音效', e); }
     const T = this.table, bad = new Map<number, number>(); if (T) { for (const n in T.tones) if (!this.q.includes(T.tones[n][0])) this.q.push(T.tones[n][0]); for (const n of this.wait.keys()) this.rush(n); }
     // 一条一条来：同时解开几条，内存会冒个尖
-    for (let i = this.q.shift(); T && i !== undefined; i = this.q.shift()) { const t = performance.now(); try { this.cut(T, i, await decode(await bytes(T.strips[i].f)), t); } catch (e) { const n = (bad.get(i) ?? 0) + 1; bad.set(i, n); console.warn('音色没解开：' + T.strips[i].f, e); if (n < 3) { this.q.push(i); await nap(1000 * n); } } await nap(0); }
+    for (let i = this.q.shift(); T && i !== undefined; i = this.q.shift()) { const t = performance.now(); try { this.cut(T, i, await decode(await bytes(T.strips[i].f)), t); } catch (e) { const n = (bad.get(i) ?? 0) + 1; bad.set(i, n); console.warn('音色没解开：' + T.strips[i].f, e); if (n < 3) { this.q.push(i); await nap(1000 * n); } } await nap(platform === 'android' ? 120 : 0); }
     this.busy = false; for (const f of this.end.splice(0)) f();
   }
   /** 解码器有的把开头那点编码延迟裁掉，有的不裁，还会换成设备自己的采样率：先找到三个脉冲，再照表切 */
@@ -44,7 +45,7 @@ export class Bank {
     for (let o = Math.round(-0.01 * rate); o < 0.09 * rate; o++) { let s = 0; for (const m of MARKS) for (const c of ch) s += Math.abs(c[Math.round(m * rate) + o] ?? 0); if (s > top) { top = s; off = o; } } if (top < 0.5 * ch.length) throw new Error('没找到定位脉冲');
     for (const n in T.tones) {
       const [at, from, len, mul, env, most] = T.tones[n]; if (at !== i || this.done.has(n)) continue; const a = Math.round(from * k) + off, m = Math.round(len * k), out = ch.map((c) => { const x = new Float32Array(m); x.set(c.subarray(a, a + m)); /* 首尾相接的：条里在它后面多录了一段自己的开头，拿来跟真开头搭 20 毫秒，压缩的误差就不会在接缝上咔一下 */ if (n.startsWith('l_')) for (let j = 0, F = Math.round(0.02 * rate); j < F; j++) x[j] = (x[j] * j + c[a + m + j] * (F - j)) / F; if (mul !== 1) for (let j = 0; j < m; j++) x[j] *= mul; return x as F32; });
-      const v: Tone = { b: sheet(out, rate), env: Float32Array.from(env, (e) => (e / 255) ** 2 * most) as F32 }; this.done.set(n, v); this.mem += (out.length * m * 4) / 1048576; const l = this.wait.get(n); this.wait.delete(n); if (l) for (const f of l) try { f(v); } catch (e) { console.warn(e); }
+      const v: Tone = { b: sheet(platform === 'android' ? [out[0]] : out, rate), env: Float32Array.from(env, (e) => (e / 255) ** 2 * most) as F32 }; this.done.set(n, v); this.mem += ((platform === 'android' ? 1 : out.length) * m * 4) / 1048576; const l = this.wait.get(n); this.wait.delete(n); if (l) for (const f of l) try { f(v); } catch (e) { console.warn(e); }
     }
     this.cost += performance.now() - t0;
   }

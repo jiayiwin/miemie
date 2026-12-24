@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "f3642223-cde4-47ef-9f1a-393a1579e693",
+  "files": [],
+  "subMetas": {
+    "f6ce2": {
+      "importer": "gltf-mesh",
+      "uuid": "f3642223-cde4-47ef-9f1a-393a1579e693@f6ce2",
+      "displayName": "",
+      "id": "f6ce2",
+      "name": "pine.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 600
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "45b12": {
+      "importer": "gltf-scene",
+      "uuid": "f3642223-cde4-47ef-9f1a-393a1579e693@45b12",
+      "displayName": "",
+      "id": "45b12",
+      "name": "pine.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "f3642223-cde4-47ef-9f1a-393a1579e693@f6ce2"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "f3642223-cde4-47ef-9f1a-393a1579e693@45b12"
+      ]
+    }
+  }
+}

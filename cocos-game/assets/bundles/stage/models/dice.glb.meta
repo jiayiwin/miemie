@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "c8d3c4ea-223e-4068-b840-5a97fe4aabbf",
+  "files": [],
+  "subMetas": {
+    "92cef": {
+      "importer": "gltf-mesh",
+      "uuid": "c8d3c4ea-223e-4068-b840-5a97fe4aabbf@92cef",
+      "displayName": "",
+      "id": "92cef",
+      "name": "dice.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 44
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "bb6cc": {
+      "importer": "gltf-scene",
+      "uuid": "c8d3c4ea-223e-4068-b840-5a97fe4aabbf@bb6cc",
+      "displayName": "",
+      "id": "bb6cc",
+      "name": "dice.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "c8d3c4ea-223e-4068-b840-5a97fe4aabbf@92cef"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "c8d3c4ea-223e-4068-b840-5a97fe4aabbf@bb6cc"
+      ]
+    }
+  }
+}

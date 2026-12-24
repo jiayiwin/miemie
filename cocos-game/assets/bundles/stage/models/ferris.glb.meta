@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "2d4d0c3b-7e69-494a-9982-3e26b92ddfa5",
+  "files": [],
+  "subMetas": {
+    "957c3": {
+      "importer": "gltf-mesh",
+      "uuid": "2d4d0c3b-7e69-494a-9982-3e26b92ddfa5@957c3",
+      "displayName": "",
+      "id": "957c3",
+      "name": "ferris.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 1000
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e4d8a": {
+      "importer": "gltf-scene",
+      "uuid": "2d4d0c3b-7e69-494a-9982-3e26b92ddfa5@e4d8a",
+      "displayName": "",
+      "id": "e4d8a",
+      "name": "ferris.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "2d4d0c3b-7e69-494a-9982-3e26b92ddfa5@957c3"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "2d4d0c3b-7e69-494a-9982-3e26b92ddfa5@e4d8a"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "e25435e4-ab64-4542-8830-8f1652f2aceb",
+  "files": [],
+  "subMetas": {
+    "61175": {
+      "importer": "gltf-mesh",
+      "uuid": "e25435e4-ab64-4542-8830-8f1652f2aceb@61175",
+      "displayName": "",
+      "id": "61175",
+      "name": "crab.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 720
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b5c3f": {
+      "importer": "gltf-scene",
+      "uuid": "e25435e4-ab64-4542-8830-8f1652f2aceb@b5c3f",
+      "displayName": "",
+      "id": "b5c3f",
+      "name": "crab.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "e25435e4-ab64-4542-8830-8f1652f2aceb@61175"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "e25435e4-ab64-4542-8830-8f1652f2aceb@b5c3f"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "39c947b5-7ac7-4a15-ae1b-5fd9e7e9f59f",
+  "files": [],
+  "subMetas": {
+    "5c4bf": {
+      "importer": "gltf-mesh",
+      "uuid": "39c947b5-7ac7-4a15-ae1b-5fd9e7e9f59f@5c4bf",
+      "displayName": "",
+      "id": "5c4bf",
+      "name": "springroll.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 210
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9e6e9": {
+      "importer": "gltf-scene",
+      "uuid": "39c947b5-7ac7-4a15-ae1b-5fd9e7e9f59f@9e6e9",
+      "displayName": "",
+      "id": "9e6e9",
+      "name": "springroll.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "39c947b5-7ac7-4a15-ae1b-5fd9e7e9f59f@5c4bf"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "39c947b5-7ac7-4a15-ae1b-5fd9e7e9f59f@9e6e9"
+      ]
+    }
+  }
+}

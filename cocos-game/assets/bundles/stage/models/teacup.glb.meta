@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "bb8e182d-e3a2-409b-8c6a-a3e7d0dda0ce",
+  "files": [],
+  "subMetas": {
+    "59c10": {
+      "importer": "gltf-mesh",
+      "uuid": "bb8e182d-e3a2-409b-8c6a-a3e7d0dda0ce@59c10",
+      "displayName": "",
+      "id": "59c10",
+      "name": "teacup.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 359
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8d413": {
+      "importer": "gltf-scene",
+      "uuid": "bb8e182d-e3a2-409b-8c6a-a3e7d0dda0ce@8d413",
+      "displayName": "",
+      "id": "8d413",
+      "name": "teacup.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "bb8e182d-e3a2-409b-8c6a-a3e7d0dda0ce@59c10"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "bb8e182d-e3a2-409b-8c6a-a3e7d0dda0ce@8d413"
+      ]
+    }
+  }
+}

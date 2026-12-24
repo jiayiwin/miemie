@@ -1,0 +1,22 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "c4b94d74-15d7-4d2d-8fba-005a60e40f84",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "stage",
+    "priority": 5,
+    "compressionType": {
+      "mini-game": "subpackage",
+      "wechatgame": "subpackage",
+      "default": "merge_dep"
+    },
+    "isRemoteBundle": {
+      "mini-game": false,
+      "wechatgame": false
+    }
+  }
+}

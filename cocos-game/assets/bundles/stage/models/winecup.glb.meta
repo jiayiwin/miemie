@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "be87ebb4-6266-4d1a-a499-d1d5bb545a21",
+  "files": [],
+  "subMetas": {
+    "6457c": {
+      "importer": "gltf-mesh",
+      "uuid": "be87ebb4-6266-4d1a-a499-d1d5bb545a21@6457c",
+      "displayName": "",
+      "id": "6457c",
+      "name": "winecup.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 210
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f6fcb": {
+      "importer": "gltf-scene",
+      "uuid": "be87ebb4-6266-4d1a-a499-d1d5bb545a21@f6fcb",
+      "displayName": "",
+      "id": "f6fcb",
+      "name": "winecup.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "be87ebb4-6266-4d1a-a499-d1d5bb545a21@6457c"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "be87ebb4-6266-4d1a-a499-d1d5bb545a21@f6fcb"
+      ]
+    }
+  }
+}

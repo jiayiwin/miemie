@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "dd627a96-ffc4-4a48-8e1a-6d244c096013",
+  "files": [],
+  "subMetas": {
+    "dd779": {
+      "importer": "gltf-mesh",
+      "uuid": "dd627a96-ffc4-4a48-8e1a-6d244c096013@dd779",
+      "displayName": "",
+      "id": "dd779",
+      "name": "fruitbasket.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 838
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "85be0": {
+      "importer": "gltf-scene",
+      "uuid": "dd627a96-ffc4-4a48-8e1a-6d244c096013@85be0",
+      "displayName": "",
+      "id": "85be0",
+      "name": "fruitbasket.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "dd627a96-ffc4-4a48-8e1a-6d244c096013@dd779"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "dd627a96-ffc4-4a48-8e1a-6d244c096013@85be0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "97aab17d-0e28-4ae0-9860-cc4b84e71bc1",
+  "files": [],
+  "subMetas": {
+    "43710": {
+      "importer": "gltf-scene",
+      "uuid": "97aab17d-0e28-4ae0-9860-cc4b84e71bc1@43710",
+      "displayName": "",
+      "id": "43710",
+      "name": "bike.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a0d4f": {
+      "importer": "gltf-mesh",
+      "uuid": "97aab17d-0e28-4ae0-9860-cc4b84e71bc1@a0d4f",
+      "displayName": "",
+      "id": "a0d4f",
+      "name": "bike.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 691
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "97aab17d-0e28-4ae0-9860-cc4b84e71bc1@a0d4f"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "97aab17d-0e28-4ae0-9860-cc4b84e71bc1@43710"
+      ]
+    }
+  }
+}

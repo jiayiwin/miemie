@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "8a6945f4-8a40-48d3-983c-f4158ea82c4c",
+  "files": [],
+  "subMetas": {
+    "0a5ee": {
+      "importer": "gltf-mesh",
+      "uuid": "8a6945f4-8a40-48d3-983c-f4158ea82c4c@0a5ee",
+      "displayName": "",
+      "id": "0a5ee",
+      "name": "sausage.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 509
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0f310": {
+      "importer": "gltf-scene",
+      "uuid": "8a6945f4-8a40-48d3-983c-f4158ea82c4c@0f310",
+      "displayName": "",
+      "id": "0f310",
+      "name": "sausage.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "8a6945f4-8a40-48d3-983c-f4158ea82c4c@0a5ee"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "8a6945f4-8a40-48d3-983c-f4158ea82c4c@0f310"
+      ]
+    }
+  }
+}

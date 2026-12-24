@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "0839d3f4-6c2b-4392-8a1e-19b169baab20",
+  "files": [],
+  "subMetas": {
+    "1f905": {
+      "importer": "gltf-mesh",
+      "uuid": "0839d3f4-6c2b-4392-8a1e-19b169baab20@1f905",
+      "displayName": "",
+      "id": "1f905",
+      "name": "cabbage.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 270
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ad5e1": {
+      "importer": "gltf-scene",
+      "uuid": "0839d3f4-6c2b-4392-8a1e-19b169baab20@ad5e1",
+      "displayName": "",
+      "id": "ad5e1",
+      "name": "cabbage.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "0839d3f4-6c2b-4392-8a1e-19b169baab20@1f905"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "0839d3f4-6c2b-4392-8a1e-19b169baab20@ad5e1"
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "description": "羊气冲天：2027 羊年贺岁小游戏（Cocos）",
+  "compileType": "game",
+  "appid": "wxa0365d0b070d3e3a",
+  "projectname": "miemie-cocos",
+  "libVersion": "3.18.2",
+  "setting": {
+    "es6": false,
+    "postcss": false,
+    "minified": false,
+    "enhance": false,
+    "urlCheck": true,
+    "uploadWithSourceMap": false,
+    "ignoreUploadUnusedFiles": false
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "condition": {}
+}

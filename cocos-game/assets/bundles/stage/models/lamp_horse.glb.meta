@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "cd14a12b-4217-4268-9b62-0b429da7067a",
+  "files": [],
+  "subMetas": {
+    "88433": {
+      "importer": "gltf-scene",
+      "uuid": "cd14a12b-4217-4268-9b62-0b429da7067a@88433",
+      "displayName": "",
+      "id": "88433",
+      "name": "lamp_horse.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a966f": {
+      "importer": "gltf-mesh",
+      "uuid": "cd14a12b-4217-4268-9b62-0b429da7067a@a966f",
+      "displayName": "",
+      "id": "a966f",
+      "name": "lamp_horse.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 1000
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "cd14a12b-4217-4268-9b62-0b429da7067a@a966f"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "cd14a12b-4217-4268-9b62-0b429da7067a@88433"
+      ]
+    }
+  }
+}

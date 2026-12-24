@@ -30,7 +30,7 @@ export class Stage {
   /** 一直开着的循环声（滚动、引线）占几路 */ protected fixed = 0;
   /** 统计：峰值路数、让位、没抢到、音色还没做好而跳过、合并到别颗里的 */ stat = { peak: 0, stolen: 0, dropped: 0, missed: 0, merged: 0 };
   constructor(readonly ctx: BaseAudioContext, readonly bank: Bank, dest: AudioNode, readonly lite = false) {
-    this.maxVoices = lite ? 28 : 54; const G = (v = 1) => { const n = ctx.createGain(); n.gain.value = v; return n; }; this.out = G(); this.out.connect(dest); this.uiOut = G(); this.uiOut.connect(dest);
+    const wxGlobal = (globalThis as { wx?: { getDeviceInfo?: () => { platform?: string } } }).wx; const isWxAndroid = /android/i.test(String(wxGlobal?.getDeviceInfo?.().platform ?? "")); this.maxVoices = isWxAndroid ? 12 : lite ? 28 : 54; const G = (v = 1) => { const n = ctx.createGain(); n.gain.value = v; return n; }; this.out = G(); this.out.connect(dest); this.uiOut = G(); this.uiOut.connect(dest);
     // 两个空间：近处的小屋子、远处的夜空。脉冲还没算好时先不出混响，好了自动接上
     const conv = (k: 'room' | 'city', v: number) => { const p = space(ctx, k, (n, f) => bank.when(n, (x) => f(x.b))), i = G(v); i.connect(p.in); p.out.connect(this.out); return i; }; const room = conv('room', 0.5), city = lite && !CHEAP ? room : conv('city', 0.62);
     for (const b of BUS) { const n = (this.bus[b] = G()); n.connect(b === 'ui' ? this.uiOut : this.out); const r = (this.toRoom[b] = G(0)), c = (this.toCity[b] = G(0)); if (b !== 'ui') { n.connect(r); r.connect(room); n.connect(c); c.connect(city); } }
@@ -73,11 +73,11 @@ export class Stage {
     const want = v.end, e = this.fit(v); if (!e) { this.stat.dropped++; return null; } if (e < want) { dur = Math.min(dur, Math.max(0.03, e - t - 0.05)); stop = true; }
     const c = this.ctx, s = c.createBufferSource(), a = c.createGain(); s.buffer = b; s.playbackRate.value = Math.min(FAST, rate); let n: AudioNode = s; v.s = s; v.g = a.gain;
     if (o.glide) { s.playbackRate.setValueAtTime(Math.min(FAST, rate), t); s.playbackRate.exponentialRampToValueAtTime(Math.min(FAST, rate * o.glide[0]), t + o.glide[1]); }
-    if (o.lp && o.lp < 15000) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; f.Q.value = -3; n.connect(f); n = f; }
+    let filt: AudioNode | null = null; if (o.lp && o.lp < 15000) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; f.Q.value = -3; n.connect(f); n = filt = f; }
     if (o.atk) { a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + o.atk); } else a.gain.value = g; n.connect(a); n = a;
-    if (o.pan) { const p = pan(c, clamp(o.pan, -1, 1)); n.connect(p); n = p; } n.connect(this.bus[bus]); const last = n;
+    if (o.pan) { const p = pan(c, clamp(o.pan, -1, 1)); if (p) { n.connect(p); n = p; } } n.connect(this.bus[bus]); const last = n;
     if (o.loop) s.loop = true; s.start(t, off); if (stop) { a.gain.setTargetAtTime(0, t + dur, Math.min(rel, Math.max(0.02, (v.end - t - dur) / 2)) / 3); s.stop(v.end); }
-    s.onended = () => { try { s.disconnect(); a.disconnect(); if (last !== a) last.disconnect(); } catch { /* 已断开 */ } }; return this.enter(v);
+    s.onended = () => { try { s.disconnect(); if (filt) filt.disconnect(); a.disconnect(); if (last !== a) last.disconnect(); } catch { /* 已断开 */ } }; return this.enter(v);
   }
   /** 弹一个音。midi 可以带小数 */
   note(p: Pitched, midi: number, t: number, o: PlayO = {}) { const b = nearest(p, midi); return this.play(`${p}_${b}`, t, { bus: 'pick', ...o, rate: Math.pow(2, (midi - b) / 12) * (o.rate ?? 1) }); }

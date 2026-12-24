@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "619ea25a-af45-43b0-9bb5-0a3d714fbb0a",
+  "files": [],
+  "subMetas": {
+    "deaaf": {
+      "importer": "gltf-mesh",
+      "uuid": "619ea25a-af45-43b0-9bb5-0a3d714fbb0a@deaaf",
+      "displayName": "",
+      "id": "deaaf",
+      "name": "orange.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 270
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "09d3f": {
+      "importer": "gltf-scene",
+      "uuid": "619ea25a-af45-43b0-9bb5-0a3d714fbb0a@09d3f",
+      "displayName": "",
+      "id": "09d3f",
+      "name": "orange.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "619ea25a-af45-43b0-9bb5-0a3d714fbb0a@deaaf"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "619ea25a-af45-43b0-9bb5-0a3d714fbb0a@09d3f"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "c15c51bd-1e19-41e8-9e78-ad56324b06fc",
+  "files": [],
+  "subMetas": {
+    "e6dd0": {
+      "importer": "gltf-mesh",
+      "uuid": "c15c51bd-1e19-41e8-9e78-ad56324b06fc@e6dd0",
+      "displayName": "",
+      "id": "e6dd0",
+      "name": "hill.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 478
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "10c5c": {
+      "importer": "gltf-scene",
+      "uuid": "c15c51bd-1e19-41e8-9e78-ad56324b06fc@10c5c",
+      "displayName": "",
+      "id": "10c5c",
+      "name": "hill.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "c15c51bd-1e19-41e8-9e78-ad56324b06fc@e6dd0"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "c15c51bd-1e19-41e8-9e78-ad56324b06fc@10c5c"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "7ca6bebe-12aa-4993-9ef9-54992b1d8ce5",
+  "files": [],
+  "subMetas": {
+    "042e1": {
+      "importer": "gltf-mesh",
+      "uuid": "7ca6bebe-12aa-4993-9ef9-54992b1d8ce5@042e1",
+      "displayName": "",
+      "id": "042e1",
+      "name": "sheep_cotton.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 569
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cc5c8": {
+      "importer": "gltf-scene",
+      "uuid": "7ca6bebe-12aa-4993-9ef9-54992b1d8ce5@cc5c8",
+      "displayName": "",
+      "id": "cc5c8",
+      "name": "sheep_cotton.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "7ca6bebe-12aa-4993-9ef9-54992b1d8ce5@042e1"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "7ca6bebe-12aa-4993-9ef9-54992b1d8ce5@cc5c8"
+      ]
+    }
+  }
+}

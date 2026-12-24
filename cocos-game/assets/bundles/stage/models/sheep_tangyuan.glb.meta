@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "e2a1261d-e51d-438e-9b42-1b07f7f2a0a1",
+  "files": [],
+  "subMetas": {
+    "23ece": {
+      "importer": "gltf-mesh",
+      "uuid": "e2a1261d-e51d-438e-9b42-1b07f7f2a0a1@23ece",
+      "displayName": "",
+      "id": "23ece",
+      "name": "sheep_tangyuan.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 540
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "00459": {
+      "importer": "gltf-scene",
+      "uuid": "e2a1261d-e51d-438e-9b42-1b07f7f2a0a1@00459",
+      "displayName": "",
+      "id": "00459",
+      "name": "sheep_tangyuan.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "e2a1261d-e51d-438e-9b42-1b07f7f2a0a1@23ece"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "e2a1261d-e51d-438e-9b42-1b07f7f2a0a1@00459"
+      ]
+    }
+  }
+}

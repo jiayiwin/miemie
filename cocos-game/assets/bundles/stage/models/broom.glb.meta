@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "056992fb-2e4b-4201-a371-47e65b5b4cd6",
+  "files": [],
+  "subMetas": {
+    "982c5": {
+      "importer": "gltf-mesh",
+      "uuid": "056992fb-2e4b-4201-a371-47e65b5b4cd6@982c5",
+      "displayName": "",
+      "id": "982c5",
+      "name": "broom.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 162
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "fadd6": {
+      "importer": "gltf-scene",
+      "uuid": "056992fb-2e4b-4201-a371-47e65b5b4cd6@fadd6",
+      "displayName": "",
+      "id": "fadd6",
+      "name": "broom.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "056992fb-2e4b-4201-a371-47e65b5b4cd6@982c5"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "056992fb-2e4b-4201-a371-47e65b5b4cd6@fadd6"
+      ]
+    }
+  }
+}

@@ -69,7 +69,7 @@ export interface Stitch { /** 离边多远 */ in: number; c?: Thread; len?: numb
 
 class Press {
   cv = document.createElement('canvas'); gl: WebGL2RenderingContext | null = null;
-  private pr!: WebGLProgram; private U: Record<string, WebGLUniformLocation | null> = {}; private wool!: WebGLTexture; private none!: WebGLTexture;
+  private pr!: WebGLProgram; private vb!: WebGLBuffer; private U: Record<string, WebGLUniformLocation | null> = {}; private wool!: WebGLTexture; private none!: WebGLTexture;
   woolImg: CanvasImageSource | null = null; emb: CanvasImageSource | null = null; private dead = false;
   init(): boolean {
     if (this.gl || this.dead) return !!this.gl;
@@ -78,11 +78,26 @@ class Press {
     this.gl = gl; const sh = (t: number, s: string) => { const o = gl.createShader(t)!; gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error('毛毡着色器', gl.getShaderInfoLog(o)); return o; };
     const pr = (this.pr = gl.createProgram()!); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr); gl.useProgram(pr);
     for (const n of 'uSize,uPx,uTexel,uKind,uBox,uMap,uSh,uSh2,uIn,uRR,uCol,uDeep,uLite,uGrow,uK,uTh,uFuzz,uWob,uSeed,uBody,uWool,uSdf'.split(',')) this.U[n] = gl.getUniformLocation(pr, n);
-    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const b = (this.vb = gl.createBuffer()!); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(this.U.uWool, 0); gl.uniform1i(this.U.uSdf, 1);
     this.none = this.tex(new Float32Array([1e3]), 1, 1); this.wool = gl.createTexture()!; this.setWool(null);
     this.cv.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); this.gl = null; });
     this.cv.addEventListener('webglcontextrestored', () => { this.cv = document.createElement('canvas'); Ink.renew(); });
+    // 自检：真正压一块 16×16 红色毛毡并回读中心像素，若安卓驱动画不出像素则自动降级为 2D 绘制，绝不让按钮只剩虚线框
+    if (typeof gl.readPixels === 'function') {
+      this.cv.width = 64; this.cv.height = 64;
+      gl.viewport(0, 48, 16, 16); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 48, 16, 16); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, this.vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const U = this.U; gl.uniform2f(U.uSize, 16, 16); gl.uniform1f(U.uPx, 1); gl.uniform1f(U.uTexel, 1);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.wool); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.none);
+      gl.uniform3f(U.uCol, 0.8, 0.12, 0.15); gl.uniform3f(U.uDeep, 0.44, 0.03, 0.08); gl.uniform3f(U.uLite, 1, 0.4, 0.35);
+      gl.uniform1i(U.uKind, 0); gl.uniform4f(U.uBox, 8, 8, 7, 7); gl.uniform4f(U.uMap, 0, 0, 1, 1); gl.uniform2f(U.uRR, 2, 0);
+      gl.uniform1f(U.uGrow, 0); gl.uniform1f(U.uK, 0.9); gl.uniform1f(U.uTh, 3); gl.uniform1f(U.uFuzz, 1); gl.uniform1f(U.uWob, 0); gl.uniform1f(U.uSeed, 1); gl.uniform1f(U.uBody, 1);
+      gl.uniform4f(U.uSh, 0, 0, 1, 0); gl.uniform2f(U.uSh2, 1, 0); gl.uniform4f(U.uIn, 0, 0, 1, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      const px = new Uint8Array(4); gl.readPixels(8, 56, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      if (px[3] < 100) { console.warn('[wx-press] self-test failed, fallback to 2D', [...px]); this.gl = null; this.dead = true; return false; }
+    }
     return true;
   }
   /** 羊毛底纹没到之前先用一格中灰，到了之后全部重压一遍 */
@@ -101,13 +116,13 @@ class Press {
   /** 把几层毡子压到 ctx 上，w/h 为 css 尺寸，px 为每 css px 的设备像素 */
   print(ctx: CanvasRenderingContext2D, w: number, h: number, px: number, layers: Layer[]) {
     if (!this.init()) return this.plain(ctx, px, layers);
-    const gl = this.gl!, U = this.U, W = Math.ceil(w * px), H = Math.ceil(h * px); if (this.cv.width < W || this.cv.height < H) { this.cv.width = Math.min(4096, Math.max(this.cv.width, W, 512)); this.cv.height = Math.min(4096, Math.max(this.cv.height, H, 512)); }
-    const CH = this.cv.height; gl.viewport(0, CH - H, W, H); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, CH - H, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(this.pr);
+    const gl = this.gl!, U = this.U, W = Math.ceil(w * px), H = Math.ceil(h * px); const CAP = WX_ANDROID ? 1024 : 4096; if (this.cv.width < W || this.cv.height < H) { this.cv.width = Math.min(CAP, Math.max(this.cv.width, W, 512)); this.cv.height = Math.min(CAP, Math.max(this.cv.height, H, 512)); }
+    const CH = this.cv.height; gl.viewport(0, CH - H, W, H); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, CH - H, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(this.pr); gl.bindBuffer(gl.ARRAY_BUFFER, this.vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.uniform2f(U.uSize, W / px, H / px); gl.uniform1f(U.uPx, px); gl.uniform1f(U.uTexel, px >= 1.9 ? 0.74 : px > 1.3 ? 0.86 : 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.wool);
     for (const l of layers) {
       const s = l.shape, F = FELT[l.felt], c = l.tint ?? F[0], v = (n: string, a: RGB) => gl.uniform3f(U[n], a[0] / 255, a[1] / 255, a[2] / 255); v('uCol', c); v('uDeep', F[1]); v('uLite', F[2]);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, s.k === 'sdf' ? s.tex : this.none);
-      if (s.k === 'box') { gl.uniform1i(U.uKind, 0); gl.uniform4f(U.uBox, s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2); gl.uniform2f(U.uRR, Math.min(s.r, s.w / 2, s.h / 2), s.rot ?? 0); } else { gl.uniform1i(U.uKind, 1); gl.uniform4f(U.uMap, s.x, s.y, s.w, s.h); }
+      if (s.k === 'box') { gl.uniform1i(U.uKind, 0); gl.uniform4f(U.uBox, s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2); gl.uniform4f(U.uMap, 0, 0, 1, 1); gl.uniform2f(U.uRR, Math.min(s.r, s.w / 2, s.h / 2), s.rot ?? 0); } else { gl.uniform1i(U.uKind, 1); gl.uniform4f(U.uMap, s.x, s.y, s.w, s.h); }
       gl.uniform1f(U.uGrow, l.grow ?? 0); gl.uniform1f(U.uK, F[3]); gl.uniform1f(U.uTh, l.th ?? 4); gl.uniform1f(U.uFuzz, l.fuzz ?? 2.2); gl.uniform1f(U.uWob, l.wob ?? 2.2); gl.uniform1f(U.uSeed, l.seed ?? 1); gl.uniform1f(U.uBody, l.body ?? 1);
       const sh = l.sh ?? [0, 0, 1, 0], s2 = l.sh2 ?? [1, 0], si = l.sink ?? [0, 0, 1, 0]; gl.uniform4f(U.uSh, sh[0], sh[1], sh[2], sh[3]); gl.uniform2f(U.uSh2, s2[0], s2[1]); gl.uniform4f(U.uIn, si[0], si[1], si[2], si[3]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -117,7 +132,15 @@ class Press {
   /** 没有第二个 WebGL 上下文可用时的朴素画法 */
   private plain(ctx: CanvasRenderingContext2D, px: number, layers: Layer[]) {
     ctx.save(); ctx.setTransform(px, 0, 0, px, 0, 0);
-    for (const l of layers) { const s = l.shape; if (s.k !== 'box') continue; ctx.save(); ctx.translate(s.x + s.w / 2, s.y + s.h / 2); ctx.rotate(s.rot ?? 0); ctx.shadowColor = 'rgba(5,6,24,.5)'; ctx.shadowBlur = 14 * px; ctx.shadowOffsetY = 4 * px; ctx.fillStyle = feltColor(l.felt); ctx.beginPath(); const g = l.grow ?? 0; ctx.roundRect(-s.w / 2 - g, -s.h / 2 - g, s.w + 2 * g, s.h + 2 * g, s.r + g); ctx.fill(); ctx.restore(); }
+    for (const l of layers) {
+      const s = l.shape; if (s.k !== 'box') continue;
+      ctx.save(); ctx.translate(s.x + s.w / 2, s.y + s.h / 2); ctx.rotate(s.rot ?? 0);
+      const g = l.grow ?? 0, W = s.w + 2 * g, H = s.h + 2 * g, R = Math.min(s.r + g, W / 2, H / 2), F = FELT[l.felt], col = l.tint ?? F[0];
+      ctx.shadowColor = 'rgba(5,6,24,.45)'; ctx.shadowBlur = 10 * px; ctx.shadowOffsetY = 3 * px;
+      ctx.fillStyle = `rgb(${col.join(',')})`; ctx.beginPath(); ctx.roundRect(-W / 2, -H / 2, W, H, R); ctx.fill();
+      ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.strokeStyle = `rgba(${F[1].join(',')},.38)`; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.restore();
+    }
     ctx.restore();
   }
 }
@@ -213,7 +236,8 @@ const glyphs = new Map<string, Glyph>(), meas = document.createElement('canvas')
 export const FONT_T = 'KuaiLe,"PingFang SC","Microsoft YaHei",sans-serif', FONT_B = 'WenKai,"PingFang SC","Microsoft YaHei",sans-serif';
 /** 界面整体缩放（虚拟像素 → css 像素），画布按最终像素做 */
 export const view = { s: 1 };
-export const dpr = () => Math.min(2.5, Math.max(1, (window.devicePixelRatio || 1) * view.s));
+const WX_ANDROID = typeof navigator !== 'undefined' && /WeChatMiniGame android/i.test(navigator.userAgent);
+export const dpr = () => Math.min(WX_ANDROID ? 1.5 : 2.5, Math.max(1, (window.devicePixelRatio || 1) * view.s));
 export const mk = (w: number, h: number, px: number) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * px)); c.height = Math.max(1, Math.ceil(h * px)); return c; };
 /** 会蹦的大字只露脸一秒，像素密度封顶（一个字高不过 170 像素左右），省内存也省时间 */
 export const gpx = (size: number) => Math.min(dpr(), Math.max(1.5, 170 / size));

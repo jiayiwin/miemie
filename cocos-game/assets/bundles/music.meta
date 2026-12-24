@@ -1,0 +1,22 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "f165a82e-2774-4a62-9e0b-cdb050aa520a",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "music",
+    "priority": 5,
+    "compressionType": {
+      "mini-game": "subpackage",
+      "wechatgame": "subpackage",
+      "default": "merge_dep"
+    },
+    "isRemoteBundle": {
+      "mini-game": false,
+      "wechatgame": false
+    }
+  }
+}

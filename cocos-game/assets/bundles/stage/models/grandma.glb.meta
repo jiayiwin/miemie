@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "5032eefa-a6cb-44ea-b70d-e8fd4abc1558",
+  "files": [],
+  "subMetas": {
+    "2db9b": {
+      "importer": "gltf-mesh",
+      "uuid": "5032eefa-a6cb-44ea-b70d-e8fd4abc1558@2db9b",
+      "displayName": "",
+      "id": "2db9b",
+      "name": "grandma.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 999
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "32e2d": {
+      "importer": "gltf-scene",
+      "uuid": "5032eefa-a6cb-44ea-b70d-e8fd4abc1558@32e2d",
+      "displayName": "",
+      "id": "32e2d",
+      "name": "grandma.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "5032eefa-a6cb-44ea-b70d-e8fd4abc1558@2db9b"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "5032eefa-a6cb-44ea-b70d-e8fd4abc1558@32e2d"
+      ]
+    }
+  }
+}

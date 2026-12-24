@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "7742cfce-d42e-43c7-8a17-19efe0ddf106",
+  "files": [],
+  "subMetas": {
+    "c7ffb": {
+      "importer": "gltf-mesh",
+      "uuid": "7742cfce-d42e-43c7-8a17-19efe0ddf106@c7ffb",
+      "displayName": "",
+      "id": "c7ffb",
+      "name": "glasses.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 132
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c48a8": {
+      "importer": "gltf-scene",
+      "uuid": "7742cfce-d42e-43c7-8a17-19efe0ddf106@c48a8",
+      "displayName": "",
+      "id": "c48a8",
+      "name": "glasses.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "7742cfce-d42e-43c7-8a17-19efe0ddf106@c7ffb"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "7742cfce-d42e-43c7-8a17-19efe0ddf106@c48a8"
+      ]
+    }
+  }
+}

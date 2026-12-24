@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "d20cc9ba-b1ee-41ba-8514-159e411d5453",
+  "files": [],
+  "subMetas": {
+    "f096a": {
+      "importer": "gltf-mesh",
+      "uuid": "d20cc9ba-b1ee-41ba-8514-159e411d5453@f096a",
+      "displayName": "",
+      "id": "f096a",
+      "name": "thermos.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 450
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d2ce0": {
+      "importer": "gltf-scene",
+      "uuid": "d20cc9ba-b1ee-41ba-8514-159e411d5453@d2ce0",
+      "displayName": "",
+      "id": "d2ce0",
+      "name": "thermos.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "d20cc9ba-b1ee-41ba-8514-159e411d5453@f096a"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "d20cc9ba-b1ee-41ba-8514-159e411d5453@d2ce0"
+      ]
+    }
+  }
+}

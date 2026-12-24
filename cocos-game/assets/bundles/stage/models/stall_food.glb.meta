@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "fa281488-3ef9-4734-b87d-8697d03477ab",
+  "files": [],
+  "subMetas": {
+    "60f52": {
+      "importer": "gltf-mesh",
+      "uuid": "fa281488-3ef9-4734-b87d-8697d03477ab@60f52",
+      "displayName": "",
+      "id": "60f52",
+      "name": "stall_food.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 906
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f4ea5": {
+      "importer": "gltf-scene",
+      "uuid": "fa281488-3ef9-4734-b87d-8697d03477ab@f4ea5",
+      "displayName": "",
+      "id": "f4ea5",
+      "name": "stall_food.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "fa281488-3ef9-4734-b87d-8697d03477ab@60f52"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "fa281488-3ef9-4734-b87d-8697d03477ab@f4ea5"
+      ]
+    }
+  }
+}

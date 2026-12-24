@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "4d35f96a-4ef2-464b-87de-127f00eac92b",
+  "files": [],
+  "subMetas": {
+    "250b3": {
+      "importer": "gltf-mesh",
+      "uuid": "4d35f96a-4ef2-464b-87de-127f00eac92b@250b3",
+      "displayName": "",
+      "id": "250b3",
+      "name": "sheep_lamp.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 660
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "addea": {
+      "importer": "gltf-scene",
+      "uuid": "4d35f96a-4ef2-464b-87de-127f00eac92b@addea",
+      "displayName": "",
+      "id": "addea",
+      "name": "sheep_lamp.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "4d35f96a-4ef2-464b-87de-127f00eac92b@250b3"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "4d35f96a-4ef2-464b-87de-127f00eac92b@addea"
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "__version__": "1.0.12",
+  "modules": {
+    "includeModules": [
+      "2d",
+      "3d",
+      "audio",
+      "base",
+      "custom-pipeline",
+      "gfx-webgl",
+      "graphics",
+      "mask",
+      "particle",
+      "primitive",
+      "tween",
+      "ui"
+    ],
+    "cache": {
+      "includeModules": [
+        "2d",
+        "3d",
+        "audio",
+        "base",
+        "custom-pipeline",
+        "gfx-webgl",
+        "graphics",
+        "mask",
+        "particle",
+        "primitive",
+        "tween",
+        "ui"
+      ]
+    }
+  }
+}

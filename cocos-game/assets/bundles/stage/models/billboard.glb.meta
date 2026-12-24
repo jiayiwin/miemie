@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "c8e800f1-97ef-421d-9ca7-f0a3f326f4e0",
+  "files": [],
+  "subMetas": {
+    "e40b3": {
+      "importer": "gltf-mesh",
+      "uuid": "c8e800f1-97ef-421d-9ca7-f0a3f326f4e0@e40b3",
+      "displayName": "",
+      "id": "e40b3",
+      "name": "billboard.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 168
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b3e34": {
+      "importer": "gltf-scene",
+      "uuid": "c8e800f1-97ef-421d-9ca7-f0a3f326f4e0@b3e34",
+      "displayName": "",
+      "id": "b3e34",
+      "name": "billboard.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "c8e800f1-97ef-421d-9ca7-f0a3f326f4e0@e40b3"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "c8e800f1-97ef-421d-9ca7-f0a3f326f4e0@b3e34"
+      ]
+    }
+  }
+}

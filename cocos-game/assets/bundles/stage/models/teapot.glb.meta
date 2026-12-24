@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "abb0cd24-ad1b-46c8-aea6-9f7091af3836",
+  "files": [],
+  "subMetas": {
+    "d68fa": {
+      "importer": "gltf-mesh",
+      "uuid": "abb0cd24-ad1b-46c8-aea6-9f7091af3836@d68fa",
+      "displayName": "",
+      "id": "d68fa",
+      "name": "teapot.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 780
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "46b05": {
+      "importer": "gltf-scene",
+      "uuid": "abb0cd24-ad1b-46c8-aea6-9f7091af3836@46b05",
+      "displayName": "",
+      "id": "46b05",
+      "name": "teapot.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "abb0cd24-ad1b-46c8-aea6-9f7091af3836@d68fa"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "abb0cd24-ad1b-46c8-aea6-9f7091af3836@46b05"
+      ]
+    }
+  }
+}

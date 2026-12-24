@@ -13,7 +13,7 @@ const rt = (w: number, h: number, o: THREE.RenderTargetOptions = {}) => new THRE
 
 export interface Look { focus: number; aperture: number; bloom: number; exposure: number; vignette: number; radial: number; fade: number; fadeCol: THREE.Color; sat: number; flash: number; bars: number; grain: number }
 export class Post {
-  hdr!: THREE.WebGLRenderTarget; private down: THREE.WebGLRenderTarget[] = []; private up: THREE.WebGLRenderTarget[] = []; private dofA!: THREE.WebGLRenderTarget; private dofB!: THREE.WebGLRenderTarget; w = 0; h = 0;
+  hdr!: THREE.WebGLRenderTarget; private down: THREE.WebGLRenderTarget[] = []; private up: THREE.WebGLRenderTarget[] = []; private dofA: THREE.WebGLRenderTarget | null = null; private dofB: THREE.WebGLRenderTarget | null = null; w = 0; h = 0;
   /** 系统开了“减少动态效果”：不要冲刺拉丝，整屏白光压到三分之一 */ private calm: { matches: boolean } = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') ?? { matches: false };
   look: Look = { focus: 1, aperture: 0, bloom: 0.07, exposure: 1, vignette: 0.55, radial: 0, fade: 0, fadeCol: new THREE.Color(0x05070f), sat: 1.06, flash: 0, bars: 0, grain: 1 };
   useDof = true; samples = 4; levels = 6; private key = '';
@@ -48,20 +48,20 @@ export class Post {
         o=vec4(c,1.);}`, { t: t(), bl: t(), df: t(), res: v2(), time: { value: 0 }, bloom: { value: 0 }, ex: { value: 1 }, vig: { value: 0 }, rad: { value: 0 }, fade: { value: 0 }, fc: { value: this.look.fadeCol }, sat: { value: 1 }, fl: { value: 0 }, useD: { value: 0 }, bars: { value: 0 }, grain: { value: 1 } });
   }
   resize(w: number, h: number) {
-    const key = `${w} ${h} ${this.samples} ${this.levels}`; if (key === this.key) return; this.key = key; this.w = w; this.h = h; this.dispose();
+    const key = `${w} ${h} ${this.samples} ${this.levels} ${this.useDof ? 1 : 0}`; if (key === this.key) return; this.key = key; this.w = w; this.h = h; this.dispose();
     const dt = new THREE.DepthTexture(w, h, THREE.UnsignedIntType); dt.format = THREE.DepthFormat; dt.minFilter = dt.magFilter = THREE.NearestFilter;
     this.hdr = rt(w, h, { depthBuffer: true, depthTexture: dt, samples: this.samples });
     let a = w >> 1, b = h >> 1; this.down = []; this.up = []; for (let i = 0; i < this.levels && Math.min(a, b) > 3; i++) { this.down.push(rt(a, b)); if (i) this.up.push(rt(this.down[i - 1].width, this.down[i - 1].height)); a >>= 1; b >>= 1; }
-    this.dofA = rt(w >> 1, h >> 1); this.dofA.texture.generateMipmaps = true; this.dofA.texture.minFilter = THREE.LinearMipmapLinearFilter; this.dofB = rt(w >> 1, h >> 1);
+    if (this.useDof) { this.dofA = rt(w >> 1, h >> 1); this.dofA.texture.generateMipmaps = true; this.dofA.texture.minFilter = THREE.LinearMipmapLinearFilter; this.dofB = rt(w >> 1, h >> 1); } else { this.dofA = null; this.dofB = null; }
   }
-  private dispose() { this.hdr?.depthTexture?.dispose(); this.hdr?.dispose(); [...this.down, ...this.up].forEach((x) => x.dispose()); this.dofA?.dispose(); this.dofB?.dispose(); }
+  private dispose() { this.hdr?.depthTexture?.dispose(); this.hdr?.dispose(); [...this.down, ...this.up].forEach((x) => x.dispose()); this.dofA?.dispose(); this.dofB?.dispose(); this.dofA = null; this.dofB = null; }
   render(cam: THREE.PerspectiveCamera, time: number, to: THREE.WebGLRenderTarget | null = null) {
     const r = this.r, L = this.look, H = this.hdr; let src = H.texture; const D = this.down;
     const set = (p: Pass, t: THREE.Texture, w: number, h: number) => { p.u.t.value = t; (p.u.px.value as THREE.Vector2).set(1 / w, 1 / h); };
     set(this.pFirst, src, this.w, this.h); this.pFirst.draw(r, D[0]); for (let i = 1; i < D.length; i++) { set(this.pDown, D[i - 1].texture, D[i - 1].width, D[i - 1].height); this.pDown.draw(r, D[i]); }
     let last = D[D.length - 1].texture; for (let i = D.length - 2; i >= 0; i--) { set(this.pUp, last, D[i + 1].width, D[i + 1].height); this.pUp.u.b.value = D[i].texture; this.pUp.draw(r, this.up[i]); last = this.up[i].texture; }
-    const dof = this.useDof && L.aperture > 0.02;
-    if (dof) { const u = this.pCoc.u; set(this.pCoc, src, this.w, this.h); u.dz.value = H.depthTexture; (u.nf.value as THREE.Vector2).set(cam.near, cam.far); (u.fa.value as THREE.Vector2).set(L.focus, L.aperture); this.pCoc.draw(r, this.dofA); set(this.pDof, this.dofA.texture, this.dofA.width, this.dofA.height); this.pDof.u.R.value = Math.max(5, this.dofA.height / 38); this.pDof.draw(r, this.dofB); }
-    const o = this.pOut.u; o.t.value = src; o.bl.value = last; o.df.value = this.dofB.texture; o.useD.value = dof ? 1 : 0; (o.res.value as THREE.Vector2).set(this.w, this.h); o.time.value = time % 100; o.bloom.value = L.bloom; o.ex.value = L.exposure; o.vig.value = L.vignette; o.rad.value = this.calm.matches ? 0 : L.radial; o.fade.value = L.fade; o.sat.value = L.sat; o.fl.value = L.flash * (this.calm.matches ? 0.35 : 1); o.bars.value = L.bars; o.grain.value = L.grain; this.pOut.draw(r, to);
+    const dof = !!(this.useDof && this.dofA && this.dofB && L.aperture > 0.02);
+    if (dof) { const u = this.pCoc.u; set(this.pCoc, src, this.w, this.h); u.dz.value = H.depthTexture; (u.nf.value as THREE.Vector2).set(cam.near, cam.far); (u.fa.value as THREE.Vector2).set(L.focus, L.aperture); this.pCoc.draw(r, this.dofA!); set(this.pDof, this.dofA!.texture, this.dofA!.width, this.dofA!.height); this.pDof.u.R.value = Math.max(5, this.dofA!.height / 38); this.pDof.draw(r, this.dofB!); }
+    const o = this.pOut.u; o.t.value = src; o.bl.value = last; o.df.value = this.dofB ? this.dofB.texture : src; o.useD.value = dof ? 1 : 0; (o.res.value as THREE.Vector2).set(this.w, this.h); o.time.value = time % 100; o.bloom.value = L.bloom; o.ex.value = L.exposure; o.vig.value = L.vignette; o.rad.value = this.calm.matches ? 0 : L.radial; o.fade.value = L.fade; o.sat.value = L.sat; o.fl.value = L.flash * (this.calm.matches ? 0.35 : 1); o.bars.value = L.bars; o.grain.value = L.grain; this.pOut.draw(r, to);
   }
 }

@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "c8a71ebc-5e7a-4631-8ea5-19fd5cf0c355",
+  "files": [],
+  "subMetas": {
+    "7a924": {
+      "importer": "gltf-mesh",
+      "uuid": "c8a71ebc-5e7a-4631-8ea5-19fd5cf0c355@7a924",
+      "displayName": "",
+      "id": "7a924",
+      "name": "pagoda.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 987
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "dccb3": {
+      "importer": "gltf-scene",
+      "uuid": "c8a71ebc-5e7a-4631-8ea5-19fd5cf0c355@dccb3",
+      "displayName": "",
+      "id": "dccb3",
+      "name": "pagoda.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "c8a71ebc-5e7a-4631-8ea5-19fd5cf0c355@7a924"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "c8a71ebc-5e7a-4631-8ea5-19fd5cf0c355@dccb3"
+      ]
+    }
+  }
+}

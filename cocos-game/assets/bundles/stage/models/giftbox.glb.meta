@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "33785988-4062-4958-ab65-dc31f5fbfbff",
+  "files": [],
+  "subMetas": {
+    "8d988": {
+      "importer": "gltf-mesh",
+      "uuid": "33785988-4062-4958-ab65-dc31f5fbfbff@8d988",
+      "displayName": "",
+      "id": "8d988",
+      "name": "giftbox.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 92
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e6e4a": {
+      "importer": "gltf-scene",
+      "uuid": "33785988-4062-4958-ab65-dc31f5fbfbff@e6e4a",
+      "displayName": "",
+      "id": "e6e4a",
+      "name": "giftbox.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "33785988-4062-4958-ab65-dc31f5fbfbff@8d988"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "33785988-4062-4958-ab65-dc31f5fbfbff@e6e4a"
+      ]
+    }
+  }
+}

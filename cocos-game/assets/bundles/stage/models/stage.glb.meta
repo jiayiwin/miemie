@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "fb11c883-c81c-4f54-8fe6-b5a40da150fc",
+  "files": [],
+  "subMetas": {
+    "38690": {
+      "importer": "gltf-mesh",
+      "uuid": "fb11c883-c81c-4f54-8fe6-b5a40da150fc@38690",
+      "displayName": "",
+      "id": "38690",
+      "name": "stage.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 874
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "81ee0": {
+      "importer": "gltf-scene",
+      "uuid": "fb11c883-c81c-4f54-8fe6-b5a40da150fc@81ee0",
+      "displayName": "",
+      "id": "81ee0",
+      "name": "stage.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "fb11c883-c81c-4f54-8fe6-b5a40da150fc@38690"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "fb11c883-c81c-4f54-8fe6-b5a40da150fc@81ee0"
+      ]
+    }
+  }
+}

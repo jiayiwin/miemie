@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "e95677f9-6c6e-4861-8fab-173961d3d6ab",
+  "files": [],
+  "subMetas": {
+    "b322b": {
+      "importer": "gltf-mesh",
+      "uuid": "e95677f9-6c6e-4861-8fab-173961d3d6ab@b322b",
+      "displayName": "",
+      "id": "b322b",
+      "name": "lambroll.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 509
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e74e2": {
+      "importer": "gltf-scene",
+      "uuid": "e95677f9-6c6e-4861-8fab-173961d3d6ab@e74e2",
+      "displayName": "",
+      "id": "e74e2",
+      "name": "lambroll.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "e95677f9-6c6e-4861-8fab-173961d3d6ab@b322b"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "e95677f9-6c6e-4861-8fab-173961d3d6ab@e74e2"
+      ]
+    }
+  }
+}

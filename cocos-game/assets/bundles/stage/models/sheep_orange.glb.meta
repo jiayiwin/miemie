@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "ecd8a41a-33d2-49e9-b0b7-9fdbb8b495a3",
+  "files": [],
+  "subMetas": {
+    "d3d9d": {
+      "importer": "gltf-mesh",
+      "uuid": "ecd8a41a-33d2-49e9-b0b7-9fdbb8b495a3@d3d9d",
+      "displayName": "",
+      "id": "d3d9d",
+      "name": "sheep_orange.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 510
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c8080": {
+      "importer": "gltf-scene",
+      "uuid": "ecd8a41a-33d2-49e9-b0b7-9fdbb8b495a3@c8080",
+      "displayName": "",
+      "id": "c8080",
+      "name": "sheep_orange.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "ecd8a41a-33d2-49e9-b0b7-9fdbb8b495a3@d3d9d"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "ecd8a41a-33d2-49e9-b0b7-9fdbb8b495a3@c8080"
+      ]
+    }
+  }
+}

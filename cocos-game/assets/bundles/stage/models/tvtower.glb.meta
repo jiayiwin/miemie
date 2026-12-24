@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "e0871c34-0f47-439e-b574-4ad5dfb2cfca",
+  "files": [],
+  "subMetas": {
+    "35325": {
+      "importer": "gltf-mesh",
+      "uuid": "e0871c34-0f47-439e-b574-4ad5dfb2cfca@35325",
+      "displayName": "",
+      "id": "35325",
+      "name": "tvtower.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 802
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7725a": {
+      "importer": "gltf-scene",
+      "uuid": "e0871c34-0f47-439e-b574-4ad5dfb2cfca@7725a",
+      "displayName": "",
+      "id": "7725a",
+      "name": "tvtower.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "e0871c34-0f47-439e-b574-4ad5dfb2cfca@35325"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "e0871c34-0f47-439e-b574-4ad5dfb2cfca@7725a"
+      ]
+    }
+  }
+}

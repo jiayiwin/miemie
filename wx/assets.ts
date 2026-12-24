@@ -18,6 +18,7 @@ type Page = { tex: [number, number, number, number]; glow?: [number, number, num
 
 export class Assets extends Web {
   override async load(S: number, on: Progress) {
+    S = Math.min(S, 256);
     const want: [string, number][] = [['props.json', 0.2], ['mesh.br', 4], ['points.br', 1], ['tex0', 1.4], ['tex1', 1.4], ['tex2', 1.8], ['tex3', 1.8], ['tex4', 1.8], ['misc', 2]], all = want.reduce((x, y) => x + y[1], 0); let got = 0; const tick = (k: string) => { got += want.find((w) => w[0] === k)![1]; on(Math.min(0.97, got / all)); };
     const jb = bytes('props.json'), mb = bytes('mesh.br'), pb = bytes('points.br');
     const misc = Promise.all(['cloth', 'snow', 'brick', 'slab', 'wool'].map(async (n) => { try { this.img[n] = (await image(n + '.jpg')) as unknown as ImageBitmap; } catch (e) { console.warn(e); /* 缺图时用纯色代替 */ } }));
@@ -28,7 +29,7 @@ export class Assets extends Web {
     A.source.dataReady = false; A.needsUpdate = true; this.r.initTexture(A);
     const paint = this.painter(A, S), glow = await image('glow.jpg'); paint.glow(glow); drop(glow); for (let i = 0; i < this.pack.pages.length; i++) { const p = await image(`tex${i}.jpg`); paint.page(p, i); drop(p); tick('tex' + i); } paint.done(); // 一页一页来：全都同时解开要多占近百兆内存
     await misc; tick('misc');
-    for (const n in this.img) { const t = new THREE.Texture(this.img[n] as unknown as HTMLImageElement); t.colorSpace = n === 'wool' ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.wrapS = t.wrapT = n === 'cloth' ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = 8; t.flipY = false; t.premultiplyAlpha = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; this.tex[n] = t; }
+    for (const n in this.img) { const im = this.img[n] as unknown as Pic; const t = new THREE.Texture(im as unknown as HTMLImageElement); t.colorSpace = n === 'wool' ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.wrapS = t.wrapT = n === 'cloth' ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = 4; t.flipY = false; t.premultiplyAlpha = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; this.r.initTexture(t); drop(im); t.image = null; delete this.img[n]; this.tex[n] = t; }
     if (!this.tex.wool) { const t = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); t.needsUpdate = true; this.tex.wool = t; }
     on(1);
   }

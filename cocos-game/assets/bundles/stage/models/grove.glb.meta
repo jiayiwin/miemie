@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "505e4c59-276e-4067-9788-bdcf70523e79",
+  "files": [],
+  "subMetas": {
+    "cd98b": {
+      "importer": "gltf-mesh",
+      "uuid": "505e4c59-276e-4067-9788-bdcf70523e79@cd98b",
+      "displayName": "",
+      "id": "cd98b",
+      "name": "grove.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 435
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "436cf": {
+      "importer": "gltf-scene",
+      "uuid": "505e4c59-276e-4067-9788-bdcf70523e79@436cf",
+      "displayName": "",
+      "id": "436cf",
+      "name": "grove.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "505e4c59-276e-4067-9788-bdcf70523e79@cd98b"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "505e4c59-276e-4067-9788-bdcf70523e79@436cf"
+      ]
+    }
+  }
+}

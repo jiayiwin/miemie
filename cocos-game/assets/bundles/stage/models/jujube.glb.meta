@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "acc4248c-0bbe-4320-be98-d8735aaefb87",
+  "files": [],
+  "subMetas": {
+    "b8a4a": {
+      "importer": "gltf-mesh",
+      "uuid": "acc4248c-0bbe-4320-be98-d8735aaefb87@b8a4a",
+      "displayName": "",
+      "id": "b8a4a",
+      "name": "jujube.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 210
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a67d4": {
+      "importer": "gltf-scene",
+      "uuid": "acc4248c-0bbe-4320-be98-d8735aaefb87@a67d4",
+      "displayName": "",
+      "id": "a67d4",
+      "name": "jujube.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "acc4248c-0bbe-4320-be98-d8735aaefb87@b8a4a"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "acc4248c-0bbe-4320-be98-d8735aaefb87@a67d4"
+      ]
+    }
+  }
+}

@@ -30,7 +30,7 @@ export function leave() {
 export function adopt(r: unknown) {
   const T = (three = r as Three); let to: unknown = null;
   for (const k of ['render', 'setRenderTarget', 'clear', 'clearColor', 'clearDepth', 'clearStencil', 'compile', 'compileAsync', 'initTexture', 'initRenderTarget', 'copyTextureToTexture', 'copyFramebufferToTexture', 'readRenderTargetPixels', 'readRenderTargetPixelsAsync', 'getContext', 'setViewport', 'setScissor', 'setSize']) {
-    const f = T[k]; if (typeof f !== 'function') continue; T[k] = (...a: unknown[]) => { leave(); if (k === 'setRenderTarget') to = a[0]; else if (k === 'render' && !to) seen.drawn = true; return (f as (...a: unknown[]) => unknown).apply(T, a); };
+    const f = T[k]; if (typeof f !== 'function') continue; let errLogged = 0; T[k] = (...a: unknown[]) => { leave(); if (k === 'setRenderTarget') to = a[0]; else if (k === 'render' && !to) seen.drawn = true; const res = (f as (...a: unknown[]) => unknown).apply(T, a); if (errLogged < 3) { const e = gl.getError(); if (e) { errLogged++; console.warn("[wx-gl-err]", k, e, !!to); } } return res; };
   }
 }
 
@@ -67,7 +67,7 @@ let fbo: WebGLFramebuffer | null = null, cur: Tex | null | undefined, vw = 1, vh
 /** null = 屏幕 */
 export function target(t: Tex | null) {
   enter(); const g = gl, w = t ? t.w : screen.width, h = t ? t.h : screen.height; if (cur === t && vw === w && vh === h) return;
-  if (t) { for (let i = 0; i < 4; i++) if (units[i] === t.id) { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, null); units[i] = null; } g.bindFramebuffer(g.FRAMEBUFFER, (fbo ??= g.createFramebuffer())); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t.id, 0); } else g.bindFramebuffer(g.FRAMEBUFFER, null);
+  if (t) { for (let i = 0; i < 4; i++) if (units[i] === t.id) { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, null); units[i] = null; } g.bindFramebuffer(g.FRAMEBUFFER, (fbo ??= g.createFramebuffer())); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t.id, 0); g.drawBuffers([g.COLOR_ATTACHMENT0]); } else { g.bindFramebuffer(g.FRAMEBUFFER, null); g.drawBuffers([g.BACK]); }
   cur = t; vw = w; vh = h; g.viewport(0, 0, w, h); prog = null;
 }
 export function wipe(r = 0, g = 0, b = 0, a = 0) { gl.clearColor(r, g, b, a); gl.clear(gl.COLOR_BUFFER_BIT); }

@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "45cf7737-bfa7-471c-acc0-2f5ba752c172",
+  "files": [],
+  "subMetas": {
+    "a4b6c": {
+      "importer": "gltf-mesh",
+      "uuid": "45cf7737-bfa7-471c-acc0-2f5ba752c172@a4b6c",
+      "displayName": "",
+      "id": "a4b6c",
+      "name": "scooter.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 582
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "437d3": {
+      "importer": "gltf-scene",
+      "uuid": "45cf7737-bfa7-471c-acc0-2f5ba752c172@437d3",
+      "displayName": "",
+      "id": "437d3",
+      "name": "scooter.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "45cf7737-bfa7-471c-acc0-2f5ba752c172@a4b6c"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "45cf7737-bfa7-471c-acc0-2f5ba752c172@437d3"
+      ]
+    }
+  }
+}

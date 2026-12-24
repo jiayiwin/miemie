@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "9c335204-1591-4b5e-9d31-45714eca7813",
+  "files": [],
+  "subMetas": {
+    "4c752": {
+      "importer": "gltf-mesh",
+      "uuid": "9c335204-1591-4b5e-9d31-45714eca7813@4c752",
+      "displayName": "",
+      "id": "4c752",
+      "name": "trike.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 607
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "46dc0": {
+      "importer": "gltf-scene",
+      "uuid": "9c335204-1591-4b5e-9d31-45714eca7813@46dc0",
+      "displayName": "",
+      "id": "46dc0",
+      "name": "trike.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "9c335204-1591-4b5e-9d31-45714eca7813@4c752"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "9c335204-1591-4b5e-9d31-45714eca7813@46dc0"
+      ]
+    }
+  }
+}

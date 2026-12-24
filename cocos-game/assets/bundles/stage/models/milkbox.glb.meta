@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "d8982fbc-86b7-4bfb-9479-8a03970f0d0e",
+  "files": [],
+  "subMetas": {
+    "9d404": {
+      "importer": "gltf-mesh",
+      "uuid": "d8982fbc-86b7-4bfb-9479-8a03970f0d0e@9d404",
+      "displayName": "",
+      "id": "9d404",
+      "name": "milkbox.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 86
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8bef0": {
+      "importer": "gltf-scene",
+      "uuid": "d8982fbc-86b7-4bfb-9479-8a03970f0d0e@8bef0",
+      "displayName": "",
+      "id": "8bef0",
+      "name": "milkbox.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "d8982fbc-86b7-4bfb-9479-8a03970f0d0e@9d404"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "d8982fbc-86b7-4bfb-9479-8a03970f0d0e@8bef0"
+      ]
+    }
+  }
+}

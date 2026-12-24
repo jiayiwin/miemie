@@ -8,7 +8,7 @@ export class Shadow {
   rt: THREE.WebGLRenderTarget; cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10); ext = 1; private m = new THREE.Matrix4();
   constructor(size = 2048) {
     const d = new THREE.DepthTexture(size, size, THREE.UnsignedIntType); d.compareFunction = THREE.LessEqualCompare; d.minFilter = d.magFilter = THREE.LinearFilter;
-    this.rt = new THREE.WebGLRenderTarget(size, size, { format: THREE.RedFormat, type: THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthTexture: d }); U.uShadow.value = d; U.uShadowTx.value = 1 / size;
+    this.rt = new THREE.WebGLRenderTarget(size, size, { format: THREE.RGBAFormat, type: THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthTexture: d }); U.uShadow.value = d; U.uShadowTx.value = 1 / size;
   }
   update(x: number, y: number, z: number, R: number, range: number) {
     const e = (this.ext = Math.pow(2, Math.ceil(Math.log2(R * range) * 3) / 3)), c = this.cam, D = U.uKeyDir.value, k = e * 3.2; c.left = c.bottom = -e; c.right = c.top = e; c.near = 0.05 * e; c.far = k * 2.2;

@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "5005a7a0-a087-47b9-8028-957bcc87372f",
+  "files": [],
+  "subMetas": {
+    "6477a": {
+      "importer": "gltf-mesh",
+      "uuid": "5005a7a0-a087-47b9-8028-957bcc87372f@6477a",
+      "displayName": "",
+      "id": "6477a",
+      "name": "sheep_hill.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 1000
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "28d1e": {
+      "importer": "gltf-scene",
+      "uuid": "5005a7a0-a087-47b9-8028-957bcc87372f@28d1e",
+      "displayName": "",
+      "id": "28d1e",
+      "name": "sheep_hill.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "5005a7a0-a087-47b9-8028-957bcc87372f@6477a"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "5005a7a0-a087-47b9-8028-957bcc87372f@28d1e"
+      ]
+    }
+  }
+}

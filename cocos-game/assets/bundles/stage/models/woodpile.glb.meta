@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "420770e0-64d7-496f-888a-2948b9fbe4b5",
+  "files": [],
+  "subMetas": {
+    "ff0e0": {
+      "importer": "gltf-mesh",
+      "uuid": "420770e0-64d7-496f-888a-2948b9fbe4b5@ff0e0",
+      "displayName": "",
+      "id": "ff0e0",
+      "name": "woodpile.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 360
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f738a": {
+      "importer": "gltf-scene",
+      "uuid": "420770e0-64d7-496f-888a-2948b9fbe4b5@f738a",
+      "displayName": "",
+      "id": "f738a",
+      "name": "woodpile.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "420770e0-64d7-496f-888a-2948b9fbe4b5@ff0e0"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "420770e0-64d7-496f-888a-2948b9fbe4b5@f738a"
+      ]
+    }
+  }
+}

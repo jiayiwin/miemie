@@ -1,0 +1,82 @@
+{
+  "name": "baang-web",
+  "server": "",
+  "platform": "web-mobile",
+  "buildPath": "project://build",
+  "debug": false,
+  "md5Cache": false,
+  "skipCompressTexture": false,
+  "sourceMaps": false,
+  "polyfills": {
+    "asyncFunctions": false
+  },
+  "experimentalEraseModules": true,
+  "startSceneAssetBundle": false,
+  "bundleConfigs": [
+    {
+      "root": "db://assets/bundles/stage",
+      "name": "stage",
+      "output": true,
+      "compressionType": "subpackage",
+      "isRemote": false
+    },
+    {
+      "root": "db://assets/bundles/music",
+      "name": "music",
+      "output": true,
+      "compressionType": "subpackage",
+      "isRemote": false
+    },
+    {
+      "root": "db://assets/bundles/ui",
+      "name": "ui",
+      "output": true,
+      "compressionType": "subpackage",
+      "isRemote": false
+    }
+  ],
+  "useBuiltinServer": false,
+  "mainBundleIsRemote": false,
+  "mainBundleCompressionType": "merge_dep",
+  "useSplashScreen": false,
+  "bundleCommonChunk": false,
+  "packAutoAtlas": true,
+  "startScene": "0bb4cc9f-5137-4953-9e51-f1371d3420cb",
+  "outputName": "web-mobile",
+  "taskName": "wechatgame",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/Main.scene",
+      "uuid": "0bb4cc9f-5137-4953-9e51-f1371d3420cb"
+    }
+  ],
+  "packages": {
+    "web-mobile": {
+      "orientation": "auto",
+      "embedWebDebugger": false
+    }
+  },
+  "includeModules": [
+    "base",
+    "gfx-webgl",
+    "gfx-webgl2",
+    "3d",
+    "2d",
+    "ui",
+    "graphics",
+    "mask",
+    "primitive",
+    "audio",
+    "tween",
+    "particle",
+    "custom-pipeline",
+    "custom-pipeline-builtin-scripts"
+  ],
+  "overwriteProjectSettings": {
+    "includeModules": {
+      "physics": "none",
+      "physics-2d": "none",
+      "gfx-webgl2": "on"
+    }
+  }
+}

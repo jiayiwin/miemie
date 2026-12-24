@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "ad386313-ea94-4d58-b39d-693de5111b45",
+  "files": [],
+  "subMetas": {
+    "453ac": {
+      "importer": "gltf-mesh",
+      "uuid": "ad386313-ea94-4d58-b39d-693de5111b45@453ac",
+      "displayName": "",
+      "id": "453ac",
+      "name": "car.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 568
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "aa365": {
+      "importer": "gltf-scene",
+      "uuid": "ad386313-ea94-4d58-b39d-693de5111b45@aa365",
+      "displayName": "",
+      "id": "aa365",
+      "name": "car.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "ad386313-ea94-4d58-b39d-693de5111b45@453ac"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "ad386313-ea94-4d58-b39d-693de5111b45@aa365"
+      ]
+    }
+  }
+}

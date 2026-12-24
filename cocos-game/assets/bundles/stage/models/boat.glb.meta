@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "9de837f9-3ff6-44e7-aefa-fb61ec7f5d55",
+  "files": [],
+  "subMetas": {
+    "fb037": {
+      "importer": "gltf-mesh",
+      "uuid": "9de837f9-3ff6-44e7-aefa-fb61ec7f5d55@fb037",
+      "displayName": "",
+      "id": "fb037",
+      "name": "boat.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 709
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8e067": {
+      "importer": "gltf-scene",
+      "uuid": "9de837f9-3ff6-44e7-aefa-fb61ec7f5d55@8e067",
+      "displayName": "",
+      "id": "8e067",
+      "name": "boat.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "9de837f9-3ff6-44e7-aefa-fb61ec7f5d55@fb037"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "9de837f9-3ff6-44e7-aefa-fb61ec7f5d55@8e067"
+      ]
+    }
+  }
+}

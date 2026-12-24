@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "a1cfa47a-f60e-413a-816b-b136d14382e6",
+  "files": [],
+  "subMetas": {
+    "2599c": {
+      "importer": "gltf-mesh",
+      "uuid": "a1cfa47a-f60e-413a-816b-b136d14382e6@2599c",
+      "displayName": "",
+      "id": "2599c",
+      "name": "bridge.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 735
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c8923": {
+      "importer": "gltf-scene",
+      "uuid": "a1cfa47a-f60e-413a-816b-b136d14382e6@c8923",
+      "displayName": "",
+      "id": "c8923",
+      "name": "bridge.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "a1cfa47a-f60e-413a-816b-b136d14382e6@2599c"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "a1cfa47a-f60e-413a-816b-b136d14382e6@c8923"
+      ]
+    }
+  }
+}

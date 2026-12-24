@@ -1,6 +1,7 @@
 /** src/audio/nodes.ts 的小游戏版：同样的名字，里头只用小游戏有的节点。
  *  没有卷积器、立体声声像、离线渲染；connect() 不一定把目标还回来，所以不能一串连着写 */
 import type { F32 } from '../../src/audio/dsp';
+import { platform } from '../env';
 
 /** 一头进、一头出，中间怎么接各家不一样 */
 export interface Path { in: AudioNode; out: AudioNode }
@@ -23,8 +24,8 @@ export function shut(c: AudioContext): void { if (current === c) current = null;
 /** 还没解锁就切出去过一回：旧的那个多半已经哑了，忘掉它，下回 open 是新的。不去关它，正在解的音色还用得着 */
 export const forget = () => { current = null; };
 /** 左右声像 -1~1，旧设备没有 Panner 时退回单位增益 */
-export function pan(c: BaseAudioContext, v: number): AudioNode {
-  const x = c as unknown as { createPanner?: () => PannerNode }; if (!x.createPanner) { const g = c.createGain(); g.gain.value = 1; return g; }
+export function pan(c: BaseAudioContext, v: number): AudioNode | null {
+  const x = c as unknown as { createPanner?: () => PannerNode }; if (platform === 'android' || !x.createPanner) return null;
   const p = x.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'linear'; p.rolloffFactor = 0; const a = v * Math.PI / 2, px = Math.sin(a), pz = -Math.cos(a);
   try { if (p.positionX) { p.positionX.value = px; p.positionY.value = 0; p.positionZ.value = pz; } else p.setPosition(px, 0, pz); } catch { try { p.setPosition(px, 0, pz); } catch { /* 位置属性坏了就保持默认 */ } }
   return p;
@@ -49,7 +50,7 @@ const ROOMS = {
 };
 /** 一处空间的余音。小游戏没有卷积器，用延迟线搭 */
 export function space(c: BaseAudioContext, kind: 'room' | 'city', _pulse: (n: string, f: (b: AudioBuffer) => void) => void): Path {
-  const x = c as unknown as { createDelay?: unknown; createChannelMerger?: unknown }; if (!x.createDelay || !x.createChannelMerger) return { in: G(c), out: G(c) }; // 不出余音，也不出错
+  const x = c as unknown as { createDelay?: unknown; createChannelMerger?: unknown }; if (platform === 'android' || !x.createDelay || !x.createChannelMerger) return { in: G(c), out: G(c) }; // 安卓端跳过延迟反馈混响，避免原生崩溃
   const R = ROOMS[kind], input = G(c), pre = c.createDelay(0.1), m = c.createChannelMerger(2), out = G(c, R.out); try { input.channelCount = 1; input.channelCountMode = 'explicit'; } catch { /* 不让设就按它自己的来 */ }
   pre.delayTime.value = R.pre; input.connect(pre); const L = G(c), r = G(c); R.d.forEach((d, i) => { comb(c, pre, d, R.lp, R.g[i]).connect(i % 2 ? r : L); });
   allpass(c, allpass(c, L, 0.005), 0.0031).connect(m, 0, 0); allpass(c, allpass(c, r, 0.0056), 0.0037).connect(m, 0, 1); m.connect(out); return { in: input, out };

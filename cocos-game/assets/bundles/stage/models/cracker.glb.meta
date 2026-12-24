@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "2defd18d-d1da-4d9d-9881-6627427a3aa6",
+  "files": [],
+  "subMetas": {
+    "3239e": {
+      "importer": "gltf-mesh",
+      "uuid": "2defd18d-d1da-4d9d-9881-6627427a3aa6@3239e",
+      "displayName": "",
+      "id": "3239e",
+      "name": "cracker.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 64
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9f341": {
+      "importer": "gltf-scene",
+      "uuid": "2defd18d-d1da-4d9d-9881-6627427a3aa6@9f341",
+      "displayName": "",
+      "id": "9f341",
+      "name": "cracker.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "2defd18d-d1da-4d9d-9881-6627427a3aa6@3239e"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "2defd18d-d1da-4d9d-9881-6627427a3aa6@9f341"
+      ]
+    }
+  }
+}

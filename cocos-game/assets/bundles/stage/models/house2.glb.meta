@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "c9f1207e-bda8-4636-bee4-cefdb73b8c61",
+  "files": [],
+  "subMetas": {
+    "dcd59": {
+      "importer": "gltf-mesh",
+      "uuid": "c9f1207e-bda8-4636-bee4-cefdb73b8c61@dcd59",
+      "displayName": "",
+      "id": "dcd59",
+      "name": "house2.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 961
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9603d": {
+      "importer": "gltf-scene",
+      "uuid": "c9f1207e-bda8-4636-bee4-cefdb73b8c61@9603d",
+      "displayName": "",
+      "id": "9603d",
+      "name": "house2.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "c9f1207e-bda8-4636-bee4-cefdb73b8c61@dcd59"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "c9f1207e-bda8-4636-bee4-cefdb73b8c61@9603d"
+      ]
+    }
+  }
+}

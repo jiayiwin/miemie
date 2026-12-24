@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "49de5aea-9a34-4816-95e5-fe13eba81ef8",
+  "files": [],
+  "subMetas": {
+    "429a8": {
+      "importer": "gltf-mesh",
+      "uuid": "49de5aea-9a34-4816-95e5-fe13eba81ef8@429a8",
+      "displayName": "",
+      "id": "429a8",
+      "name": "plumtree.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 999
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "3bc1b": {
+      "importer": "gltf-scene",
+      "uuid": "49de5aea-9a34-4816-95e5-fe13eba81ef8@3bc1b",
+      "displayName": "",
+      "id": "3bc1b",
+      "name": "plumtree.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "49de5aea-9a34-4816-95e5-fe13eba81ef8@429a8"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "49de5aea-9a34-4816-95e5-fe13eba81ef8@3bc1b"
+      ]
+    }
+  }
+}

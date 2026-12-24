@@ -1,17 +1,17 @@
 /** 把元素树变成一串四边形，画到屏幕上。
  *  字一个个存，底布、小图示、影子按内容存，都放进几页图集；什么都没变的时候，直接重画上回那一串 */
-import { screen, win } from '../env';
+import { platform, screen, win } from '../env';
 import { CanvasEl, from, ImgEl, pic, sketch, tidy, type Real } from './canvas';
 import { call, css, ev, gradient, len, num, place, rgba, shadows, split, transform, type Grad, type Len, type RGBA, type Stop } from './css';
 import { body, dirt, El, HTMLInputElement, positioned, type Frag } from './dom';
 import { adv, canvasFont, textW, upDown } from './font';
 import { at, box, ID, inv, mul, own, shift, slot, type M } from './geo';
-import { fade, FLAT, haze, List, PLAIN, spread, target, tex, tint, toned, wipe, type Clip, type Tex } from './gpu';
+import { drop as dropTex, fade, FLAT, haze, List, PLAIN, spread, target, tex, tint, toned, wipe, type Clip, type Tex } from './gpu';
 import type { Bag, Inh } from './style';
 import { drawSvg, type SvgDoc } from './svg';
 
 /* ================= 图集 ================= */
-const PW = 2048, PH = 1024;
+const PW = platform === 'android' ? 1024 : 2048, PH = 1024;
 class Page { t: Tex | null = null; rows: [y: number, h: number, x: number][] = []; end = 0; gen = 0; used = 0; get tex() { return (this.t ??= tex(PW, PH)); } }
 export interface Slot { p: Page; g: number; x: number; y: number; w: number; h: number }
 const pages: Page[] = [], ok = (s: Slot | undefined): s is Slot => !!s && s.g === s.p.gen && ((s.p.used = dirt.turn), true);
@@ -237,6 +237,6 @@ export const stirred = () => dirt.paint || screen.width !== lastW || screen.heig
 /** 把界面画到屏幕上（画布里原来有什么都留着）。没变就重画上回的 */
 export function paint() {
   const w = screen.width, h = screen.height; if (w !== lastW || h !== lastH) { lastW = w; lastH = h; dirt.paint = true; }
-  if (dirt.paint) { dirt.paint = dirt.order = false; dirt.turn++; D = w / win.w; full = [0, 0, w, h]; sn = 0; L.reset(); draw(body, [D, 0, 0, D, 0, 0], { a: 1, clip: null, tone: PLAIN, ink: null, sh: null, rs: Math.round(D * 16) / 16 }, null); if (jobs.length) draw2d(); if (mist.length) blur(); stale = true; count.builds++; count.quads = L.n; count.runs = L.runs.length; if (dirt.turn % 120 === 0) tidy(); }
+  if (dirt.paint) { dirt.paint = dirt.order = false; dirt.turn++; D = w / win.w; full = [0, 0, w, h]; sn = 0; L.reset(); draw(body, [D, 0, 0, D, 0, 0], { a: 1, clip: null, tone: PLAIN, ink: null, sh: null, rs: Math.round(D * 16) / 16 }, null); if (jobs.length) draw2d(); if (mist.length) blur(); stale = true; count.builds++; count.quads = L.n; count.runs = L.runs.length; if (dirt.turn % 30 === 0) { tidy(); const keep = platform === 'android' ? 2 : 3; for (let i = pages.length - 1; i >= keep; i--) if (pages[i].used < dirt.turn - 20) { dropTex(pages[i].t); pages[i].t = null; pages[i].gen++; pages.splice(i, 1); } } }
   target(null); L.flush(stale); stale = false;
 }

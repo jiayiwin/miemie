@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "2e0ec995-fd27-4e73-861a-61e1da44af05",
+  "files": [],
+  "subMetas": {
+    "0cf13": {
+      "importer": "gltf-mesh",
+      "uuid": "2e0ec995-fd27-4e73-861a-61e1da44af05@0cf13",
+      "displayName": "",
+      "id": "0cf13",
+      "name": "millstone.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 249
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4985f": {
+      "importer": "gltf-scene",
+      "uuid": "2e0ec995-fd27-4e73-861a-61e1da44af05@4985f",
+      "displayName": "",
+      "id": "4985f",
+      "name": "millstone.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "2e0ec995-fd27-4e73-861a-61e1da44af05@0cf13"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "2e0ec995-fd27-4e73-861a-61e1da44af05@4985f"
+      ]
+    }
+  }
+}

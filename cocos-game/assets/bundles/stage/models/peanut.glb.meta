@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "97fa1369-88e7-48e3-8ca9-e4c82cafc676",
+  "files": [],
+  "subMetas": {
+    "ae738": {
+      "importer": "gltf-mesh",
+      "uuid": "97fa1369-88e7-48e3-8ca9-e4c82cafc676@ae738",
+      "displayName": "",
+      "id": "ae738",
+      "name": "peanut.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 210
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "629cb": {
+      "importer": "gltf-scene",
+      "uuid": "97fa1369-88e7-48e3-8ca9-e4c82cafc676@629cb",
+      "displayName": "",
+      "id": "629cb",
+      "name": "peanut.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "97fa1369-88e7-48e3-8ca9-e4c82cafc676@ae738"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "97fa1369-88e7-48e3-8ca9-e4c82cafc676@629cb"
+      ]
+    }
+  }
+}

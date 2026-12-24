@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "510e4931-8c5f-46e2-ac34-a6185458c323",
+  "files": [],
+  "subMetas": {
+    "5c84f": {
+      "importer": "gltf-mesh",
+      "uuid": "510e4931-8c5f-46e2-ac34-a6185458c323@5c84f",
+      "displayName": "",
+      "id": "5c84f",
+      "name": "citywall.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 271
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d005f": {
+      "importer": "gltf-scene",
+      "uuid": "510e4931-8c5f-46e2-ac34-a6185458c323@d005f",
+      "displayName": "",
+      "id": "d005f",
+      "name": "citywall.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "510e4931-8c5f-46e2-ac34-a6185458c323@5c84f"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "510e4931-8c5f-46e2-ac34-a6185458c323@d005f"
+      ]
+    }
+  }
+}

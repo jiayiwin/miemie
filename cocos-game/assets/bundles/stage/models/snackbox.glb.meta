@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "a3dc98b9-c4f7-4a92-b000-bd735ff479d0",
+  "files": [],
+  "subMetas": {
+    "66bb1": {
+      "importer": "gltf-mesh",
+      "uuid": "a3dc98b9-c4f7-4a92-b000-bd735ff479d0@66bb1",
+      "displayName": "",
+      "id": "66bb1",
+      "name": "snackbox.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 398
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "04d2e": {
+      "importer": "gltf-scene",
+      "uuid": "a3dc98b9-c4f7-4a92-b000-bd735ff479d0@04d2e",
+      "displayName": "",
+      "id": "04d2e",
+      "name": "snackbox.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "a3dc98b9-c4f7-4a92-b000-bd735ff479d0@66bb1"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "a3dc98b9-c4f7-4a92-b000-bd735ff479d0@04d2e"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "79529f87-1fbf-4599-8197-fc143810ce51",
+  "files": [],
+  "subMetas": {
+    "35ab5": {
+      "importer": "gltf-mesh",
+      "uuid": "79529f87-1fbf-4599-8197-fc143810ce51@35ab5",
+      "displayName": "",
+      "id": "35ab5",
+      "name": "snowman.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 540
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cc236": {
+      "importer": "gltf-scene",
+      "uuid": "79529f87-1fbf-4599-8197-fc143810ce51@cc236",
+      "displayName": "",
+      "id": "cc236",
+      "name": "snowman.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "79529f87-1fbf-4599-8197-fc143810ce51@35ab5"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "79529f87-1fbf-4599-8197-fc143810ce51@cc236"
+      ]
+    }
+  }
+}

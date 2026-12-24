@@ -9,7 +9,7 @@ import { tame } from './caps';
 import { ui as root } from './dom';
 import { body } from './dom/dom';
 import { hit } from './dom/paint';
-import { probe } from './dom/canvas';
+import { probe, tidy } from './dom/canvas';
 import { begin, cost, redo, under } from './dom/frame';
 import { able, adopt, gl, leave, mem, target, wipe } from './dom/gpu';
 import { able as audible } from './audio/nodes';
@@ -27,7 +27,7 @@ const say = (title: string, content: string, retry: boolean) => wx.showModal({ t
 
 /* ================= 画布 ================= */
 /** 界面按画布的清晰度画，三维另算（见下面的 Stage.resize）：省的是三维的力气，字不能糊 */
-const SHARP = [2, 2.5, 3], INNER = [1.15, 1.5, 2], ev = (v: number) => Math.max(2, Math.round(v)) & ~1; let q: Quality = 1, app: App | null = null, /** 游戏自己一帧帧跑起来以后，画布尺寸归它管；在那之前（载入时转了屏、开合了折叠屏）都归 fit */ live = false;
+const SHARP = platform === 'android' ? [1.5, 1.75, 2] : [2, 2.5, 3], INNER = platform === 'android' ? [0.95, 1.15, 1.4] : [1.15, 1.5, 2], ev = (v: number) => Math.max(2, Math.round(v)) & ~1; let q: Quality = 1, app: App | null = null, /** 游戏自己一帧帧跑起来以后，画布尺寸归它管；在那之前（载入时转了屏、开合了折叠屏）都归 fit */ live = false;
 const fit = () => { if (live) return; const k = Math.min(win.dpr, SHARP[q]), w = ev(win.w * k), h = ev(win.h * k); if (screen.width !== w || screen.height !== h) { screen.width = w; screen.height = h; redo(); } };
 
 /* ================= 该用哪档画质 ================= */
@@ -66,15 +66,19 @@ function still(a: App) {
 async function main() {
   if (!able) { say('画不出来', '这台手机上的微信开不了 WebGL 2。把微信和手机系统更新到最新再来滚；iPhone 要 iOS 15.5 以上。', false); return; }
   fit(); target(null); wipe(0.071, 0.102, 0.278, 1); leave(); hub.addEventListener('resize', fit); docHub.addEventListener('visibilitychange', () => { if (!page.hidden) redo(); });
-  sharing(); recall(); q = await guess(); mark(true); wx.onHide(() => mark(false)); fit(); await probe('probe.png'); begin();
+  sharing(); recall(); q = await guess(); mark(true); wx.onHide(() => mark(false)); fit(); const probed = await probe('probe.png'); console.log('[wx-diag] boot', { q, dpr: win.dpr, win: [win.w, win.h], screen: [screen.width, screen.height], probe: probed }); begin();
   const hooks = new Proxy({}, { get: (_, k) => (...a: unknown[]) => (app?.hooks as unknown as Record<string, (...x: unknown[]) => void> | undefined)?.[k as string]?.(...a) });
   const ui = makeUI(root as unknown as HTMLElement, hooks as never), au = makeAudio(); let shown = false, prog = 0, down = 0, up = 0; const load = (d: number, u: number) => { down = Math.max(down, d); up = Math.max(up, u); prog = Math.max(prog, down * 0.5 + up * 0.5); if (shown) ui.loading(prog); };
   // 素材分包一边下，载入页一边亮出来；声音不急，等素材下完再下
   const stage = fetchPack('stage', true, (k) => load(k, 0)).then(() => { load(1, 0); if (audible()) void fetchPack('sound'); /* 放不了音效的就别下了 */ void fetchPack('music'); }); await Promise.race([ui.ready ?? wait(0), wait(2500)]); shown = true; load(0, 0); await beat(); await beat();
-  leave(); const a = (app = new App(screen as unknown as HTMLCanvasElement, ui, au, q)), r = a.st.r; adopt(r); patient(r); const caps = tame(r, 4); fitStage(a.st); still(a); if (WX_DEV) Object.assign(G, { __baang: a, THREE, caps, q, body, hit, cost, mem });
+  leave(); const a = (app = new App(screen as unknown as HTMLCanvasElement, ui, au, q)), r = a.st.r; adopt(r); patient(r); const caps = tame(r, platform === 'android' ? 0 : 4); if (platform === 'android') { a.st.autoScale = false; a.st.post.useDof = false; a.st.post.samples = 0; const setQ = a.st.setQuality.bind(a.st); a.st.setQuality = (nq) => { setQ(nq); a.st.post.useDof = false; a.st.post.samples = 0; }; } console.log('[wx-diag] caps', caps, 'memMB', +(mem.bytes / 1048576).toFixed(1)); fitStage(a.st); still(a); if (WX_DEV) Object.assign(G, { __baang: a, THREE, caps, q, body, hit, cost, mem });
   await stage; const hero = loadHero(r); hero.catch(() => undefined); await a.load((p) => load(1, p * 0.9)); a.st.hero = await hero; await a.st.warm(); load(1, 0.97); const fw = await makeFireworks(a, q); a.reset(); a.tick(1 / 60); load(1, 1); a.toTitle(); live = true; a.run();
   setTimeout(() => mark(false), 5000); wx.triggerGC?.(); if (WX_DEV) { const { Bot } = await import('../src/game/bot'); G.Bot = Bot; await fw.ready; G.READY = true; }
-  let warned = 0; wx.onMemoryWarning?.(() => { wx.triggerGC?.(); const t = Date.now(); if (t - warned < 60000 && a.st.autoQ && a.st.q > 0) { a.st.setQuality((a.st.q - 1) as Quality); console.warn('内存又告急，画质降一档'); } warned = t; });
+  let warned = 0; wx.onMemoryWarning?.((res?: { level?: number }) => { tidy(); tidy(); wx.triggerGC?.(); const t = Date.now(); console.warn('[wx-diag] memWarn', res?.level, 'uiMB', +(mem.bytes / 1048576).toFixed(1)); if ((platform === 'android' || t - warned < 60000) && a.st.autoQ && a.st.q > 0) { a.st.setQuality((a.st.q - 1) as Quality); console.warn('内存告急，画质降一档'); } warned = t; });
   let lost = false; const check = () => { if (lost || !gl.isContextLost()) return; lost = true; a.halt(); say('画面断了一下', '从头来过吧。羊册和纪录都还在。', true); }; (screen.real as unknown as { addEventListener?: (k: string, f: () => void) => void }).addEventListener?.('webglcontextlost', check); docHub.addEventListener('visibilitychange', check); setInterval(check, 4000);
+  setInterval(() => {
+    const info = r.info.memory, auInfo = (au as unknown as { info?: Record<string, unknown> }).info;
+    console.log(`[wx-diag] mode=${a.mode} t=${a.t.toFixed(1)} z=${a.sim?.zone ?? 0} p=${a.sim?.picks ?? 0} R=${(a.sim?.R ?? 0).toFixed(3)} ui=${(mem.bytes / 1048576).toFixed(1)}MB/${mem.n} tex=${info.textures} geo=${info.geometries} gl=${gl.getError()} au=${auInfo?.state ?? "-"}/${auInfo?.bank ?? 0}/${auInfo?.bankMB ?? 0}MB/v${auInfo?.peak ?? 0}`);
+  }, 3000);
 }
 main().catch((e: unknown) => { console.error(e); G.FAIL = String((e as Error)?.stack ?? e); mark(false); say('毛线打结了', '没能加载出来，再试一次。（' + ((e as Error)?.message ?? e) + '）', true); });

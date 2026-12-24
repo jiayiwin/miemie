@@ -1,0 +1,75 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "6917b834-4bfe-4e37-922a-bb62ce734a88",
+  "files": [],
+  "subMetas": {
+    "15321": {
+      "importer": "gltf-scene",
+      "uuid": "6917b834-4bfe-4e37-922a-bb62ce734a88@15321",
+      "displayName": "",
+      "id": "15321",
+      "name": "suitcase.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "92e7a": {
+      "importer": "gltf-mesh",
+      "uuid": "6917b834-4bfe-4e37-922a-bb62ce734a88@92e7a",
+      "displayName": "",
+      "id": "92e7a",
+      "name": "suitcase.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 212
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "6917b834-4bfe-4e37-922a-bb62ce734a88@92e7a"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [],
+      "scenes": [
+        "6917b834-4bfe-4e37-922a-bb62ce734a88@15321"
+      ]
+    }
+  }
+}
