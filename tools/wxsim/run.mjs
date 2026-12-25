@@ -29,7 +29,7 @@ export const ARGS = ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklis
 /** 开一页。返回 { p, errs, done }；转屏由外面改窗口尺寸来装 */
 export async function open(o = {}) {
   const { chromium } = await import('playwright-core'), v = o.srv ?? (await serve(o.root)), [w, h] = (o.size ?? '390x844').split('x').map(Number), b = o.browser ?? (await chromium.launch({ channel: 'chrome', headless: !o.headed, args: ARGS }));
-  const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: o.dpr ?? 3, hasTouch: true, isMobile: true, userAgent: 'sim' }), p = await c.newPage(), errs = [];
+  const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: o.dpr ?? 3, hasTouch: true, isMobile: true, userAgent: 'sim' }), errs = []; if (o.init) await c.addInitScript(...o.init); const p = await c.newPage();
   p.on('pageerror', (e) => errs.push('抛错 ' + String(e.stack || e).slice(0, 900))); p.on('console', (m) => { const t = m.text(); if (m.type() === 'error') errs.push(t.slice(0, 900)); else if (m.type() === 'warning' && !/GPU stall|swiftshader|ReadPixels/i.test(t)) errs.push('警告 ' + t.slice(0, 500)); else if (t.startsWith('[log]')) console.log(t); });
   let cur = [w, h]; await p.exposeFunction('__simTurn', async (d) => { const [a, z] = cur, wide = d === 'landscape'; if (wide !== a > z) { cur = [z, a]; await p.setViewportSize({ width: z, height: a }); } }); p.setDefaultTimeout(o.timeout ?? 50000);
   await p.goto(v.base + '?' + (o.q ?? ''), { waitUntil: 'load' }); return { p, c, b, errs, base: v.base, done: async () => { await c.close(); if (!o.browser) await b.close(); if (!o.srv) v.s.close(); } };

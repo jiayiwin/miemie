@@ -237,6 +237,6 @@ export const stirred = () => dirt.paint || screen.width !== lastW || screen.heig
 /** 把界面画到屏幕上（画布里原来有什么都留着）。没变就重画上回的 */
 export function paint() {
   const w = screen.width, h = screen.height; if (w !== lastW || h !== lastH) { lastW = w; lastH = h; dirt.paint = true; }
-  if (dirt.paint) { dirt.paint = dirt.order = false; dirt.turn++; D = w / win.w; full = [0, 0, w, h]; sn = 0; L.reset(); draw(body, [D, 0, 0, D, 0, 0], { a: 1, clip: null, tone: PLAIN, ink: null, sh: null, rs: Math.round(D * 16) / 16 }, null); if (jobs.length) draw2d(); if (mist.length) blur(); stale = true; count.builds++; count.quads = L.n; count.runs = L.runs.length; if (dirt.turn % 120 === 0) tidy(); }
+  if (dirt.paint) { dirt.paint = dirt.order = false; dirt.turn++; D = w / win.w; full = [0, 0, w, h]; sn = 0; L.reset(); draw(body, [D, 0, 0, D, 0, 0], { a: 1, clip: null, tone: PLAIN, ink: null, sh: null, rs: Math.round(D * 16) / 16 }, null); if (jobs.length) draw2d(); if (mist.length) blur(); stale = true; count.builds++; count.quads = L.n; count.runs = L.runs.length; if (dirt.turn % 40 === 0) tidy(); }
   target(null); L.flush(stale); stale = false;
 }

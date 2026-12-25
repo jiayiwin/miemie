@@ -15,7 +15,7 @@ const ruler = board(16, 16)[1]; setRuler(ruler);
 
 /* ================= 草稿 ================= */
 export interface Sheet { w: number; h: number; c: Board; x: Real; t: Tex | null; /** 上回画到多大，下回先擦掉 */ uw: number; uh: number; at: number }
-const SIZES = [[128, 128], [512, 128], [512, 512], [1024, 256], [1024, 1024], [2048, 512], [2048, 2048]].sort((a, b) => a[0] * a[1] - b[0] * b[1]), sheets: (Sheet | null)[] = SIZES.map(() => null); let clock = 0;
+const SIZES = [[128, 128], [512, 128], [512, 512], [1024, 256], [1024, 1024], [2048, 512], [1024, 2048], [2048, 2048]].sort((a, b) => a[0] * a[1] - b[0] * b[1]), sheets: (Sheet | null)[] = SIZES.map(() => null); let clock = 0;
 /** 拿一张够大的，擦干净，画上去 */
 function stage(w: number, h: number, f: (x: Real) => void): Sheet {
   let i = SIZES.findIndex(([a, b]) => w <= a && h <= b); if (i < 0) i = SIZES.length - 1; let s = sheets[i]; if (!s) { const [W, H] = SIZES[i], [c, x] = board(W, H); sheets[i] = s = { w: W, h: H, c, x, t: null, uw: 0, uh: 0, at: 0 }; }
@@ -72,7 +72,9 @@ const imm = new List(); let owner: CanvasEl | null = null, plain: Tex | null = n
 function pour() { const o = owner; owner = null; if (!imm.n || !o) { imm.reset(); return; } target(o.room()); imm.flush(); imm.reset(); o.blank = false; }
 onLeave(pour);
 const white = () => { if (!plain) { plain = tex(4, 4); target(plain); wipe(1, 1, 1, 1); } return plain; };
-const bags = new FinalizationRegistry<{ t: Tex | null }>((b) => { if (b.t) { pour(); drop(b.t); b.t = null; } });
+/** 没人要的画布，它的贴图要还回去。系统收垃圾的那一刻不去碰显卡，说不准正赶上谁画到一半：先记下来，下一帧轮到界面画的时候再还 */
+const gone: { t: Tex | null }[] = [], bags = new FinalizationRegistry<{ t: Tex | null }>((b) => { if (b.t) gone.push(b); });
+export function sweep() { if (!gone.length) return; pour(); for (const b of gone.splice(0)) if (b.t) { drop(b.t); b.t = null; } }
 let count = 0;
 export class CanvasEl extends HTMLElement {
   iw = 300; ih = 150; /** 贴图是空的（全透明），不用画 */ blank = true; /** 内容改过几次，影子的缓存认这个 */ rev = 0; readonly no = ++count; private bag: { t: Tex | null } = { t: null }; private c: Ctx | null = null; private g: Second | null = null; id = '';
@@ -183,10 +185,15 @@ const one = new List();
  *  只接 src/ui/felt.ts 里 Press 用到的那些 */
 const CALL = 'createShader shaderSource compileShader getShaderParameter getShaderInfoLog createProgram attachShader bindAttribLocation linkProgram useProgram getUniformLocation createBuffer bindBuffer bufferData enableVertexAttribArray vertexAttribPointer enable disable blendFunc uniform1i uniform1f uniform2f uniform3f uniform4f createTexture activeTexture bindTexture pixelStorei generateMipmap texParameteri deleteTexture viewport scissor clearColor clear drawArrays'.split(' ');
 const NUM = 'VERTEX_SHADER FRAGMENT_SHADER COMPILE_STATUS ARRAY_BUFFER STATIC_DRAW FLOAT BLEND ONE ONE_MINUS_SRC_ALPHA TEXTURE0 TEXTURE1 TEXTURE_2D UNPACK_FLIP_Y_WEBGL UNPACK_ALIGNMENT R8 RED UNSIGNED_BYTE TEXTURE_MIN_FILTER LINEAR_MIPMAP_LINEAR LINEAR TEXTURE_MAG_FILTER TEXTURE_WRAP_S TEXTURE_WRAP_T REPEAT CLAMP_TO_EDGE R16F SCISSOR_TEST COLOR_BUFFER_BIT TRIANGLE_STRIP'.split(' ');
+/** 浮点数 → 半精度的十六位 */
+const half = (() => { const f = new Float32Array(1), u = new Uint32Array(f.buffer); return (v: number) => { f[0] = v; const x = u[0], s = (x >>> 16) & 0x8000, e = ((x >>> 23) & 255) - 112; return e <= 0 ? s : e > 30 ? s | 0x7bff : s | (e << 10) | ((x >>> 13) & 1023); }; })();
 class Second {
   private va: WebGLVertexArrayObject | null = null; private pics: unknown[] = []; [k: string]: unknown;
   constructor(private el: CanvasEl) { const G = gl as unknown as Record<string, (...a: unknown[]) => unknown>; for (const k of NUM) this[k] = G[k]; for (const k of CALL) this[k] = (...a: unknown[]) => { this.on(); return G[k](...a); }; }
   private on() { if (!this.va) { enter(); this.va = gl.createVertexArray(); } lend(this, this.el.room(), this.va); }
-  /** 图片要换成微信的真图；单通道的一律按四通道传，iPhone 的高性能+模式只认这个 */
-  texImage2D(...a: unknown[]) { const g = gl, s = a[a.length - 1]; this.on(); if (a.length === 6) { const p = (s as ImgEl).from as Pic | null, r = p?.real; if (r) { this.pics.push(r); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, r as TexImageSource); } else g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255])); } else (g.texImage2D as (...a: unknown[]) => void)(...a); }
+  /** 图片要换成微信的真图；单通道的一律按四通道传：iPhone 的高性能+模式只认这个，有的安卓机单通道的压出来是空的 */
+  texImage2D(...a: unknown[]) { const g = gl, s = a[a.length - 1]; this.on(); if (a.length === 6) { const p = (s as ImgEl).from as Pic | null, r = p?.real; if (r) { this.pics.push(r); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, r as TexImageSource); } else g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255])); return; }
+    const [, , , w, h, , , type] = a as number[]; if (type === g.FLOAT) { const f = s as Float32Array, d = new Uint16Array(f.length * 4); for (let i = 0; i < f.length; i++) { d[i * 4] = half(f[i]); d[i * 4 + 3] = 0x3c00; } g.texImage2D(g.TEXTURE_2D, 0, g.RGBA16F, w, h, 0, g.RGBA, g.HALF_FLOAT, d); }
+    else { const f = s as Uint8Array, d = new Uint8Array(f.length * 4); for (let i = 0; i < f.length; i++) { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = f[i]; d[i * 4 + 3] = 255; } g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, d); }
+  }
 }

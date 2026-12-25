@@ -3,7 +3,7 @@
 import { Rng, clamp } from '../core/math';
 import { Bank, Pitched, nearest } from './bank';
 import type { F32 } from './dsp';
-import { CHEAP, FAST, pan, space } from './nodes';
+import { CHEAP, FAST, most, pan, space } from './nodes';
 
 /** cue = 终场三记重击专用，不跟着 sky 的音量自动化走 */
 export type BusName = 'pick' | 'hit' | 'voice' | 'sky' | 'cue' | 'ui';
@@ -30,7 +30,7 @@ export class Stage {
   /** 一直开着的循环声（滚动、引线）占几路 */ protected fixed = 0;
   /** 统计：峰值路数、让位、没抢到、音色还没做好而跳过、合并到别颗里的 */ stat = { peak: 0, stolen: 0, dropped: 0, missed: 0, merged: 0 };
   constructor(readonly ctx: BaseAudioContext, readonly bank: Bank, dest: AudioNode, readonly lite = false) {
-    this.maxVoices = lite ? 28 : 54; const G = (v = 1) => { const n = ctx.createGain(); n.gain.value = v; return n; }; this.out = G(); this.out.connect(dest); this.uiOut = G(); this.uiOut.connect(dest);
+    this.maxVoices = most(lite); const G = (v = 1) => { const n = ctx.createGain(); n.gain.value = v; return n; }; this.out = G(); this.out.connect(dest); this.uiOut = G(); this.uiOut.connect(dest);
     // 两个空间：近处的小屋子、远处的夜空。脉冲还没算好时先不出混响，好了自动接上
     const conv = (k: 'room' | 'city', v: number) => { const p = space(ctx, k, (n, f) => bank.when(n, (x) => f(x.b))), i = G(v); i.connect(p.in); p.out.connect(this.out); return i; }; const room = conv('room', 0.5), city = lite && !CHEAP ? room : conv('city', 0.62);
     for (const b of BUS) { const n = (this.bus[b] = G()); n.connect(b === 'ui' ? this.uiOut : this.out); const r = (this.toRoom[b] = G(0)), c = (this.toCity[b] = G(0)); if (b !== 'ui') { n.connect(r); r.connect(room); n.connect(c); c.connect(city); } }

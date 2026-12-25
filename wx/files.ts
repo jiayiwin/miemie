@@ -28,7 +28,9 @@ export const bytes = async (name: string): Promise<ArrayBuffer> => { await need(
   if (name.endsWith('.br')) fs.readCompressedFile({ filePath: at(name), compressionAlgorithm: 'br', success: done, fail }); else fs.readFile({ filePath: at(name), success: done, fail });
 }); };
 export type Pic = HTMLImageElement;
-export const image = async (name: string): Promise<Pic> => { await need(name); return new Promise((ok, no) => { const i = wx.createImage(); i.onload = () => ok(i as unknown as Pic); i.onerror = (e: unknown) => no(why(name, e)); i.src = at(name); }); };
+/** 同一个文件同时要两回，排着解，不让两个图片对象一起读它 */ const lanes = new Map<string, Promise<unknown>>();
+export const image = async (name: string): Promise<Pic> => { await need(name); const last = lanes.get(name), mine = load(name, last), done = () => { if (lanes.get(name) === mine) lanes.delete(name); }; lanes.set(name, mine); mine.then(done, done); return mine; };
+const load = async (name: string, last?: Promise<unknown>): Promise<Pic> => { await last?.catch(() => undefined); return new Promise((ok, no) => { const i = wx.createImage(); i.onload = () => ok(i as unknown as Pic); i.onerror = (e: unknown) => no(why(name, e)); i.src = at(name); }); };
 /** 共用代码里的 createImageBitmap(文件)：小游戏里“文件”只是个名字（见 assets.ts 的 getFile），图片直接按名字读 */
 export const createImageBitmap = (f: { name: string }) => image(f.name);
 /** 用完的大图让微信早点收走 */

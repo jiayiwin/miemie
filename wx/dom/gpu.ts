@@ -11,6 +11,9 @@ const ATTR = { alpha: false, antialias: false, depth: true, stencil: false, prem
 const got = (() => { try { return screen.getContext('webgl2', ATTR) as WebGL2RenderingContext | null; } catch { return null; } })();
 /** 微信或系统太旧就没有 WebGL2，main.ts 会先查这个 */ export const able = !!got;
 export const gl = got as WebGL2RenderingContext;
+/** 真机上，“屏幕”其实也是一张离屏的画布：three 每回切到屏幕都说一句 drawBuffers([BACK])，那边不认，记一条 1282 的错。屏幕本来就画在那儿，这句不用说 */
+if (got) try { const say = got.drawBuffers.bind(got), B = got.BACK; got.drawBuffers = (l: GLenum[]) => { if (l.length !== 1 || l[0] !== B) say(l); }; } catch { /* 不让改就由它说 */ }
+const ONE = got ? [got.COLOR_ATTACHMENT0] : [];
 
 /* ================= 跟三维换手 ================= */
 interface Three { resetState(): void; [k: string]: unknown }
@@ -67,7 +70,7 @@ let fbo: WebGLFramebuffer | null = null, cur: Tex | null | undefined, vw = 1, vh
 /** null = 屏幕 */
 export function target(t: Tex | null) {
   enter(); const g = gl, w = t ? t.w : screen.width, h = t ? t.h : screen.height; if (cur === t && vw === w && vh === h) return;
-  if (t) { for (let i = 0; i < 4; i++) if (units[i] === t.id) { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, null); units[i] = null; } g.bindFramebuffer(g.FRAMEBUFFER, (fbo ??= g.createFramebuffer())); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t.id, 0); } else g.bindFramebuffer(g.FRAMEBUFFER, null);
+  if (t) { for (let i = 0; i < 4; i++) if (units[i] === t.id) { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, null); units[i] = null; } g.bindFramebuffer(g.FRAMEBUFFER, (fbo ??= g.createFramebuffer())); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t.id, 0); g.drawBuffers(ONE); } else g.bindFramebuffer(g.FRAMEBUFFER, null);
   cur = t; vw = w; vh = h; g.viewport(0, 0, w, h); prog = null;
 }
 export function wipe(r = 0, g = 0, b = 0, a = 0) { gl.clearColor(r, g, b, a); gl.clear(gl.COLOR_BUFFER_BIT); }

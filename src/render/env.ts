@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { LAKE, TABLE } from '../level/world';
 import type { Assets } from './assets';
 import { GLSL_LIGHT, GLSL_NOISE, HEAD, LIGHT_U, NFW, U, pickU } from './shared';
+import { tune } from './tune';
 
 const DETAIL = /* glsl */ `
 uniform sampler2D uWool; uniform float uXray;
@@ -90,7 +91,7 @@ export class Env {
     this.susan = new THREE.Mesh(lg, mat(`uniform float uA; void main(){ ${XR} vec3 V=normalize(cameraPosition-vP),N=normalize(vN); if(!gl_FrontFacing)N=-N; float c0=cos(uA),s0=sin(uA); vec2 p=vec2(vP.x*c0-vP.z*s0,vP.x*s0+vP.z*c0); float r=length(p),a=atan(p.y,p.x); float fd=feltD(p); float g=texture(uWool,vec2(p.x*2.,p.y*14.)).r-.5;
         vec3 alb=mix(vec3(.42,.15,.08),vec3(.62,.27,.13),.5+g*1.3); alb=mix(alb,vec3(.95,.62,.2),smoothstep(.004,.0,abs(r-.455))*step(.3,fract(a*22.))); alb=mix(alb,vec3(.95,.62,.2),smoothstep(.003,.0,abs(r-.235))*step(.3,fract(a*12.))); float pet=cos(a*8.)*.02; alb=mix(alb,vec3(.85,.42,.12),smoothstep(.004,.0,abs(r-.17-pet))*.9); alb*=1.+fd*.6; vec3 c=shade(vP,N,V,alb,.92,.3,0.); vec3 H=normalize(V+uKeyDir); c+=pow(max(dot(N,H),0.),40.)*uKeyCol*.25; o=vec4(fogIt(c,vP,V),1.); }`, { uA: { value: 0 } }, { side: THREE.DoubleSide })); this.susan.renderOrder = 3; this.scene.add(this.susan);
     // 雪辙：跟着球走的环绕贴图
-    const rt = new THREE.WebGLRenderTarget(512, 512, { format: THREE.RedFormat, type: THREE.UnsignedByteType, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }); this.gU.uTrack.value = rt.texture;
+    const rt = new THREE.WebGLRenderTarget(512, 512, { format: tune.wide ? THREE.RGBAFormat : THREE.RedFormat, type: THREE.UnsignedByteType, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }); this.gU.uTrack.value = rt.texture;
     const tm = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, uniforms: { a: { value: new THREE.Vector4() }, w: { value: 0.01 } }, vertexShader: `${HEAD} in vec3 position; out vec2 v; void main(){v=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}`, fragmentShader: `${HEAD} in vec2 v; uniform vec4 a; uniform float w; layout(location=0) out vec4 o; void main(){vec2 p=v-a.xy;p-=floor(p+.5);vec2 b=a.zw;float t=clamp(dot(p,b)/max(dot(b,b),1e-9),0.,1.);float d=length(p-b*t);o=vec4(smoothstep(w,w*.55,d)*.9);}` });
     const ts = new THREE.Scene(), tme = new THREE.Mesh(sg, tm); tme.frustumCulled = false; ts.add(tme); this.track = { rt, size: 0, mesh: tme, scene: ts, mat: tm, lx: 0, lz: 0 };
   }
