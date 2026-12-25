@@ -3,19 +3,21 @@ import * as THREE from 'three';
 import { CATALOG } from '../level/catalog';
 import { FL_HANG, FL_SUSAN, World } from '../level/world';
 import { HEAD, U } from './shared';
+import { tune } from './tune';
 
 export class Shadow {
-  rt: THREE.WebGLRenderTarget; cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10); ext = 1; private m = new THREE.Matrix4();
+  rt: THREE.WebGLRenderTarget; cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10); ext = 1; private m = new THREE.Matrix4(); /** 不画影子的时候只留一张小的占位，擦一次就不再动它 */ private off: boolean; private clean = false;
   constructor(size = 2048) {
+    this.off = size < 1; size = this.off ? 4 : size; U.uShadowOn.value = this.off ? 0 : 1;
     const d = new THREE.DepthTexture(size, size, THREE.UnsignedIntType); d.compareFunction = THREE.LessEqualCompare; d.minFilter = d.magFilter = THREE.LinearFilter;
-    this.rt = new THREE.WebGLRenderTarget(size, size, { format: THREE.RGBAFormat, type: THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthTexture: d }); U.uShadow.value = d; U.uShadowTx.value = 1 / size;
+    this.rt = new THREE.WebGLRenderTarget(size, size, { format: tune.wide ? THREE.RGBAFormat : THREE.RedFormat, type: THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthTexture: d }); U.uShadow.value = d; U.uShadowTx.value = 1 / size;
   }
   update(x: number, y: number, z: number, R: number, range: number) {
     const e = (this.ext = Math.pow(2, Math.ceil(Math.log2(R * range) * 3) / 3)), c = this.cam, D = U.uKeyDir.value, k = e * 3.2; c.left = c.bottom = -e; c.right = c.top = e; c.near = 0.05 * e; c.far = k * 2.2;
     const up = Math.abs(D.y) > 0.98 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0), rt = new THREE.Vector3().crossVectors(up, D).normalize(), u2 = new THREE.Vector3().crossVectors(D, rt); const tx = (2 * e) / this.rt.width, P = new THREE.Vector3(x, y, z); const a = Math.round(P.dot(rt) / tx) * tx, b = Math.round(P.dot(u2) / tx) * tx, d = P.dot(D);
     P.set(0, 0, 0).addScaledVector(rt, a).addScaledVector(u2, b).addScaledVector(D, d); c.position.copy(P).addScaledVector(D, k); c.up.copy(u2); c.lookAt(P); c.updateMatrixWorld(); c.updateProjectionMatrix(); this.m.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); U.uShadowMat.value.copy(this.m);
   }
-  render(r: THREE.WebGLRenderer, scenes: THREE.Scene[]) { r.setRenderTarget(this.rt); r.setClearColor(0xffffff, 1); r.clear(true, true, false); r.sortObjects = false; for (const s of scenes) r.render(s, this.cam); r.sortObjects = true; }
+  render(r: THREE.WebGLRenderer, scenes: THREE.Scene[]) { if (this.off) { if (this.clean) return; this.clean = true; scenes = []; } r.setRenderTarget(this.rt); r.setClearColor(0xffffff, 1); r.clear(true, true, false); r.sortObjects = false; for (const s of scenes) r.render(s, this.cam); r.sortObjects = true; }
 }
 
 /** 把每盏灯的光和每个物件脚下的闭塞泼到俯视图上；物件被滚走就重画 */
@@ -23,7 +25,7 @@ export class LampMaps {
   maps: { rt: THREE.WebGLRenderTarget; u: THREE.IUniform; r: THREE.Vector4; dirty: boolean; t: number }[]; private geo: THREE.InstancedBufferGeometry; private buf: Float32Array; private at: THREE.InstancedBufferAttribute; private at2: THREE.InstancedBufferAttribute; private b2: Float32Array; private mesh: THREE.Mesh; private scene = new THREE.Scene(); private cam = new THREE.Camera(); private mat: THREE.RawShaderMaterial; warm = 1;
   constructor(private w: World, q: number) {
     const mk = (a: number, b: number) => new THREE.WebGLRenderTarget(a, b, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
-    const s = q > 0 ? 1 : 0.5; this.maps = [[1024 * s, 1024 * s, U.uLmT, U.uLmRT], [1024 * s, 1024 * s, U.uLmA, U.uLmRA], [512 * s, 1024 * s, U.uLmB, U.uLmRB], [1024 * s, 1024 * s, U.uLmC, U.uLmRC]].map(([a, b, u, r]) => { const t = mk(a as number, b as number); (u as THREE.IUniform).value = t.texture; return { rt: t, u: u as THREE.IUniform, r: (r as { value: THREE.Vector4 }).value, dirty: true, t: 0 }; });
+    const s = Math.min(tune.lamp, q > 0 ? 1 : 0.5); this.maps = [[1024 * s, 1024 * s, U.uLmT, U.uLmRT], [1024 * s, 1024 * s, U.uLmA, U.uLmRA], [512 * s, 1024 * s, U.uLmB, U.uLmRB], [1024 * s, 1024 * s, U.uLmC, U.uLmRC]].map(([a, b, u, r]) => { const t = mk(a as number, b as number); (u as THREE.IUniform).value = t.texture; return { rt: t, u: u as THREE.IUniform, r: (r as { value: THREE.Vector4 }).value, dirty: true, t: 0 }; });
     const cap = w.cap * 2; this.buf = new Float32Array(cap * 4); this.b2 = new Float32Array(cap * 4); this.at = new THREE.InstancedBufferAttribute(this.buf, 4); this.at2 = new THREE.InstancedBufferAttribute(this.b2, 4); this.at.setUsage(THREE.DynamicDrawUsage); this.at2.setUsage(THREE.DynamicDrawUsage);
     const g = (this.geo = new THREE.InstancedBufferGeometry()); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('a', this.at); g.setAttribute('b', this.at2);
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.SrcAlphaFactor, uniforms: { r: { value: new THREE.Vector4() } }, side: THREE.DoubleSide,

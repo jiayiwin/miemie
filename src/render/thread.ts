@@ -27,12 +27,12 @@ export class Thread {
     const mk = (ao: boolean) => { const u = { ...pickU(...LIGHT_U), ...this.u, uAoPass: { value: ao ? 1 : 0 } }; const m = new THREE.Mesh(g, new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: vs, fragmentShader: fs, uniforms: u, side: THREE.DoubleSide, transparent: ao, depthWrite: !ao, blending: ao ? THREE.NormalBlending : THREE.NoBlending })); m.frustumCulled = false; m.renderOrder = ao ? 12 : 6; return m; };
     this.mesh = mk(false); this.shade = mk(true); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e9);
   }
-  tex: THREE.DataTexture; private sent = 0;
+  tex: THREE.DataTexture; private sent = 0; /** 每回要传的那几行抄到这里，长度正好：有的平台不认“从大数组中间切一段”的传法 */ private row = new Float32Array(1024);
   /** path 是模拟层的 [x,y,z,R,t]*；末尾补一个当前触地点 */
   update(r: THREE.WebGLRenderer, path: number[], x: number, y: number, z: number, R: number) {
     const n = Math.min(this.cap - 2, path.length / 5), D = this.tex.image.data as Float32Array; let from = this.sent; if (n < this.sent) from = 0; for (let i = from; i < n; i++) { const o = i * 4, p = i * 5; D[o] = path[p]; D[o + 1] = path[p + 1]; D[o + 2] = path[p + 2]; D[o + 3] = path[p + 3]; } const o = n * 4; D[o] = x; D[o + 1] = y; D[o + 2] = z; D[o + 3] = R; this.sent = n; this.n = n + 1; this.u.uN.value = this.n; this.geo.instanceCount = Math.max(0, n);
     // 只传改动过的行
-    const props = r.properties.get(this.tex) as { __webglTexture?: WebGLTexture }; if (!props.__webglTexture || from === 0) { this.tex.needsUpdate = true; return; } const gl = r.getContext() as WebGL2RenderingContext, r0 = from >> 8, r1 = n >> 8; r.state.bindTexture(gl.TEXTURE_2D, props.__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, r0, 256, r1 - r0 + 1, gl.RGBA, gl.FLOAT, D.subarray(r0 * 1024, (r1 + 1) * 1024)); r.state.unbindTexture();
+    const props = r.properties.get(this.tex) as { __webglTexture?: WebGLTexture }; if (!props.__webglTexture || from === 0) { this.tex.needsUpdate = true; return; } const gl = r.getContext() as WebGL2RenderingContext, r0 = from >> 8, r1 = n >> 8; r.state.bindTexture(gl.TEXTURE_2D, props.__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); const m = (r1 - r0 + 1) * 1024; if (this.row.length !== m) this.row = new Float32Array(m); this.row.set(D.subarray(r0 * 1024, (r1 + 1) * 1024)); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, r0, 256, r1 - r0 + 1, gl.RGBA, gl.FLOAT, this.row); r.state.unbindTexture();
   }
   /** 改动了旧点（比如桌子没了，线掉到地上）就整条重传 */
   resend() { this.sent = 0; }

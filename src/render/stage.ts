@@ -14,6 +14,7 @@ import { Post } from './post';
 import { Props } from './props';
 import { Rig } from './rig';
 import { NFW, U } from './shared';
+import { tune } from './tune';
 import { CloudSea } from './clouds';
 import { Flame } from './flame';
 import { Thread } from './thread';
@@ -34,16 +35,16 @@ export class Stage {
     { const pv = (r.getContext() as WebGL2RenderingContext).getExtension('WEBGL_provoking_vertex') as { FIRST_VERTEX_CONVENTION_WEBGL: number; provokingVertexWEBGL(m: number): void } | null; if (typeof pv?.provokingVertexWEBGL === 'function') pv.provokingVertexWEBGL(pv.FIRST_VERTEX_CONVENTION_WEBGL); }
     this.assets = new Assets(r); this.post = new Post(r); this.applyQ();
   }
-  private applyQ() { this.post.samples = this.q === 2 ? 4 : this.q === 1 ? 2 : 0; this.post.useDof = this.q > 0; this.post.levels = this.q > 0 ? 6 : 5; }
+  private applyQ() { this.post.samples = Math.min(tune.msaa, this.q === 2 ? 4 : this.q === 1 ? 2 : 0); this.post.useDof = tune.dof && this.q > 0; this.post.levels = this.q > 0 ? 6 : 5; }
   setQuality(q: Quality) { this.q = q; this.applyQ(); this.fw?.setQuality(q); if (this.props) this.lod(); }
   private lod() { this.props.lodPx = [170, 110, 74][this.q]; this.props.lean = this.q === 0; }
-  async load(on: (p: number) => void) { await this.assets.load(this.q === 0 ? 256 : this.q === 1 ? 384 : 512, on); U.uAtlas.value = this.assets.atlas; U.uWool.value = this.assets.tex.wool; this.env = new Env(this.assets); this.env.scene.add(this.clouds.mesh); this.ball = new YarnBall(this.q); this.thread = new Thread(); this.shadow = new Shadow(this.q === 2 ? 2048 : 1024); this.parts = new Particles(this.q === 0 ? 900 : 2600, this.q === 0 ? 350 : 1100); this.fx.add(this.parts.group, this.flame.mesh); this.fx.matrixWorldAutoUpdate = true; }
+  async load(on: (p: number) => void) { await this.assets.load(Math.min(tune.cell, this.q === 0 ? 256 : this.q === 1 ? 384 : 512), on); U.uAtlas.value = this.assets.atlas; U.uWool.value = this.assets.tex.wool; this.env = new Env(this.assets); this.env.scene.add(this.clouds.mesh); this.ball = new YarnBall(this.q); this.thread = new Thread(); this.shadow = new Shadow(Math.min(tune.shadow, this.q === 2 ? 2048 : 1024)); this.parts = new Particles(this.q === 0 ? 900 : 2600, this.q === 0 ? 350 : 1100); this.fx.add(this.parts.group, this.flame.mesh); this.fx.matrixWorldAutoUpdate = true; }
   /** 把一批物件用到的着色器交给显卡驱动并行编译，编完才返回；期间画面照常动 */
   async precompile(objs: THREE.Object3D[], passes = false) {
-    const S = new THREE.Scene(), seen = new Set<THREE.Material>(), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
-    const add = (m: THREE.Material) => { if (seen.has(m)) return; seen.add(m); S.add(new THREE.Mesh(g, m)); };
+    const seen = new Set<THREE.Material>(), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+    const add = (m: THREE.Material) => { seen.add(m); };
     for (const o of objs) o.traverse((x) => { const m = (x as THREE.Mesh).material; if (m) (Array.isArray(m) ? m : [m]).forEach(add); }); if (passes) for (const v of Object.values(this.post)) if (v && (v as { m?: unknown }).m instanceof THREE.RawShaderMaterial) add((v as unknown as { m: THREE.Material }).m);
-    await this.r.compileAsync(S, this.rig.cam);
+    const l = [...seen]; for (let i = 0; i < l.length; i += tune.batch) { const S = new THREE.Scene(); for (const m of l.slice(i, i + tune.batch)) S.add(new THREE.Mesh(g, m)); await this.r.compileAsync(S, this.rig.cam); }
   }
   /** 固定机位前面挡镜头的树、牌子先收起来：(x,z) 看向 (lx,lz)，近处 far 米、张角内、比 low 高的 */
   clearView(x: number, z: number, lx: number, lz: number, far: number, low: number) { const w = this.world, H = this.props.hide, d = Math.hypot(lx - x, lz - z), fx = (lx - x) / d, fz = (lz - z) / d; H.clear(); H.add(0); for (let i = 0; i < w.n; i++) { if (!w.ST[i] || w.Y[i] + w.H[i] < low) continue; const ax = w.X[i] - x, az = w.Z[i] - z, t = ax * fx + az * fz, l = Math.abs(ax * fz - az * fx); if ((t > -w.BR[i] - 4 && t < far && l < 12 + w.BR[i] + Math.max(0, t) * 1.25) || (CATALOG[w.T[i]].id === 'sheep_cloud' && t > 0 && t < 260)) H.add(i); } }
@@ -51,7 +52,7 @@ export class Stage {
   /** 挡镜头的东西要不要变透明（标题页不要） */ xray = 1;
   reflect = 0; private rrt: THREE.WebGLRenderTarget | null = null; private rcam = new THREE.PerspectiveCamera();
   private drawReflect(cam: THREE.PerspectiveCamera) {
-    const u = this.env.gU, k = this.q > 0 && this.fw ? this.reflect : 0; u.uRefl.value = k; if (k <= 0) return; const w = Math.max(2, Math.round(this.res.w / 3)), h = Math.max(2, Math.round(this.res.h / 3)), r = this.r;
+    const u = this.env.gU, k = tune.mirror && this.q > 0 && this.fw ? this.reflect : 0; u.uRefl.value = k; if (k <= 0) return; const w = Math.max(2, Math.round(this.res.w / 3)), h = Math.max(2, Math.round(this.res.h / 3)), r = this.r;
     if (!this.rrt) { this.rrt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); u.tRefl.value = this.rrt.texture; } else if (this.rrt.width !== w || this.rrt.height !== h) this.rrt.setSize(w, h);
     const c = this.rcam, S = new THREE.Matrix4().makeScale(1, -1, 1); c.matrixAutoUpdate = c.matrixWorldAutoUpdate = false; cam.updateMatrixWorld(); // 冰面粗糙，倒影会顺着视线拉长、往地平线收：把地平线以下的竖向压到 1/3，高处的花也映得进来
     const E = cam.matrixWorld.elements, hl = Math.hypot(E[8], E[10]) || 1, hz = new THREE.Vector4(-E[8] / hl, 0, -E[10] / hl, 0).applyMatrix4(cam.matrixWorldInverse).applyMatrix4(cam.projectionMatrix), yh = hz.y / hz.w, K = 3.1;

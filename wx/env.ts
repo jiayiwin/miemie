@@ -50,9 +50,10 @@ export const win: Win = { w: 375, h: 667, dpr: 2, safe: { t: 0, r: 0, b: 0, l: 0
 interface Info { windowWidth: number; windowHeight: number; screenWidth?: number; screenHeight?: number; /** 窗口顶边离屏幕顶边多远 */ screenTop?: number; pixelRatio: number; safeArea?: { left: number; top: number; right: number; bottom: number } }
 const info = (): Info | null => { for (const f of [() => wx.getWindowInfo(), () => wx.getSystemInfoSync()]) try { const i = f() as Info; if (i.windowWidth > 0 && i.windowHeight > 0) return i; } catch { /* 换一个问 */ } return null; };
 /** 上回的读数；读数还停在转屏以前的时候，先用别处听来的尺寸（见“窗口变了”那一段） */ let read = '', told: { w: number; h: number } | null = null; const key = (i: Info) => i.windowWidth + 'x' + i.windowHeight;
+/** 每 css 像素最多算几格。布片、字的贴图都照着它画，手机上压低一点省显存（lite.ts） */ let most = Infinity; export const dense = (d: number) => { most = d; measure(); };
 function measure() {
   const i = info(); if (i) {
-    if (read !== key(i)) { read = key(i); told = null; } win.w = told?.w ?? i.windowWidth; win.h = told?.h ?? i.windowHeight; win.dpr = i.pixelRatio || 2; const a = i.safeArea; let s = { t: 0, r: 0, b: 0, l: 0 };
+    if (read !== key(i)) { read = key(i); told = null; } win.w = told?.w ?? i.windowWidth; win.h = told?.h ?? i.windowHeight; win.dpr = Math.min(most, i.pixelRatio || 2); const a = i.safeArea; let s = { t: 0, r: 0, b: 0, l: 0 };
     // 官方说 safeArea 按竖屏给，有的机型横过来以后跟着换了方向；刚转完的一阵子还可能是转以前的。看它装不装得进窗口：装得进就照用；
     // 装不进，又跟窗口一横一竖，就换算过来；方向一样，只是窗口比整块屏幕小（底下有导航栏、分屏），左上照用，右下说不准，当没有
     if (a) {
@@ -117,7 +118,8 @@ wx.onDeviceOrientationChange?.((e: { value?: string }) => turned(/^land/.test(e?
 let late: ReturnType<typeof setTimeout> | undefined; const near = (a: number, b: number) => Math.abs(a - b) < b * 0.15;
 export function turned(wide: boolean) { soon(); clearTimeout(late); late = setTimeout(() => { const i = info(); if (!i || win.w > win.h === wide) return; const w = i.screenWidth ?? 0, h = i.screenHeight ?? 0; if (i.windowWidth > i.windowHeight === wide) told = null; else if (w > h === wide && near(w, win.h) && near(h, win.w)) told = { w, h }; else return; look(); }, 1100); }
 const seen = (on: boolean) => { if (document.hidden === !on) return; document.hidden = !on; document.visibilityState = on ? 'visible' : 'hidden'; /* 先说进后台，声音才会当场收住，不留半截等回来再响 */ docHub.dispatchEvent(ev('visibilitychange')); /* 松手、松键的消息在后台收不到，先当成都松开了，跟浏览器一样 */ if (!on) hub.dispatchEvent(ev('blur')); };
-wx.onShow(() => { seen(true); measure(); hub.dispatchEvent(ev('resize')); soon(); }); wx.onHide(() => seen(false));
+/** 切走、切回来，头一个知道的是黑匣子（box.ts）：后头接声音、重画都可能出事，得先记下来 */ export const life = { show() { /* 等 box 来填 */ }, hide() { /* 同上 */ } };
+wx.onShow(() => { life.show(); seen(true); measure(); hub.dispatchEvent(ev('resize')); soon(); }); wx.onHide(() => { life.hide(); seen(false); });
 
 /** 手指、鼠标、键盘、滚轮。界面装上以后全归它派（dom/input.ts），没装的时候（只跑三维的自测）按最简单的来 */
 export type Phase = 'down' | 'move' | 'up' | 'cancel';

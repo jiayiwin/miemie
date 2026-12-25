@@ -4,6 +4,7 @@ import { CATALOG } from '../level/catalog';
 import { FL_LIE, type World } from '../level/world';
 import type { TypeGeo } from './assets';
 import { felt, feltDepth } from './felt';
+import { tune } from './tune';
 const ANIM: Record<string, number> = { breath: 1, sway: 2, hop: 0, spin: 4, float: 5 };
 class InstSet {
   buf: Float32Array; ib: THREE.InstancedInterleavedBuffer; geo: THREE.InstancedBufferGeometry; mesh: THREE.Mesh; n = 0; private id: Int32Array; private vr: Uint32Array; private lo = 1e9; private hi = -1; private shown = 0;
@@ -20,7 +21,7 @@ class InstSet {
   private write(n: number, m: Float32Array, o: number, layer: number, ph: number, an: number, glow: number) { const i = n * 16, b = this.buf; for (let k = 0; k < 12; k++) b[i + k] = m[o + k]; b[i + 12] = layer; b[i + 13] = ph; b[i + 14] = an; b[i + 15] = glow; if (n < this.lo) this.lo = n; this.hi = n; this.n = n + 1; }
   /** 整套作废（换了一局、灯光总亮度变了） */
   drop() { this.id.fill(-1); }
-  flush() { const n = this.n; if (n !== this.shown) { this.shown = n; this.geo.instanceCount = n; this.mesh.visible = n > 0; } if (this.hi >= 0) { this.ib.addUpdateRange(this.lo * 16, (this.hi - this.lo + 1) * 16); this.ib.needsUpdate = true; this.lo = 1e9; this.hi = -1; } this.n = 0; }
+  flush() { const n = this.n; if (n !== this.shown) { this.shown = n; this.geo.instanceCount = n; this.mesh.visible = n > 0; } if (this.hi >= 0) { /* 传上去以后 three 会把记录清掉；上回的还没传（那一批没画），就并成一段，别越记越多 */ let a = this.lo * 16, b = (this.hi + 1) * 16; for (const r of this.ib.updateRanges) { a = Math.min(a, r.start); b = Math.max(b, r.start + r.count); } this.ib.clearUpdateRanges(); this.ib.addUpdateRange(a, b - a); this.ib.needsUpdate = true; this.lo = 1e9; this.hi = -1; } this.n = 0; }
 }
 export interface Attached { t: number; lp: THREE.Vector3; lq: THREE.Quaternion; sc: number; d0: number; d1: number; age: number; big: number; ph: number }
 interface Debris { t: number; p: THREE.Vector3; v: THREE.Vector3; q: THREE.Quaternion; w: THREE.Vector3; sc: number; age: number; life: number }
@@ -67,14 +68,14 @@ export class Props {
   update(dt: number, cam: THREE.PerspectiveCamera, ball: { x: number; y: number; z: number; R: number; q: THREE.Quaternion; vx: number; vy: number; vz: number; vR: number }, px: number, G: number, hop: Float32Array | null) {
     const w = this.w, MC = this.MC, R = ball.R; for (const i of this.moved) if (w.ST[i]) this.bake(i, hop ? hop[i] : 0);
     const pv = _pv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).elements, cx = cam.position.x, cy = cam.position.y, cz = cam.position.z, k = (px * 0.5) * cam.projectionMatrix.elements[5], far = cam.far; let drawn = 0;
-    const vR = ball.vR, sr = vR * this.shRange;
+    const vR = ball.vR, sr = vR * this.shRange, /** 有没有影子要画 */ cast = tune.shadow > 0;
     for (let p = 0; p < 4; p++) { const a = p >> 1, g = p & 1 ? -1 : 1, x = pv[3] + g * pv[a], y = pv[7] + g * pv[4 + a], z = pv[11] + g * pv[8 + a], l = Math.hypot(x, y, z), o = p * 4; PL[o] = x / l; PL[o + 1] = y / l; PL[o + 2] = z / l; PL[o + 3] = (pv[15] + g * pv[12 + a]) / l; }
     const { ST, T, SC } = w, H = this.hid, V = this.ver, L0 = this.l0, L1 = this.l1, L2 = this.l2, SH2 = this.sh2, SH = this.lean ? SH2 : this.sh, lod2 = this.lodPx * 0.32, B3 = this.br3, AN = this.an, gl = this.glow, lod = this.lodPx, bx = ball.vx, bz = ball.vz, minS = vR * 0.045, topY = ball.vy + vR * 14;
     H.fill(0); for (const i of this.hide) H[i] = 1; if (gl !== this.lastGlow) { this.lastGlow = gl; for (const q of L0) q.drop(); for (const q of L1) q.drop(); for (const q of L2) q.drop(); }
     for (let i = 0, n = w.n; i < n; i++) {
       if (!ST[i] || H[i]) continue; const t = T[i], o = i * 12, x = MC[o + 3], y = MC[o + 7], z = MC[o + 11], r = B3[t] * SC[i];
       const ex = x - cx, ey = y - cy, ez = z - cz, d2 = ex * ex + ey * ey + ez * ez, m = r * k, far2 = m * m < lod2 * lod2 * d2;
-      const dx = x - bx, dz = z - bz, q = sr + r; if (r > minS && dx * dx + dz * dz < q * q && y - r < topY) (far2 ? SH2 : SH)[t].put(i, V[i], MC, o, 0, AN[t], 0);
+      const dx = x - bx, dz = z - bz, q = sr + r; if (cast && r > minS && dx * dx + dz * dz < q * q && y - r < topY) (far2 ? SH2 : SH)[t].put(i, V[i], MC, o, 0, AN[t], 0);
       if (d2 * 1.69 > m * m) continue; // 不到 1.3 像素
       if (PL[0] * x + PL[1] * y + PL[2] * z + PL[3] < -r || PL[4] * x + PL[5] * y + PL[6] * z + PL[7] < -r || PL[8] * x + PL[9] * y + PL[10] * z + PL[11] < -r || PL[12] * x + PL[13] * y + PL[14] * z + PL[15] < -r) continue;
       const d = Math.sqrt(d2); if (d - r > far) continue; (m > lod * d ? L0 : far2 ? L2 : L1)[t].put(i, V[i], MC, o, t, AN[t], gl); drawn++;
@@ -84,9 +85,9 @@ export class Props {
     for (let j = A.length - 1; j >= 0; j--) {
       const a = A[j]; a.age += dt; if (a.d1 + a.big * 0.72 < R * 0.9 || a.big < R * 0.016) { A[j] = A[A.length - 1]; A.pop(); continue; }
       const e = Math.min(1, a.age / 0.2), d = a.d0 + (a.d1 - a.d0) * (1 - (1 - e) * (1 - e)), pop = 1 + Math.sin(e * Math.PI) * 0.16, m = this.geo[a.t].meta; _q.copy(ball.q).multiply(a.lq); _v.copy(a.lp).applyQuaternion(ball.q); const x = ball.x + _v.x * d, y = ball.y + _v.y * d, z = ball.z + _v.z * d; Props.compose(_M, 0, _q, x, y, z, a.sc * m.q * pop, 0);
-      if (!this.showAtt) continue; const D = Math.hypot(x - cx, y - cy, z - cz), s = (a.big * 1.4 * k) / D; if (a.big > R * 0.07) (s < lod2 ? SH2 : SH)[a.t].push(_M, 0, 0, a.ph, 16, 0); if (s < 1.2) continue; (s > this.lodPx * 0.8 ? L0 : s < lod2 ? L2 : L1)[a.t].push(_M, 0, a.t, a.ph, 16, this.glow * 1.15); drawn++;
+      if (!this.showAtt) continue; const D = Math.hypot(x - cx, y - cy, z - cz), s = (a.big * 1.4 * k) / D; if (cast && a.big > R * 0.07) (s < lod2 ? SH2 : SH)[a.t].push(_M, 0, 0, a.ph, 16, 0); if (s < 1.2) continue; (s > this.lodPx * 0.8 ? L0 : s < lod2 ? L2 : L1)[a.t].push(_M, 0, a.t, a.ph, 16, this.glow * 1.15); drawn++;
     }
-    for (const e of this.extra) { const m = this.geo[e.t].meta, sx = e.sx ?? 1, sy = e.sy ?? 1; _e.set(e.pitch ?? 0, e.yaw, e.roll ?? 0, 'YXZ'); _q.setFromEuler(_e); Props.compose(_M, 0, _q, e.x, e.y, e.z, e.sc * m.q, m.half[1] * e.sc * sy); for (let r = 0; r < 3; r++) { _M[r * 4] *= sx; _M[r * 4 + 1] *= sy; _M[r * 4 + 2] *= sx; } this.sh[e.t].push(_M, 0, 0, 0.3, 0, 0); this.l0[e.t].push(_M, 0, e.t, 0.3, 0, this.glow); drawn++; }
+    for (const e of this.extra) { const m = this.geo[e.t].meta, sx = e.sx ?? 1, sy = e.sy ?? 1; _e.set(e.pitch ?? 0, e.yaw, e.roll ?? 0, 'YXZ'); _q.setFromEuler(_e); Props.compose(_M, 0, _q, e.x, e.y, e.z, e.sc * m.q, m.half[1] * e.sc * sy); for (let r = 0; r < 3; r++) { _M[r * 4] *= sx; _M[r * 4 + 1] *= sy; _M[r * 4 + 2] *= sx; } if (cast) this.sh[e.t].push(_M, 0, 0, 0.3, 0, 0); this.l0[e.t].push(_M, 0, e.t, 0.3, 0, this.glow); drawn++; }
     // 掉下来的
     for (let j = this.deb.length - 1; j >= 0; j--) { const b = this.deb[j]; b.age += dt; if (b.age > b.life) { this.deb.splice(j, 1); continue; } b.v.y -= G * dt; b.p.addScaledVector(b.v, dt); const f = b.age / b.life, s = f > 0.7 ? 1 - (f - 0.7) / 0.3 : 1; const l = b.w.length(); if (l > 0.01) { _q2.setFromAxisAngle(_v2.copy(b.w).divideScalar(l), l * dt); b.q.premultiply(_q2); } const m = this.geo[b.t].meta; Props.compose(_M, 0, b.q, b.p.x, b.p.y, b.p.z, b.sc * m.q * s, 0); this.l0[b.t].push(_M, 0, b.t, 0, 16, this.glow); drawn++; }
     this.drawn = drawn; for (let t = 0; t < this.l0.length; t++) { this.l0[t].flush(); this.l1[t].flush(); this.l2[t].flush(); this.sh[t].flush(); this.sh2[t].flush(); }

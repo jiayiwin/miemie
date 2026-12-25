@@ -113,6 +113,7 @@ class Press {
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]] as const) gl.texParameteri(gl.TEXTURE_2D, k, v); return t;
   }
   free(t: WebGLTexture) { this.gl?.deleteTexture(t); }
+  /** 压出来的东西不对，往后都用 2D 画。小游戏开机会先试压一块（wx/lite.ts） */ quit() { this.dead = true; this.gl = null; }
   /** 把几层毡子压到 ctx 上，w/h 为 css 尺寸，px 为每 css px 的设备像素 */
   print(ctx: CanvasRenderingContext2D, w: number, h: number, px: number, layers: Layer[]) {
     if (!this.init()) return this.plain(ctx, px, layers);
@@ -122,24 +123,20 @@ class Press {
     for (const l of layers) {
       const s = l.shape, F = FELT[l.felt], c = l.tint ?? F[0], v = (n: string, a: RGB) => gl.uniform3f(U[n], a[0] / 255, a[1] / 255, a[2] / 255); v('uCol', c); v('uDeep', F[1]); v('uLite', F[2]);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, s.k === 'sdf' ? s.tex : this.none);
-      if (s.k === 'box') { gl.uniform1i(U.uKind, 0); gl.uniform4f(U.uBox, s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2); gl.uniform4f(U.uMap, 0, 0, 1, 1); gl.uniform2f(U.uRR, Math.min(s.r, s.w / 2, s.h / 2), s.rot ?? 0); } else { gl.uniform1i(U.uKind, 1); gl.uniform4f(U.uMap, s.x, s.y, s.w, s.h); }
+      if (s.k === 'box') { gl.uniform1i(U.uKind, 0); gl.uniform4f(U.uBox, s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2); gl.uniform4f(U.uMap, 0, 0, 1, 1); /* 用不上也别留成 0：有的显卡两边都算，除出来的坏数会串过来 */ gl.uniform2f(U.uRR, Math.min(s.r, s.w / 2, s.h / 2), s.rot ?? 0); } else { gl.uniform1i(U.uKind, 1); gl.uniform4f(U.uMap, s.x, s.y, s.w, s.h); }
       gl.uniform1f(U.uGrow, l.grow ?? 0); gl.uniform1f(U.uK, F[3]); gl.uniform1f(U.uTh, l.th ?? 4); gl.uniform1f(U.uFuzz, l.fuzz ?? 2.2); gl.uniform1f(U.uWob, l.wob ?? 2.2); gl.uniform1f(U.uSeed, l.seed ?? 1); gl.uniform1f(U.uBody, l.body ?? 1);
       const sh = l.sh ?? [0, 0, 1, 0], s2 = l.sh2 ?? [1, 0], si = l.sink ?? [0, 0, 1, 0]; gl.uniform4f(U.uSh, sh[0], sh[1], sh[2], sh[3]); gl.uniform2f(U.uSh2, s2[0], s2[1]); gl.uniform4f(U.uIn, si[0], si[1], si[2], si[3]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(this.cv, 0, 0, W, H, 0, 0, W, H); ctx.restore();
   }
-  /** 没有第二个 WebGL 上下文可用时的朴素画法 */
+  /** 压布机用不了时的朴素画法：底色、暗边、投影 */
   private plain(ctx: CanvasRenderingContext2D, px: number, layers: Layer[]) {
     ctx.save(); ctx.setTransform(px, 0, 0, px, 0, 0);
     for (const l of layers) {
-      const s = l.shape; if (s.k !== 'box') continue;
-      ctx.save(); ctx.translate(s.x + s.w / 2, s.y + s.h / 2); ctx.rotate(s.rot ?? 0);
-      const g = l.grow ?? 0, W = s.w + 2 * g, H = s.h + 2 * g, R = Math.min(s.r + g, W / 2, H / 2), F = FELT[l.felt], col = l.tint ?? F[0];
-      ctx.shadowColor = 'rgba(5,6,24,.45)'; ctx.shadowBlur = 10 * px; ctx.shadowOffsetY = 3 * px;
-      ctx.fillStyle = `rgb(${col.join(',')})`; ctx.beginPath(); ctx.roundRect(-W / 2, -H / 2, W, H, R); ctx.fill();
-      ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.strokeStyle = `rgba(${F[1].join(',')},.38)`; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.restore();
+      const s = l.shape; if (s.k !== 'box') continue; const F = FELT[l.felt], g = l.grow ?? 0, w = s.w + 2 * g, h = s.h + 2 * g, r = Math.min(s.r + g, w / 2, h / 2), sh = l.sh ?? [0, 0, 0, 0], ink = (a: RGB, o: number) => `rgba(${a.join(',')},${o})`; if (w < 4 || h < 4) continue;
+      ctx.save(); ctx.translate(s.x + s.w / 2, s.y + s.h / 2); ctx.rotate(s.rot ?? 0); ctx.globalAlpha = l.body ?? 1; ctx.shadowColor = `rgba(5,6,24,${sh[3]})`; ctx.shadowBlur = sh[2] * px; ctx.shadowOffsetX = sh[0] * px; ctx.shadowOffsetY = sh[1] * px; ctx.fillStyle = ink(l.tint ?? F[0], 1); ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, r); ctx.fill();
+      ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.lineWidth = 2; ctx.strokeStyle = ink(F[1], 0.42); ctx.beginPath(); ctx.roundRect(1 - w / 2, 1 - h / 2, w - 2, h - 2, Math.max(0, r - 1)); ctx.stroke(); ctx.restore();
     }
     ctx.restore();
   }

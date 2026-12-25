@@ -18,9 +18,9 @@ function trial(r: THREE.WebGLRenderer, half: boolean, samples: number): boolean 
   r.setRenderTarget(null); a.dispose(); dt.dispose(); b.dispose(); one.m.dispose(); two.m.dispose(); while (gl.getError()) { /* 试出来的错不算 */ } return ok;
 }
 
-/** 试一遍，再盯着往后建的每张画布：要得过分的，用之前先改小 */
-export function tame(r: THREE.WebGLRenderer, most: number): Caps {
-  const c: Caps = { half: true, msaa: most }; c.half = trial(r, true, 0); while (c.msaa > 0 && !trial(r, c.half, c.msaa)) c.msaa = c.msaa > 2 ? 2 : 0;
+/** 试一遍，再盯着往后建的每张画布：要得过分的，用之前先改小。most：多重采样最多要几倍；half = false：带小数的画布试都不试，直接不用 */
+export function tame(r: THREE.WebGLRenderer, most: number, half = true): Caps {
+  const c: Caps = { half: true, msaa: most }; c.half = half && trial(r, true, 0); while (c.msaa > 0 && !trial(r, c.half, c.msaa)) c.msaa = c.msaa > 2 ? 2 : 0;
   if (c.half && c.msaa >= 4) return c; const T = r as unknown as { setRenderTarget: (...a: unknown[]) => void }, old = T.setRenderTarget, seen = new WeakSet<object>();
   T.setRenderTarget = (...a) => { const t = a[0] as THREE.WebGLRenderTarget | null; if (t && !seen.has(t)) { seen.add(t); if (!c.half && t.texture.type === THREE.HalfFloatType) t.texture.type = THREE.UnsignedByteType; if (t.samples > c.msaa) t.samples = c.msaa; } old.apply(r, a); }; return c;
 }

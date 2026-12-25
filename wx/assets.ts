@@ -2,8 +2,10 @@
 import * as THREE from 'three';
 import { Assets as Web, unsqueeze, type Mesh, type Pack, type Progress } from '../src/render/assets';
 import { Hero } from '../src/render/hero';
+import { step } from './box';
 import { leave } from './dom/gpu';
-import { bytes, drop, image, unpack, type Pic } from './files';
+import { bytes, drop, image, text, unpack, type Pic } from './files';
+import { mode } from './mode';
 export { b64, readJSON } from '../src/render/assets';
 export type { Pack, Progress, PropMeta, TypeGeo } from '../src/render/assets';
 /** 共用代码里要“文件”的地方（icons.webp）：小游戏里图片按名字读，这里给个名字就行。包里没有 webp，都换成了 png */
@@ -14,22 +16,30 @@ export const getFile = (name: string): Promise<Blob> => Promise.resolve({ name: 
 const VS = `#version 300 es
 out vec2 v; uniform vec4 r; void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); v=r.xy+p*r.zw; gl_Position=vec4(p*2.-1.,0.,1.); }`, FS = `#version 300 es
 precision highp float; in vec2 v; uniform sampler2D t,a; uniform vec4 r,g; out vec4 o; void main(){ o=vec4(texture(t,v).rgb,g.z>0.?texture(a,g.xy+(v-r.xy)/r.zw*g.zw).r:1.); }`;
+/** 让出一帧：上一步的垃圾有机会收，载入页也动得起来 */
+const rest = () => new Promise<void>((f) => { requestAnimationFrame(() => f()); });
+/** 传进显存以后，内存里解开的那份就放掉（一张 2048 的要十六兆），但要隔两帧：微信要是在另一个线程上慢一步才去读，当场清空，它读到的就是还回去的内存，整个微信都会被带崩。先放掉再解下一张，内存不会冒尖 */
+const free = async (im: Pic) => { await rest(); await rest(); drop(im); };
+/** 当场传，不等 three 用到它的那一刻 */
+const sent = (r: THREE.WebGLRenderer, t: THREE.Texture, im: Pic) => { r.initTexture(t); t.image = null; return free(im); };
 type Page = { tex: [number, number, number, number]; glow?: [number, number, number]; layer: number };
 
 export class Assets extends Web {
+  /** 一样一样来：读一个、解一个、传进显存、放掉，再碰下一个。同时解开的话，光图片就要多占上百兆，正好跟网格、着色器挤在同一刻 */
   override async load(S: number, on: Progress) {
-    S = Math.min(S, 256);
-    const want: [string, number][] = [['props.json', 0.2], ['mesh.br', 4], ['points.br', 1], ['tex0', 1.4], ['tex1', 1.4], ['tex2', 1.8], ['tex3', 1.8], ['tex4', 1.8], ['misc', 2]], all = want.reduce((x, y) => x + y[1], 0); let got = 0; const tick = (k: string) => { got += want.find((w) => w[0] === k)![1]; on(Math.min(0.97, got / all)); };
-    const jb = bytes('props.json'), mb = bytes('mesh.br'), pb = bytes('points.br');
-    const misc = Promise.all(['cloth', 'snow', 'brick', 'slab', 'wool'].map(async (n) => { try { this.img[n] = (await image(n + '.jpg')) as unknown as ImageBitmap; } catch (e) { console.warn(e); /* 缺图时用纯色代替 */ } }));
-    this.pack = JSON.parse(String.fromCharCode(...new Uint8Array(await jb))) as Pack; tick('props.json');
-    const m = unpack(await mb); tick('mesh.br'); this.build(unsqueeze({ verts: m.head.verts, indices: m.head.indices, ...m.part } as unknown as Mesh, this.pack)); this.pts = unpack(await pb).part.xyzrgb.slice(); tick('points.br');
-    const A = (this.atlas = new THREE.DataArrayTexture(null as unknown as Uint8Array<ArrayBuffer>, S, S, this.pack.layers));
+    const all = 17.4; let got = 0; const tick = (w: number) => { got += w; on(Math.min(0.97, got / all)); return rest(); };
+    step('读网格'); this.pack = JSON.parse(await text('props.json')) as Pack; await tick(0.2);
+    { const m = unpack(await bytes('mesh.br')); await tick(2); this.build(unsqueeze({ verts: m.head.verts, indices: m.head.indices, ...m.part } as unknown as Mesh, this.pack)); } await tick(2);
+    this.pts = unpack(await bytes('points.br')).part.xyzrgb.slice(); await tick(1);
+    step('铺物件贴图'); const A = (this.atlas = new THREE.DataArrayTexture(null as unknown as Uint8Array<ArrayBuffer>, S, S, this.pack.layers));
     A.format = THREE.RGBAFormat; A.type = THREE.UnsignedByteType; A.colorSpace = THREE.SRGBColorSpace; A.generateMipmaps = true; A.minFilter = THREE.LinearMipmapLinearFilter; A.magFilter = THREE.LinearFilter; A.wrapS = A.wrapT = THREE.ClampToEdgeWrapping; A.anisotropy = 4;
     A.source.dataReady = false; A.needsUpdate = true; this.r.initTexture(A);
-    const paint = this.painter(A, S), glow = await image('glow.jpg'); paint.glow(glow); drop(glow); for (let i = 0; i < this.pack.pages.length; i++) { const p = await image(`tex${i}.jpg`); paint.page(p, i); drop(p); tick('tex' + i); } paint.done(); // 一页一页来：全都同时解开要多占近百兆内存
-    await misc; tick('misc');
-    for (const n in this.img) { const im = this.img[n] as unknown as Pic; const t = new THREE.Texture(im as unknown as HTMLImageElement); t.colorSpace = n === 'wool' ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.wrapS = t.wrapT = n === 'cloth' ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = 4; t.flipY = false; t.premultiplyAlpha = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; this.r.initTexture(t); drop(im); t.image = null; delete this.img[n]; this.tex[n] = t; }
+    const paint = this.painter(A, S), glow = await image('glow.jpg'); paint.glow(glow); await free(glow); for (let i = 0; i < this.pack.pages.length; i++) { const p = await image(`tex${i}.jpg`); paint.page(p, i); await free(p); await tick(i < 2 ? 1.4 : 1.8); } paint.done(); await rest();
+    step('铺桌布和地面'); for (const n of ['cloth', 'snow', 'brick', 'slab', 'wool']) {
+      try {
+        const im = await image(n + '.jpg'), t = new THREE.Texture(im); t.colorSpace = n === 'wool' ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.wrapS = t.wrapT = n === 'cloth' ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = mode.pic > 1 ? 8 : 4; t.flipY = false; t.premultiplyAlpha = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; await sent(this.r, t, im); this.tex[n] = t;
+      } catch (e) { console.warn(e); /* 缺图时用纯色代替 */ } await tick(0.8);
+    }
     if (!this.tex.wool) { const t = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); t.needsUpdate = true; this.tex.wool = t; }
     on(1);
   }
@@ -68,7 +78,7 @@ function brush(gl: WebGL2RenderingContext) {
 
 /** 小羊：贴图照常交给 three 传，再把“毛茸程度”补画进透明度 */
 export async function loadHero(r: THREE.WebGLRenderer): Promise<Hero> {
-  const [b, c, n, a] = await Promise.all([bytes('hero.br'), image('hero.jpg'), image('hero.n.jpg'), image('hero.a.jpg')]), m = unpack(b), hero = new Hero(m.head as never, m.part.mesh.slice().buffer, c as unknown as ImageBitmap, n as unknown as ImageBitmap);
-  const map = (hero as unknown as { u: Record<string, THREE.IUniform<THREE.Texture>> }).u.uMap.value; r.initTexture(map); const gl = r.getContext() as WebGL2RenderingContext, id = (r.properties.get(map) as { __webglTexture: WebGLTexture }).__webglTexture, d = brush(gl), t = d.up(a, false);
-  d.begin(c.width, c.height, null, t); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, id, 0); gl.colorMask(false, false, false, true); d.draw([0, 0, 1, 1], [0, 0, 1, 1]); gl.colorMask(true, true, true, true); d.end(); d.free(); gl.deleteTexture(t); r.resetState(); r.state.bindTexture(gl.TEXTURE_2D, id); gl.generateMipmap(gl.TEXTURE_2D); r.state.unbindTexture(); drop(a); return hero;
+  step('装小羊'); const b = await bytes('hero.br'), c = await image('hero.jpg'), n = await image('hero.n.jpg'), m = unpack(b), hero = new Hero(m.head as never, m.part.mesh.slice().buffer, c as unknown as ImageBitmap, n as unknown as ImageBitmap), u = (hero as unknown as { u: Record<string, THREE.IUniform<THREE.Texture>> }).u, map = u.uMap.value, w = c.width, h = c.height;
+  await sent(r, map, c); await sent(r, u.uNrm.value, n); await rest(); const a = await image('hero.a.jpg'), gl = r.getContext() as WebGL2RenderingContext, id = (r.properties.get(map) as { __webglTexture: WebGLTexture }).__webglTexture, d = brush(gl), t = d.up(a, false);
+  d.begin(w, h, null, t); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, id, 0); gl.colorMask(false, false, false, true); d.draw([0, 0, 1, 1], [0, 0, 1, 1]); gl.colorMask(true, true, true, true); d.end(); d.free(); gl.deleteTexture(t); r.resetState(); r.state.bindTexture(gl.TEXTURE_2D, id); gl.generateMipmap(gl.TEXTURE_2D); r.state.unbindTexture(); await free(a); return hero;
 }

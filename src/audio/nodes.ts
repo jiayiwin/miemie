@@ -8,6 +8,8 @@ export interface Limit { th: number; knee: number; ratio: number }
 export const FAST = Infinity;
 /** 混响不费事，手机上也给夜空单独一条 */
 export const CHEAP = false;
+/** 同时最多几声 */
+export const most = (lite: boolean) => (lite ? 28 : 54);
 /** 这个环境能不能放声音 */
 export const able = () => typeof AudioBuffer !== 'undefined';
 /** 开上下文，优先用交互延迟和 48k，失败时退回默认构造函数 */

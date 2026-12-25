@@ -16,7 +16,7 @@ const ruler = board(16, 16)[1]; setRuler(ruler);
 
 /* ================= 草稿 ================= */
 export interface Sheet { w: number; h: number; c: Board; x: Real; t: Tex | null; /** 上回画到多大，下回先擦掉 */ uw: number; uh: number; at: number }
-const SIZES = [[128, 128], [512, 128], [512, 512], [1024, 256], [1024, 1024], [2048, 512], [2048, 2048]].sort((a, b) => a[0] * a[1] - b[0] * b[1]), sheets: (Sheet | null)[] = SIZES.map(() => null); let clock = 0;
+const SIZES = [[128, 128], [512, 128], [512, 512], [1024, 256], [1024, 1024], [2048, 512], [1024, 2048], [2048, 2048]].sort((a, b) => a[0] * a[1] - b[0] * b[1]), sheets: (Sheet | null)[] = SIZES.map(() => null); let clock = 0;
 /** 拿一张够大的，擦干净，画上去 */
 function stage(w: number, h: number, f: (x: Real) => void): Sheet {
   let i = SIZES.findIndex(([a, b]) => w <= a && h <= b); if (i < 0) i = SIZES.length - 1; let s = sheets[i]; if (!s) { const [W, H] = SIZES[i], [c, x] = board(W, H); sheets[i] = s = { w: W, h: H, c, x, t: null, uw: 0, uh: 0, at: 0 }; }
@@ -73,7 +73,9 @@ const imm = new List(); let owner: CanvasEl | null = null, plain: Tex | null = n
 function pour() { const o = owner; owner = null; if (!imm.n || !o) { imm.reset(); return; } target(o.room()); imm.flush(); imm.reset(); o.blank = false; }
 onLeave(pour);
 const white = () => { if (!plain) { plain = tex(4, 4); target(plain); wipe(1, 1, 1, 1); } return plain; };
-const bags = new FinalizationRegistry<{ t: Tex | null }>((b) => { if (b.t) { pour(); drop(b.t); b.t = null; } });
+/** 没人要的画布，它的贴图要还回去。系统收垃圾的那一刻不去碰显卡，说不准正赶上谁画到一半：先记下来，下一帧轮到界面画的时候再还 */
+const gone: { t: Tex | null }[] = [], bags = new FinalizationRegistry<{ t: Tex | null }>((b) => { if (b.t) gone.push(b); });
+export function sweep() { if (!gone.length) return; pour(); for (const b of gone.splice(0)) if (b.t) { drop(b.t); b.t = null; } }
 let count = 0;
 export class CanvasEl extends HTMLElement {
   iw = 300; ih = 150; /** 贴图是空的（全透明），不用画 */ blank = true; /** 内容改过几次，影子的缓存认这个 */ rev = 0; readonly no = ++count; private bag: { t: Tex | null } = { t: null }; private c: Ctx | null = null; private g: Second | null = null; id = '';
