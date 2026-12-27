@@ -7,12 +7,17 @@ import { felt, feltDepth } from './felt';
 import { tune } from './tune';
 const ANIM: Record<string, number> = { breath: 1, sway: 2, hop: 0, spin: 4, float: 5 };
 class InstSet {
-  buf: Float32Array; ib: THREE.InstancedInterleavedBuffer; geo: THREE.InstancedBufferGeometry; mesh: THREE.Mesh; n = 0; private id: Int32Array; private vr: Uint32Array; private lo = 1e9; private hi = -1; private shown = 0;
+  buf!: Float32Array; ib!: THREE.InstancedInterleavedBuffer; geo: THREE.InstancedBufferGeometry; mesh: THREE.Mesh; n = 0; private id!: Int32Array; private vr!: Uint32Array; private lo = 1e9; private hi = -1; private shown = 0;
   constructor(g: THREE.BufferGeometry, cap: number, mat: THREE.Material) {
-    this.buf = new Float32Array(cap * 16); this.id = new Int32Array(cap).fill(-1); this.vr = new Uint32Array(cap); this.ib = new THREE.InstancedInterleavedBuffer(this.buf, 16, 1); this.ib.setUsage(THREE.DynamicDrawUsage);
     const q = (this.geo = new THREE.InstancedBufferGeometry()); q.index = g.index; for (const k in g.attributes) q.setAttribute(k, g.attributes[k]);
-    ['iM0', 'iM1', 'iM2', 'iA'].forEach((k, i) => q.setAttribute(k, new THREE.InterleavedBufferAttribute(this.ib, 4, i * 4))); q.instanceCount = 0; q.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e9);
+    this.fit(cap); q.instanceCount = 0; q.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e9);
     this.mesh = new THREE.Mesh(q, mat); this.mesh.frustumCulled = false; this.mesh.matrixAutoUpdate = false; this.mesh.visible = false;
+  }
+  /** 至少装得下 cap 件；换一晚摆法，件数会变 */
+  fit(cap: number) {
+    if (this.id && cap <= this.id.length) return; this.buf = new Float32Array(cap * 16); this.id = new Int32Array(cap).fill(-1); this.vr = new Uint32Array(cap); this.ib = new THREE.InstancedInterleavedBuffer(this.buf, 16, 1); this.ib.setUsage(THREE.DynamicDrawUsage); this.lo = 1e9; this.hi = -1;
+    ['iM0', 'iM1', 'iM2', 'iA'].forEach((k, i) => this.geo.setAttribute(k, new THREE.InterleavedBufferAttribute(this.ib, 4, i * 4)));
+    /* three 把头一回的件数记死成上限，换了大的缓冲也只画那么多：多出来的会看不见却撞得到 */ (this.geo as { _maxInstanceCount?: number })._maxInstanceCount = undefined;
   }
   /** 会动的：每帧都写 */
   push(m: Float32Array, o: number, layer: number, ph: number, an: number, glow: number) { const n = this.n; if (n >= this.id.length) return; this.id[n] = -1; this.write(n, m, o, layer, ph, an, glow); }
@@ -38,8 +43,11 @@ export class Props {
     this.ver = new Uint32Array(w.cap); this.hid = new Uint8Array(w.cap); this.MC = new Float32Array(w.cap * 12); this.an = new Uint8Array(CATALOG.map((d) => ANIM[d.anim ?? ''] ?? 0)); this.br3 = new Float32Array(CATALOG.map((_, t) => Math.hypot(...geo[t].meta.half)));
     this.shadow.matrixWorldAutoUpdate = this.scene.matrixWorldAutoUpdate = false; for (let i = 0; i < w.n; i++) this.bake(i);
   }
-  /** 重开一局：关卡布置每次一样，缓冲直接复用 */
-  rebind(w: World) { this.w = w; for (const L of [this.l0, this.l1, this.l2, this.sh, this.sh2]) for (const q of L) q.drop(); this.att.length = 0; this.deb.length = 0; this.extra.length = 0; this.lastR = 0; this.moved = []; for (let i = 0; i < w.n; i++) this.bake(i); }
+  /** 重开一局：缓冲接着用，这一晚哪样东西多得装不下了才换大的 */
+  rebind(w: World) {
+    this.w = w; const cnt = new Uint16Array(CATALOG.length); for (let i = 0; i < w.n; i++) cnt[w.T[i]]++; for (const L of [this.l0, this.l1, this.l2, this.sh, this.sh2]) L.forEach((q, t) => { q.fit(cnt[t] + 2); q.drop(); });
+    if (w.cap > this.ver.length) { this.ver = new Uint32Array(w.cap); this.hid = new Uint8Array(w.cap); this.MC = new Float32Array(w.cap * 12); }
+    this.att.length = 0; this.deb.length = 0; this.extra.length = 0; this.lastR = 0; this.moved = []; for (let i = 0; i < w.n; i++) this.bake(i); }
   rebakeAll() { for (let i = 0; i < this.w.n; i++) this.bake(i); }
   /** 物件自身变换 → 12 个数（行主序 3×4） */
   static compose(out: Float32Array, o: number, q: THREE.Quaternion, x: number, y: number, z: number, s: number, hy: number) {

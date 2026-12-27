@@ -85,6 +85,8 @@ export class GameAudio implements AudioLike {
   callout(level: number) { this.go((s, t) => s.callout(level, t)); }
   zone(z: number) { this.go((s, t) => { s.zone(z, t, TRACKS[ZT[clamp(z, 0, 3)]].penta); }); }
   mile() { this.go((s, t) => s.mile(t)); }
+  bless() { this.go((s, t) => s.bless(t)); }
+  loop(n: number, lv: number) { this.go((s, t) => s.loop(n, lv, t)); }
   first() { this.go((s, t) => s.first(t)); }
   sheep(n: number) { this.go((s, t) => s.sheep(n, t)); }
   /** 最后十秒音乐让位：它的拍子和游戏的整秒对不齐（慢动作还会再挪），两套鼓打架不如只留一套 */

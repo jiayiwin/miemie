@@ -85,7 +85,7 @@ export class Music implements Beat {
     if (gone) this.trim(); if (this.want === 'finale' && !this.asked.has('title') && this.time() > FINALE_CUES.last + 0.5) void this.preload('title');
   };
   music(t: Track | null, o: PlayOpt = {}) {
-    if (t && t === this.want && o.at === undefined && !(o.now && t === 'finale') && (!this.ctx || this.frozen !== null || this.cur?.id === t || this.busy === t)) return;
+    if (t && t === this.want && o.at === undefined && !(o.now && t === 'finale') && (!this.ctx || this.frozen !== null || this.cur?.id === t || this.busy === t)) { /* 还是这一首，接着放；最后十秒闷住的要放开，不然重来一局一直闷着 */ this.veil(false); return; }
     this.want = t; this.opt = o; this.held = null; this.veiled = false; if (t) this.soon = null; if (t === 'finale') this.asked.delete('title'); const turn = ++this.turn; this.busy = null;
     this.vAt = this.clock(); this.vPos = t ? (o.at ?? Math.max(0, TRACKS[t].entry - TRACKS[t].lead)) : 0;
     if (!t) { const d = this.cur; this.cur = null; if (d && this.ctx) { const f = o.fade ?? 1.6, at = o.now || f > 1.2 ? this.now + 0.01 : this.barOf(d, this.now, 0.1); if (d.from > this.now) this.halt(Math.min(f, 0.8)); else { this.kill(d, at, f); this.old = d; } } this.soon = 'finale'; this.trim(); void this.preload('finale', true); return; } // 静场之后只会是终曲

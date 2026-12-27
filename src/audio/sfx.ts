@@ -143,8 +143,15 @@ export class Sfx extends Stage {
     this.play('l_pink', t + 0.1, { g: 0.26, atk: Math.max(0.2, T - 0.14), dur: T - 0.1, rel: 0.05, loop: true, rate: 0.7, glide: [2.1, Math.max(0.2, T - 0.1)], pri: 2 });
     this.play('bo', tb, { g: 0.62, pri: 4 }); this.play('dagu', tb, { g: 0.8, pri: 4 }); this.penta = key; for (const d of [5, 8, 10, 12]) this.note('bell', this.deg(d), tb, { g: 0.32, bus: 'hit', pri: 3 }); this.onDuck?.(0.45, T + 0.2);
   }
+  /** 凑成一句吉祥话：古筝一把刮上去，落在锣和铃上 */
+  bless(t: number) { const t0 = this.beat.snap(t, 4), t1 = t0 + 0.27; [0, 2, 3, 5, 7, 8, 10, 12].forEach((d, i) => this.note('zheng', this.deg(d), t0 + i * 0.034, { g: 0.32 + i * 0.04, pan: -0.5 + i * 0.14, bus: 'hit', pri: 3 })); this.note('bell', this.deg(10), t1, { g: 0.52, bus: 'hit' }); this.note('bell', this.deg(14), t1 + 0.1, { g: 0.4, bus: 'hit' }); this.play('xiaoluo', t1, { g: 0.44, pan: -0.15, pri: 3 }); this.play('tanggu', t1, { g: 0.7 }); this.play('tanggu', t1 + 0.14, { g: 0.5 }); }
   /** 又大了一圈：古筝轮拨 + 小锣 */
   mile(t: number) { const t0 = this.beat.snap(t, 4); [3, 5, 7, 8, 10].forEach((d, i) => this.note('zheng', this.deg(d), t0 + i * 0.042, { g: 0.42 + i * 0.05, pan: -0.4 + i * 0.2, bus: 'hit', pri: 3 })); this.note('bell', this.deg(10), t0 + 0.21, { g: 0.5, bus: 'hit' }); this.note('bell', this.deg(12), t0 + 0.215, { g: 0.34, bus: 'hit' }); this.play('xiaoluo', t0 + 0.21, { g: 0.36, pan: 0.2, pri: 3 }); this.play('tanggu', t0, { g: 0.5 }); this.play('tanggu', t0 + 0.21, { g: 0.6 }); }
+  /** 圈合上：线一紧，古筝往上刮，东西越多刮得越长；lv 0 小圈、1 圈住了、2 满满一圈、3 一大圈 */
+  loop(n: number, lv: number, t: number) {
+    if (!this.gate('loop', t, 0.18)) return; this.play('whoosh', t, { g: 0.4 + lv * 0.12, rate: 1.35 - lv * 0.12, pri: 3 }); this.play('wool_1', t, { g: 0.8, rate: 0.8 }); const k = clamp(4 + Math.round(Math.log2(1 + n) * 1.6), 4, this.lite ? 8 : 12), gap = 0.034; for (let i = 0; i < k; i++) this.note('zheng', this.deg(2 + i), t + 0.03 + i * gap, { g: 0.3 + 0.24 * (i / k), pan: -0.5 + i / k, bus: 'hit', pri: 3, dur: 0.4, rel: 0.3 });
+    if (!lv) return; const e = t + 0.05 + k * gap; this.play(lv > 1 ? 'daluo' : 'xiaoluo', e, { g: 0.4 + lv * 0.1, pri: 4 }); this.play('tanggu', e, { g: 0.55 + lv * 0.1, pri: 3 }); for (const d of [8, 10, 12]) this.note('bell', this.deg(d), e, { g: 0.3, bus: 'hit', pri: 3 }); if (lv > 1) this.play('dagu', e, { g: 0.6 + lv * 0.1, pri: 4 }); this.onDuck?.(0.15 + lv * 0.08, 0.7);
+  }
   /** 第一次滚到：翻开一张小卡片 + 两个八音盒音。音放在旋律够不着的高处（1.5k~2.4kHz），再让音乐低一下头 */
   first(t: number) { if (!this.gate('first', t, 0.14)) return; const d = this.near(91), o: PlayO = { bus: 'hit', pri: 4 }; this.play('u_card', t + 0.02, { ...o, g: 1.1 }); this.note('bell', this.deg(d), t + 0.1, { ...o, g: 0.8, pan: -0.15 }); this.note('bell', this.deg(d + 2), t + 0.19, { ...o, g: 0.92, pan: 0.15 }); this.note('halo', this.deg(d + 2) - 12, t + 0.19, { ...o, g: 0.22, pri: 1 }); this.onDuck?.(0.22, 0.35); }
   /** 第 n 只羊：铃铛接着唱《新年好》的第 n 小节，八只羊唱完一遍 */
@@ -212,7 +219,7 @@ export class Sfx extends Stage {
     // 三分之二是火药“嘶——”，三分之一带哨子“咻——”。飞得特别久的那一发是整个球上天，哨子一路往上拔
     const hero = dur > 1.7 && size > 20, whistle = hero || (dur > 0.35 && this.g.next() < 0.45 * (1 - k) && this.gate('whistle', at, small ? 2.5 : 1.1)), c = this.ctx, G = c.createGain(), s = c.createBufferSource(), v: Live = { s, g: G.gain, at, end: at + dur + 0.02, pri: hero ? 4 : 1, bus: 'sky', n: whistle ? 3 : 1, a: 0, b: 0, v: g * 0.5, rate: 1, off: 0, env: null }; if (this.fit(v) < at + dur) return;
     const P = side(c, clamp(pan, -1, 1) * 0.8), L = c.createBiquadFilter(); L.type = 'lowpass'; L.Q.value = -3; L.frequency.value = lp; G.connect(L);
-    // 安卓小游戏的薄声卡没有声像节点，`side()` 会返回 null；直连总线仍要保留升空声。
+    // 没有声像节点可用的设备上直连总线，升空声照样要有
     if (P) { L.connect(P); P.connect(this.bus.sky); } else L.connect(this.bus.sky);
     G.gain.setValueAtTime(0, at); G.gain.linearRampToValueAtTime(g * 0.5, at + Math.min(0.12, dur * 0.2)); G.gain.setValueAtTime(g * 0.5, at + dur * 0.55); G.gain.linearRampToValueAtTime(0, at + dur);
     let keep: unknown[] = []; const b = c.createBiquadFilter(), ng = c.createGain(); s.buffer = noise.b; s.loop = true; b.type = 'bandpass'; b.Q.value = whistle ? 1.6 : 0.9; const f0 = lerp(2600, 1100, big) * this.r(0.85, 1.15); b.frequency.setValueAtTime(f0 * 0.7, at); b.frequency.exponentialRampToValueAtTime(f0 * 2.1, at + dur * 0.7); b.frequency.exponentialRampToValueAtTime(f0 * 1.5, at + dur); ng.gain.value = (whistle ? 0.6 : 1.9) * lerp(1, 1.7, big); s.connect(b); b.connect(ng); ng.connect(G); s.start(at, this.r(0, 2)); s.stop(at + dur + 0.02); s.onended = () => { keep = []; G.disconnect(); if (P) P.disconnect(); L.disconnect(); }; this.enter(v);

@@ -33,7 +33,7 @@ export class LampMaps {
       fragmentShader: `${HEAD} in vec2 v; flat in vec4 c; layout(location=0) out vec4 o; void main(){float d=dot(v,v);if(d>1.)discard; if(c.w>0.){float k=smoothstep(1.,.18,sqrt(d));o=vec4(0.,0.,0.,1.-c.w*k*k);} else {float l=1.-d;float f=l*l*(.16+.84/(1.+d*26.));o=vec4(c.rgb*f,1.);} }` });
     this.mesh = new THREE.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.scene.add(this.mesh);
   }
-  rebind(w: World) { this.w = w; this.all(); }
+  rebind(w: World) { this.w = w; const cap = w.cap * 2; if (cap * 4 > this.buf.length) { this.buf = new Float32Array(cap * 4); this.b2 = new Float32Array(cap * 4); this.at = new THREE.InstancedBufferAttribute(this.buf, 4); this.at2 = new THREE.InstancedBufferAttribute(this.b2, 4); this.at.setUsage(THREE.DynamicDrawUsage); this.at2.setUsage(THREE.DynamicDrawUsage); this.geo.setAttribute('a', this.at); this.geo.setAttribute('b', this.at2); /* 见 props.ts 的 fit */ (this.geo as { _maxInstanceCount?: number })._maxInstanceCount = undefined; } this.all(); }
   /** 某物件被滚走：标脏它所在的图 */
   touch(i: number) { const w = this.w, x = w.X[i], z = w.Z[i], L = CATALOG[w.T[i]].light; if (w.Y[i] > 0.7 && w.Y[i] < 1.3 && x * x + z * z < 1.5) { this.maps[0].dirty = true; if (L) this.maps[1].dirty = true; } else for (let k = 1; k < 4; k++) { const r = this.maps[k].r; if (Math.abs(x - r.x) < r.z * 1.1 && Math.abs(z - r.y) < r.w * 1.1) { this.maps[k].dirty = true; if (!L) break; } } }
   all() { this.maps.forEach((m) => (m.dirty = true)); }

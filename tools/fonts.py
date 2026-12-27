@@ -11,7 +11,7 @@ def sign(ft,who):
     """OFL 许可要求版权和许可声明跟着字体走。裁字时名字表清空了，这里写回去"""
     for i,v in {0:LIC[who],13:'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',14:'https://openfontlicense.org'}.items(): ft['name'].setName(v,i,3,1,0x409)
 def need():
-    t=EXTRA+''.join(chr(c) for c in range(32,127))+'，。！？、：；“”‘’（）《》…—·×～「」℃％＋－→←↑↓●○★☆'
+    t=EXTRA+''.join(chr(c) for c in range(32,127))+'\u00a0，。！？、：；“”‘’（）《》…—·×～「」℃％＋－→←↑↓●○★☆'
     for f in glob.glob('src/**/*.ts',recursive=True)+glob.glob('src/**/*.css',recursive=True)+['index.html']:
         if os.path.exists(f): t+=open(f,encoding='utf-8').read()
     return {ord(c) for c in t if ord(c)>=32 and c not in '\ufeff'}

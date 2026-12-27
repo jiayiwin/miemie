@@ -17,13 +17,14 @@ import { NFW, U } from './shared';
 import { tune } from './tune';
 import { CloudSea } from './clouds';
 import { Flame } from './flame';
+import { Lasso } from './lasso';
 import { Thread } from './thread';
 
 export type Quality = 0 | 1 | 2;
 /** 自动降分辨率的几档 */ const SCALES = [0.5, 0.58, 0.67, 0.78, 0.89, 1];
 const GOV = () => ({ f: [] as number[], t: 0, js: 0, i: SCALES.length - 1, good: 0, was: 0, flat: 0, hold: 0, q0: -1, long: false, back: 0, /** 屏幕自己锁在这个帧间隔 */ lock: 0, /** 确认跑得动的最高档 */ ok: -1, /** 最高只许升到 */ cap: SCALES.length - 1 });
 export class Stage {
-  r: THREE.WebGLRenderer; post: Post; rig = new Rig(); assets: Assets; props!: Props; env!: Env; ball!: YarnBall; thread!: Thread; shadow!: Shadow; lamps!: LampMaps; parts!: Particles; world!: World; fx = new THREE.Scene(); q: Quality;
+  r: THREE.WebGLRenderer; post: Post; rig = new Rig(); assets: Assets; props!: Props; env!: Env; ball!: YarnBall; thread!: Thread; shadow!: Shadow; lamps!: LampMaps; parts!: Particles; world!: World; fx = new THREE.Scene(); lasso = new Lasso(); q: Quality;
   hero: HeroLike | null = null; fw: FireworksLike | null = null; time = 0; px = 720; scale = 1; glowT = 0; ballVis = 1; snowAmt = 0.8; fwGain = 1; res = { w: 0, h: 0 }; private out = { w: 0, h: 0 }; bq = new THREE.Quaternion(); bpos = new THREE.Vector3(); bR = 0.028; fixedNear = 0; autoScale = true; shadowFar = 9; fogMul = 1;
   /** 画面以谁为中心、多大尺度：平时是球；演出时由导演改（影子、雾、飘雪、色调都跟着它） */
   view = { on: false, x: 0, y: 0, z: 0, R: 1 };
@@ -38,7 +39,7 @@ export class Stage {
   private applyQ() { this.post.samples = Math.min(tune.msaa, this.q === 2 ? 4 : this.q === 1 ? 2 : 0); this.post.useDof = tune.dof && this.q > 0; this.post.levels = this.q > 0 ? 6 : 5; }
   setQuality(q: Quality) { this.q = q; this.applyQ(); this.fw?.setQuality(q); if (this.props) this.lod(); }
   private lod() { this.props.lodPx = [170, 110, 74][this.q]; this.props.lean = this.q === 0; }
-  async load(on: (p: number) => void) { await this.assets.load(Math.min(tune.cell, this.q === 0 ? 256 : this.q === 1 ? 384 : 512), on); U.uAtlas.value = this.assets.atlas; U.uWool.value = this.assets.tex.wool; this.env = new Env(this.assets); this.env.scene.add(this.clouds.mesh); this.ball = new YarnBall(this.q); this.thread = new Thread(); this.shadow = new Shadow(Math.min(tune.shadow, this.q === 2 ? 2048 : 1024)); this.parts = new Particles(this.q === 0 ? 900 : 2600, this.q === 0 ? 350 : 1100); this.fx.add(this.parts.group, this.flame.mesh); this.fx.matrixWorldAutoUpdate = true; }
+  async load(on: (p: number) => void) { await this.assets.load(Math.min(tune.cell, this.q === 0 ? 256 : this.q === 1 ? 384 : 512), on); U.uAtlas.value = this.assets.atlas; U.uWool.value = this.assets.tex.wool; this.env = new Env(this.assets); this.env.scene.add(this.clouds.mesh); this.ball = new YarnBall(this.q); this.thread = new Thread(); this.shadow = new Shadow(Math.min(tune.shadow, this.q === 2 ? 2048 : 1024)); this.parts = new Particles(this.q === 0 ? 900 : 2600, this.q === 0 ? 350 : 1100); this.fx.add(this.parts.group, this.flame.mesh, this.lasso.group); this.fx.matrixWorldAutoUpdate = true; }
   /** 把一批物件用到的着色器交给显卡驱动并行编译，编完才返回；期间画面照常动 */
   async precompile(objs: THREE.Object3D[], passes = false) {
     const seen = new Set<THREE.Material>(), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
@@ -48,6 +49,8 @@ export class Stage {
   }
   /** 固定机位前面挡镜头的树、牌子先收起来：(x,z) 看向 (lx,lz)，近处 far 米、张角内、比 low 高的 */
   clearView(x: number, z: number, lx: number, lz: number, far: number, low: number) { const w = this.world, H = this.props.hide, d = Math.hypot(lx - x, lz - z), fx = (lx - x) / d, fz = (lz - z) / d; H.clear(); H.add(0); for (let i = 0; i < w.n; i++) { if (!w.ST[i] || w.Y[i] + w.H[i] < low) continue; const ax = w.X[i] - x, az = w.Z[i] - z, t = ax * fx + az * fz, l = Math.abs(ax * fz - az * fx); if ((t > -w.BR[i] - 4 && t < far && l < 12 + w.BR[i] + Math.max(0, t) * 1.25) || (CATALOG[w.T[i]].id === 'sheep_cloud' && t > 0 && t < 260)) H.add(i); } }
+  /** 从街上仰头看天：正前方高过视线的树、牌子也收起来（接着上一回的收，不清掉） */
+  clearSky(x: number, y: number, z: number, lx: number, lz: number) { const w = this.world, H = this.props.hide, d = Math.hypot(lx - x, lz - z), fx = (lx - x) / d, fz = (lz - z) / d; for (let i = 0; i < w.n; i++) { if (!w.ST[i]) continue; const ax = w.X[i] - x, az = w.Z[i] - z, t = ax * fx + az * fz, l = Math.abs(ax * fz - az * fx), r = w.BR[i]; if (t > -r - 1 && t < 70 && l < 0.6 + r + Math.max(0, t) * 0.4 && w.Y[i] + w.H[i] > y + Math.max(0, t) * 0.26) H.add(i); } }
   /** 冰面倒影：烟花沿 y=0 镜像，画到一张小图上，地面着色器按屏幕位置取 */
   /** 挡镜头的东西要不要变透明（标题页不要） */ xray = 1;
   reflect = 0; private rrt: THREE.WebGLRenderTarget | null = null; private rcam = new THREE.PerspectiveCamera();
@@ -61,7 +64,7 @@ export class Stage {
   }
   /** 主场景全部材质 */
   warm() { return this.precompile([this.props.scene, this.props.shadow, this.env.scene, this.env.table, this.env.susan, this.env.tableDepth, this.ball.group, this.ball.shadow, this.thread.mesh, this.thread.shade, this.fx, ...(this.hero ? [this.hero.group] : [])], true); }
-  reset(world: World) { this.world = world; if (this.props) { this.props.rebind(world); this.lamps.rebind(world); } else { this.props = new Props(world, this.assets.geo); this.props.hide.add(0); this.lamps = new LampMaps(world, this.q); } this.lod(); this.view.on = false; this.clouds.mesh.visible = false; this.env.skyU.uWarm.value = this.env.skyU.uDim.value = 1; this.props.hide.clear(); this.props.hide.add(0); this.candleK = 1; this.reflect = 0; this.thread.mesh.visible = true; this.hot = 0; this.tail = null; this.ballVis = 1; this.lamps.warm = 1; this.props.glow = 1; this.thread.u.uBurn.value = -1; this.thread.u.uBurnA.value = 0; this.thread.u.uMin.value = 1; this.thread.u.uMaxR.value = 1e9; this.thread.u.uGlowW.value = 1; this.thread.resend(); this.env.track.size = 0; for (let i = 0; i < 3; i++) this.lamps.update(this.r, 1, true); this.glowT = 0; }
+  reset(world: World) { this.world = world; if (this.props) { this.props.rebind(world); this.lamps.rebind(world); } else { this.props = new Props(world, this.assets.geo); this.props.hide.add(0); this.lamps = new LampMaps(world, this.q); } this.lod(); this.view.on = false; this.clouds.mesh.visible = false; this.env.skyU.uWarm.value = this.env.skyU.uDim.value = 1; this.props.hide.clear(); this.props.hide.add(0); this.candleK = 1; this.reflect = 0; this.thread.mesh.visible = true; this.hot = 0; this.tail = null; this.ballVis = 1; this.lamps.warm = 1; this.props.glow = 1; this.thread.u.uBurn.value = -1; this.thread.u.uBurnA.value = 0; this.thread.u.uMin.value = 1; this.thread.u.uMaxR.value = 1e9; this.thread.u.uGlowW.value = 1; this.thread.u.uHotK.value = 0; this.lasso.clear(); this.thread.resend(); this.env.track.size = 0; for (let i = 0; i < 3; i++) this.lamps.update(this.r, 1, true); this.glowT = 0; }
   /** 画布大小只跟窗口和画质走；自动降分辨率只动内部缓冲，因为改画布会卡一下 */
   resize(w: number, h: number, dpr: number) {
     if (w < 16 || h < 16) { w = 320; h = 180; } // 在没展开的面板里加载，尺寸是 0，先按小图起着，展开了会再来
@@ -106,7 +109,7 @@ export class Stage {
     if (this.candleK < 1 && this.candle >= 0) { const w = this.world, i = this.candle; this.props.hide.add(i); if (w.ST[i]) this.props.extra.push({ t: w.T[i], x: w.X[i], y: w.Y[i], z: w.Z[i], yaw: 0.6, sc: w.SC[i], sy: this.candleK, sx: 1.05 }); }
     this.props.showAtt = this.ballVis > 0.01; this.props.update(dt, cam, { x: B.x, y: B.y, z: B.z, R, q: this.bq, vx: V.x, vy: V.y, vz: V.z, vR: V.R }, this.res.h, gravity(R), o.hop ?? null); this.ball.group.visible = this.ball.shadow.visible = this.ballVis > 0.01; this.ball.update(B.x, B.y, B.z, R, this.bq, 0, this.props.att.length); this.env.skyU.uStitch.value = (1 - smooth(0.12, 0.4, this.post.look.aperture)) * (this.view.on ? 0.4 : 1); this.env.update(cam, sim.susanA);
     if (this.env.track) this.env.updTrack(r, B.x, B.z, R, sim.grounded && B.y - R < 0.06, sim.path);
-    this.thread.u.uPx.value = Math.tan((cam.fov * Math.PI) / 360) / this.res.h * 1.15; { const T = this.tail ?? { x: B.x, y: B.y - R * 0.999, z: B.z, R }; this.thread.update(r, sim.path, T.x, T.y, T.z, T.R); } this.lamps.update(r, dt);
+    this.thread.u.uPx.value = Math.tan((cam.fov * Math.PI) / 360) / this.res.h * 1.15; { const T = this.tail ?? { x: B.x, y: B.y - R * 0.999, z: B.z, R }; this.thread.update(r, sim.path, T.x, T.y, T.z, T.R, sim.knots); const u = this.thread.u; u.uHotI.value = sim.hot; u.uHotK.value = damp(u.uHotK.value, sim.running && !this.view.on ? 1 : 0, 3, dt); u.uLp.value.z = Math.max(0, u.uLp.value.z - dt * 1.5); this.lasso.update(dt, B.x, B.y, B.z, R); } this.lamps.update(r, dt);
     this.parts.update(dt, cam.position, clamp(V.R * 14, 0.5, 90), clamp(V.R * 0.02, 0.0006, 0.11), this.snowAmt * smooth(-0.5, 0.4, 1), Math.tan((cam.fov * Math.PI) / 360) / this.res.h);
     { const w = this.world; if (this.candle < 0) this.candle = w.T.indexOf(CATALOG.findIndex((d) => d.id === 'candle')); const i = this.candle, h = w.H[i] * this.candleK; this.flame.mesh.visible = w.ST[i] === 1; this.flame.set(w.X[i], w.Y[i] + h * 0.965, w.Z[i], w.H[i] * 0.3); }
     // 影子

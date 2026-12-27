@@ -19,17 +19,17 @@ export class Toasts {
     this.cId++; this.zId++; this.sId++; for (const e of [this.cEl, this.zEl, this.sEl]) { e.getAnimations().forEach((a) => a.cancel()); e.classList.remove('on'); } this.swap(this.cEl); this.swap(this.tEl); this.count(false); for (const p of this.pool) p.style.opacity = '0';
   }
   /** 到了第 z 区，接下来会喊哪些大字：按出场先后排好，返回 [货单, 前几件是急件]。单子以外的字模顺手扔掉 */
-  plan(z: number, late: boolean): [Job[], number] {
+  plan(z: number, late: boolean, say = ''): [Job[], number] {
     const L: [string, number, string][] = [], put = (t: string, size: number, s: string) => { for (const c of t) if (!L.some((x) => x[0] === c && x[1] === size && x[2] === s)) L.push([c, size, s]); }, tick = this.tickSize, call = (ok: (from: number, to: number) => boolean) => { for (const [t, s, a, b] of CALLS) if (ok(a, b)) put(t, this.callSize([...t].length), s); };
-    if (late) { call((a) => a === 9); put('0987654', tick, 'red'); put('321', tick, 'gold'); } put('3456789', 96, 'cream'); call((a, b) => a <= z && z <= b); put('0123456789', 96, 'gold'); put(ZONE_NAMES[z + 1] ?? '', this.banSize, 'goldOn'); const hot = z ? 0 : L.length; put('0123456789', 96, 'orange'); call((a) => a === z + 1); put('0123456789', 96, 'red'); /* 开玩前时间宽裕，多备一区 */ if (!z) call((a) => a === 2); trim(L);
+    if (say) put(say, this.callSize([...say].length), 'gold'); /* 正凑着的那句，说喊就喊 */ if (late) { call((a) => a === 9); put('0987654', tick, 'red'); put('321', tick, 'gold'); } put('3456789', 96, 'cream'); call((a, b) => a <= z && z <= b); put('0123456789', 96, 'gold'); put(ZONE_NAMES[z + 1] ?? '', this.banSize, 'goldOn'); const hot = z ? 0 : L.length; put('0123456789', 96, 'orange'); call((a) => a === z + 1); put('0123456789', 96, 'red'); /* 开玩前时间宽裕，多备一区 */ if (!z) call((a) => a === 2); trim(L);
     // 横幅和卡片一亮相就是整张大布，也先摊开压一遍
     return [[...L.map(([t, size, s]) => ({ done: () => has(t, size, s), run: () => void glyph(t, size, s) })), ...(z ? [] : [this.zEl, ...this.fC.map((c) => c.e)].map(flat))], hot];
   }
 
   /* ---- 第一次滚到的东西 ---- */
   private fBox = h('.firsts'); private fQ: number[] = []; private fC: { e: HTMLElement; i: HTMLElement; n: HTMLElement; l: HTMLElement; s: boolean; t: number; k: number }[] = []; private fTick = 0; private kSeq = 0; private fR: Box = [0, 0, 0, 0];
-  /** 正亮着的卡占着哪儿：方向牌要躲开 */
-  taken(): Box[] { const now = performance.now(); return this.fC.some((c) => c.t > now) ? [this.fR] : []; }
+  /** 正亮着的卡和提示条占着哪儿：箭头和年兽牌要躲开 */ private hR: Box = [0, 0, 0, 0];
+  taken(): Box[] { const now = performance.now(), l: Box[] = this.fC.some((c) => c.t > now) ? [this.fR] : []; if (this.hCur !== null) l.push(this.hR); return l; }
   private initFirst() {
     for (const s of [false, false, true, true]) { const i = icon(0), n = h('b'), l = h('p'), w = h('.well', null, i), e = h(s ? '.fc.sheep' : '.fc', null, w, h('.tx', null, h('.nm', null, n, h('small', null, s ? '新来的羊' : '头一回')), l), s && h('.plus', null, '羊册 +1')); felt(e, s ? { felt: 'red', r: 22, back: ['cream', 4], st: { in: 7 }, orn: (w) => (w > 240 ? [{ n: 'curl2', x: 1, y: 0, w: 58, dx: -9, dy: 8, flip: true, a: 0.9 }] : []), seed: 41, keep: true } : { felt: 'cream', r: 20, st: { in: 6.5, c: 'g', len: 8.5, gap: 5, w: 3.2 }, seed: 43, keep: true }); felt(w, { felt: s ? 'cream' : 'tan', r: 16, sh: [0, 0, 1, 0], sink: [1, 3, 8, s ? 0.35 : 0.5], wob: 1.4, th: 2, keep: true }); if (s) felt(e.querySelector('.plus')!, { felt: 'gold', r: 12, st: { in: 4, c: 'r', len: 6, gap: 4, w: 2.4 }, sh: [0, 2, 6, 0.45], th: 3, keep: true }); this.fBox.append(e); this.fC.push({ e, i, n, l, s, t: 0, k: 0 }); }
   }
@@ -57,11 +57,12 @@ export class Toasts {
     const one = (e: HTMLElement, l: Lay | null) => { if (!l) return; const cv = mk(1, 1, 1); cv.width = l.cv.width; cv.height = l.cv.height; cv.getContext('2d')!.drawImage(l.cv, 0, 0); cv.style.cssText = `left:${l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px`; e.append(cv); }, fill = (i: number) => { const g = glyph(cs[i], size, style); one(els[0][i], g.back); one(els[1][i], g.front); };
     cs.forEach((_, i) => { if (!cold.includes(i)) fill(i); }); row.append(...lay); row.style.width = x - gap + 'px'; row.style.height = size * 1.1 + 'px'; const step = () => { const i = cold.shift(); if (i === undefined || !row.isConnected) return; fill(i); requestAnimationFrame(step); }; if (cold.length > 1) requestAnimationFrame(step); else if (cold.length) fill(cold[0]); return { row, els };
   }
-  callout(t: string, sub: string, tone: Tone) {
-    const E = this.env, id = ++this.cId, { row, els } = this.letters(t, this.callSize([...t].length), TONE[tone] ?? 'gold'), n = els[0].length; this.swap(this.cEl, row); this.cEl.setAttribute('aria-label', t + (sub ? '，' + sub : '')); if (sub) { text(this.cTxt, sub); this.cEl.append(this.cSub); }
+  /** 竖屏上大字正好落在右边小布牌底下：喊的时候让小布牌先隐一下 */ onLoud?: (ms: number) => void;
+  callout(t: string, sub: string, tone: Tone, hold = 990) {
+    this.onLoud?.(hold + 190); const E = this.env, id = ++this.cId, { row, els } = this.letters(t, this.callSize([...t].length), TONE[tone] ?? 'gold'), n = els[0].length; this.swap(this.cEl, row); this.cEl.setAttribute('aria-label', t + (sub ? '，' + sub : '')); if (sub) { text(this.cTxt, sub); this.cEl.append(this.cSub); }
     this.cEl.getAnimations().forEach((a) => a.cancel()); this.cEl.classList.add('on'); els.forEach((l) => l.forEach((e, i) => { const r = ((i * 37) % 7) - 3, d = i * 42; E.anim(e, [{ transform: `translateY(30px) scale(.1) rotate(${-24 + r * 4}deg)`, opacity: 0 }, { transform: `translateY(-10px) scale(1.2) rotate(${r}deg)`, opacity: 1, offset: 0.5 }, { transform: `translateY(2px) scale(.96) rotate(${r * 0.8}deg)`, opacity: 1, offset: 0.76 }, { transform: `rotate(${r * 0.7}deg)`, opacity: 1 }], 400, { delay: d, fill: 'both', easing: 'ease-out' }); })); if (sub) E.anim(this.cSub, [{ opacity: 0, transform: 'translateY(-14px) scale(.8)' }, { opacity: 1, transform: 'none' }], 260, { delay: 180 + n * 30, fill: 'backwards', easing: SPRING });
-    // 从出现到收走不超过 1.2 秒，而且一直待在画面上部，不碰球
-    setTimeout(() => { if (id !== this.cId) return; const a = E.anim(this.cEl, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-46px) scale(.9)' }], 200, { easing: IN, fill: 'forwards' }); a.onfinish = () => { if (id === this.cId) { this.cEl.classList.remove('on'); this.swap(this.cEl); a.cancel(); } }; }, 990);
+    // 平常从出现到收走不超过 1.2 秒；凑成吉祥话的停两秒多，底下那行字得念得完。一直待在画面上部，不碰球
+    setTimeout(() => { if (id !== this.cId) return; const a = E.anim(this.cEl, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-46px) scale(.9)' }], 200, { easing: IN, fill: 'forwards' }); a.onfinish = () => { if (id === this.cId) { this.cEl.classList.remove('on'); this.swap(this.cEl); a.cancel(); } }; }, hold);
   }
 
   /** 大字提前退场，给横幅让地方 */
@@ -72,6 +73,7 @@ export class Toasts {
   private initZone() { const b = h('.ban', null, h('.in', null, this.zN, this.zW, this.zS)); felt(b, { felt: 'red', back: ['cream', 4], st: { in: 9, len: 10, gap: 6, w: 3.8 }, path: (c, w, hh) => { c.lineJoin = 'round'; c.lineWidth = 8; const m = 5, t = 26; c.beginPath(); c.moveTo(m, m); c.lineTo(w - m, m); c.lineTo(w - m - t, hh / 2); c.lineTo(w - m, hh - m); c.lineTo(m, hh - m); c.lineTo(m + t, hh / 2); c.closePath(); c.fill(); c.stroke(); }, orn: (w) => { const s = w > 500 ? 118 : 0; return s ? [{ n: 'cloud', x: 0, y: 0.5, w: s, dx: 44 }, { n: 'cloud', x: 1, y: 0.5, w: s, dx: -44, flip: true }] : [{ n: 'knot', x: 0, y: 0.5, w: 22, dx: 34 }, { n: 'knot', x: 1, y: 0.5, w: 22, dx: -34 }]; }, seed: 61, keep: true }); this.zEl.append(b); }
   private get banSize() { const m = this.env.mode; return m === 'short' ? 44 : m === 'slim' ? 50 : m === 'mid' ? 60 : 76; }
   zone(z: number, name: string, sub: string) {
+    this.onLoud?.(2700);
     this.hush();
     const E = this.env, id = ++this.zId, size = this.banSize, px = gpx(size), n = [...name].length, W = n * size * 1.06 + 40, H = size * 1.16 + 26, c = this.zW; c.width = Math.ceil(W * px); c.height = Math.ceil(H * px); c.style.cssText = `width:${W}px;height:${H}px`; c.setAttribute('aria-label', name); const x = c.getContext('2d')!; x.scale(px, px); word(x, name, (W - lineW(name, size, 3)) / 2, 12, size, 'goldOn', 3);
     text(this.zN, '第' + '一二三四'[z] + '站'); text(this.zS, sub); this.zEl.classList.add('on'); this.zEl.getAnimations({ subtree: true }).forEach((a) => a.cancel()); const b = this.zEl.firstElementChild!; E.anim(b, [{ transform: 'scaleX(.06) scaleY(.7)', opacity: 0 }, { transform: 'scaleX(1.06) scaleY(1)', opacity: 1, offset: 0.55 }, { transform: 'scaleX(.985)', offset: 0.78 }, { transform: 'none' }], 560, { easing: 'ease-out' }); E.anim(b.querySelector('.in')!, [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none' }], 320, { delay: 240, fill: 'backwards', easing: SPRING });
@@ -111,7 +113,7 @@ export class Toasts {
   }
   hint(t: string | null) {
     const was = this.hCur; this.hCur = t; if (t === null) { if (was !== null) { const a = this.env.anim(this.hEl, [{ opacity: 1 }, { opacity: 0, transform: 'translate(-50%,16px)' }], 220, { easing: IN }); a.onfinish = () => { if (this.hCur === null) this.hEl.classList.remove('on'); }; } return; }
-    const k = this.env.touch ? 1 : 0; let s = HINTS[t]?.[k] ?? (t.includes('|') ? t.split('|')[k] : t); if (k) s = s.replace(/W ?A ?S ?D ?(或按住鼠标)?/i, '推着左下角的毛线球').replace('空格', '右下角'); this.hIn.replaceChildren(...(s.includes('[') ? s : s.replace(/W ?A ?S ?D/i, '[W][A][S][D]').replace(/空格|Esc|Shift/g, '[$&]')).split(/(\[[^\]]+\])/).filter(Boolean).map((x) => (x[0] === '[' ? h('kbd', null, x.slice(1, -1)) : document.createTextNode(x)))); this.hEl.classList.add('on'); this.shrink(this.hEl, this.hIn); if (was !== t) this.env.anim(this.hEl, [{ opacity: 0, transform: 'translate(-50%,24px) rotate(2deg)' }, { opacity: 1, transform: 'translate(-50%,0)' }], 380, { easing: SPRING });
+    const k = this.env.touch ? 1 : 0; let s = HINTS[t]?.[k] ?? (t.includes('|') ? t.split('|')[k] : t); if (k) s = s.replace(/W ?A ?S ?D ?(或按住鼠标)?/i, '推着左下角的毛线球').replace('空格', '右下角'); this.hIn.replaceChildren(...(s.includes('[') ? s : s.replace(/W ?A ?S ?D/i, '[W][A][S][D]').replace(/空格|Esc|Shift/g, '[$&]')).split(/(\[[^\]]+\])/).filter(Boolean).map((x) => (x[0] === '[' ? h('kbd', null, x.slice(1, -1)) : document.createTextNode(x)))); this.hEl.classList.add('on'); this.shrink(this.hEl, this.hIn); { const e = this.hEl, w = e.offsetWidth / 2; this.hR = [e.offsetLeft - w - 4, e.offsetTop - 4, e.offsetLeft + w + 4, e.offsetTop + e.offsetHeight + 4]; } if (was !== t) this.env.anim(this.hEl, [{ opacity: 0, transform: 'translate(-50%,24px) rotate(2deg)' }, { opacity: 1, transform: 'translate(-50%,0)' }], 380, { easing: SPRING });
   }
   /** 折行以后布片跟着收窄，不留两边的空 */
   private shrink(e: HTMLElement, t: HTMLElement) { e.style.width = ''; e.getAnimations().forEach((a) => a.cancel()); const k = e.offsetWidth / (widthOf(e.getBoundingClientRect()) || 1), r = document.createRange(); r.selectNodeContents(t); const w = widthOf(r.getBoundingClientRect()) * k + parseFloat(getComputedStyle(e).paddingLeft) * 2 + 2; if (w < e.offsetWidth - 6) e.style.width = Math.ceil(w) + 'px'; }

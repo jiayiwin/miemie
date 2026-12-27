@@ -71,7 +71,7 @@ export interface AudioLike {
   /** 醒来的人：哼唧一声 */
   wake(kind: string, pan: number): void;
   nian(e: 'see' | 'bite' | 'stun' | 'fear' | 'caught'): void;
-  callout(level: number): void; zone(z: number): void; mile(): void; first(): void; sheep(n: number): void;
+  callout(level: number): void; zone(z: number): void; mile(): void; /** 凑成一句吉祥话 */ bless(): void; /** 圈合上：套住几件；lv 0~3 */ loop(n: number, lv: number): void; first(): void; sheep(n: number): void;
   /** 倒计时每秒一下，left 从 10 到 1；其余整点提示 left=60/30 */
   tick(left: number): void; gong(): void;
   fuse(on: boolean, k?: number): void;
@@ -90,7 +90,7 @@ export interface UIHooks {
   free(on: boolean): void;
   /** 工坊：选中花型（ShellKind 或 'shape:物件id'）、改文字、自动连放开关 */
   freeKind(kind: string): void; freeText(text: string): void; freeAuto(on: boolean): void;
-  setting(k: 'music' | 'sfx' | 'quality' | 'shake', v: number): void;
+  setting(k: 'music' | 'sfx' | 'quality' | 'shake' | 'buzz', v: number): void;
   sound(s: 'hover' | 'click' | 'open' | 'close' | 'type' | 'card'): void;
   /** 触摸摇杆（-1~1，y 向上为前）和点火键 */
   stick(x: number, y: number): void; dash(): void;
@@ -99,27 +99,30 @@ export interface HudState {
   r: number; left: number; zone: number;
   charges: number; regen: number;           // 炮仗数 0~3；regen 0~1
   combo: number; comboLeft: number;         // comboLeft 0~1
-  sheep: number;
-  next: { t: number; prog: number } | null; // 下一个大目标：物件序号；prog 0~1，1 = 可以滚走了
+  sheep: number; /** 攒了几朵大花 */ knots: number;
+  next: { t: number; prog: number; /** 还滚不动，但是绕一圈能套走 */ tie: boolean } | null; // 下一个大目标：物件序号；prog 0~1，1 = 可以滚走了
   guide: number | null;                     // 屏幕方向箭头：弧度，0 = 上，顺时针
   nian: { ang: number; st: string } | null;
+  /** 正凑着的那句吉祥话：luck.ts 里第几句、每样料到手几件、是不是今晚宜的；凑几样的那种，lack 是还没到手的头一样 */ luck: { i: number; have: number[]; tonight: boolean; lack: number } | null;
 }
 export interface ResultData {
   r: number; rank: number; picks: number; kinds: number; kindsAll: number; sheep: number; sheepSeen: boolean[]; persons: number; maxCombo: number; nian: boolean; /** 碰见过年兽（没滚走也算） */ met: boolean;
-  dist: number; /** 走过的路（米） */ bestR: number; newBest: boolean; wish: string;
+  dist: number; /** 攒下几朵大花、它们系在路上第几点 */ knots: number; beads: number[]; /** 走过的路（米） */ bestR: number; newBest: boolean; wish: string;
   /** 每 3 个一组：x, z, R */ path: Float32Array;
   /** 滚走的物件：序号和数量，按大小从大到小 */ items: { t: number; n: number }[];
+  /** 凑成的吉祥话：前 lines 句写上了天，后面的没写下；missed 是只差一点的那句：[第几句, 差哪样, 差几件] */ luck: { say: number[]; lines: number; tonight: number; fresh: number[]; missed: [number, number, number] | null; /** 就差一样的话，差的是哪件（不是这种就 -1） */ lack: number; /** 下一晚凑哪一句 */ next: number };
 }
 export type Tone = 'gold' | 'red' | 'cream' | 'blue';
 export interface UILike {
   loading(p: number, text?: string): void;
   /** 标题页；seen = 羊册里见过的羊（与 SHEEP_IDS 同序） */
-  title(on: boolean, o?: { bestR: number; seen: boolean[]; wish: string; canFree: boolean }): void;
+  title(on: boolean, o?: { bestR: number; seen: boolean[]; wish: string; canFree: boolean; /** 凑成过的吉祥话 */ luck: number; /** 今晚宜哪一句、街上什么样 */ tonight: [number, string] }): void;
   caption(text: string | null, dur?: number): void;
   hud(on: boolean): void; frame(s: HudState, dt: number): void;
   /** 第一次滚到的东西：名字 + 俏皮话卡片 */
   first(t: number): void;
-  callout(text: string, sub: string, tone: Tone): void;
+  /** hold：停多少毫秒才收，底下那行字长的多给点 */
+  callout(text: string, sub: string, tone: Tone, hold?: number): void;
   zone(z: number, name: string, sub: string): void;
   /** 第 n 只羊 */
   sheep(n: number, t: number, isNew: boolean): void;

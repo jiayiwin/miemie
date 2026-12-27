@@ -5,6 +5,10 @@ interface Ui { share(o: { at?: HTMLElement; change(s: ShareState | null): void }
 type Host = { use?: (n: string) => Promise<unknown> };
 
 const use = async <T>(n: string): Promise<T | null> => { try { return ((await (window as unknown as { claude?: Host }).claude?.use?.(n)) as T) ?? null; } catch { return null; } };
+/** 手机振一下：轻、中、重 */
+export function buzz(k: 0 | 1 | 2) { try { if (matchMedia('(pointer: coarse)').matches) navigator.vibrate?.([9, 18, 34][k]); } catch { /* 不让振就算了 */ } }
+/** 这台机器振不振得了（电脑和苹果的浏览器都不行）：振不了，设置里就不摆那个开关 */
+export const canBuzz = () => { try { return matchMedia('(pointer: coarse)').matches && 'vibrate' in navigator; } catch { return false; } };
 /** 是单独打开的，还是嵌在别的网页里 */
 export const alone = () => { try { return window.top === window.self; } catch { return false; } };
 

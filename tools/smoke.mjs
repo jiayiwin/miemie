@@ -207,7 +207,7 @@ const cases = [
       const dlg = f.getByRole('dialog');
       await dlg.waitFor({ state: 'visible', timeout: 5000 });
       const count = await f.getByRole('listitem').count();
-      ok(count === 12, `expected 12 listitems, got ${count}`);
+      ok(count === 42, `expected 42 listitems (12 sheep + 30 sayings), got ${count}`);
       await page.keyboard.press('Escape');
       await waitHidden(dlg, 5000);
     },
@@ -299,6 +299,27 @@ const cases = [
       await btn(f, '回标题').click();
       await mode(f, 'title', 10000);
       ok(await btn(f, '开滚').isVisible(), '开滚 not visible');
+    },
+  },
+  {
+    // 同一次打开里换到新的一晚：这一晚多出来的东西也得画得出来
+    name: 'nights',
+    run: async open => {
+      const { f } = await open(D1280, '');
+      for (const luck of ['sanyang', 'wugu', 'hejia', 'ruixue']) {
+        const r = await f.evaluate(async luck => {
+          const a = window.__baang;
+          a.force = { luck };
+          a.mode = 'x';
+          a.toTitle();
+          await new Promise(done => setTimeout(done, 120));
+          a.tick(1 / 60);
+          const p = a.st.props, short = [p.l0, p.l1, p.l2, p.sh, p.sh2].flat().filter(q => (q.geo._maxInstanceCount ?? 1e9) < q.ib.count).length;
+          return { night: a.night.luck, items: a.world.n, short };
+        }, luck);
+        ok(r.night === luck && r.items > 5000, `night ${JSON.stringify(r)}`);
+        ok(r.short === 0, `换到 ${luck} 这晚，有 ${r.short} 批东西画不全`);
+      }
     },
   },
   {

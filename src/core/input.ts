@@ -4,14 +4,14 @@ import { part, shift, size, spot } from './turn';
 const PADS = ['a', 'b', 'start', 'next', 'prev'] as const;
 export type PadKey = (typeof PADS)[number];
 export class Input {
-  x = 0; y = 0; dash = false; look = 0; pitch = 0; private keys = new Set<string>(); private sx = 0; private sy = 0; private mouse: { x: number; y: number } | null = null; private drag = 0; private gpDash = false; ballX = 0.5; ballY = 0.6; onPause: (() => void) | null = null; onAny: ((k: string) => void) | null = null; onTap: ((x: number, y: number, id: number) => void) | null = null; enabled = true; device: 'key' | 'touch' | 'pad' = 'key'; private onceDash = false; steer = false;
+  x = 0; y = 0; dash = false; look = 0; pitch = 0; private keys = new Set<string>(); private sx = 0; private sy = 0; private mouse: { x: number; y: number } | null = null; private drag = 0; private gpDash = false; ballX = 0.5; ballY = 0.6; onPause: (() => void) | null = null; onAny: ((k: string) => void) | null = null; onTap: ((x: number, y: number, id: number, finger: boolean) => void) | null = null; enabled = true; device: 'key' | 'touch' | 'pad' = 'key'; private onceDash = false; steer = false;
   constructor(el: HTMLElement) {
     const typing = () => { const a = document.activeElement; return !!a && /INPUT|TEXTAREA/.test(a.tagName); };
     addEventListener('keydown', (e) => { if (typing()) return; const k = e.code; if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(k)) { if (!(e.target instanceof HTMLButtonElement)) e.preventDefault(); } if (!e.repeat) { if (k === 'Space' || k === 'ShiftLeft' || k === 'ShiftRight') this.onceDash = true; if (k === 'Escape' || k === 'KeyP') this.onPause?.(); this.onAny?.(k); this.device = 'key'; } this.keys.add(k); });
     addEventListener('keyup', (e) => this.keys.delete(e.code)); addEventListener('blur', () => { this.keys.clear(); this.mouse = null; });
     // 左右键一起按时，只有头一个键有 pointerdown、最后一个键有 pointerup，中间的都混在 pointermove 里，所以按 buttons 算
     const hold = (e: PointerEvent, start: boolean) => { if (!(e.buttons & 1)) this.mouse = null; else if (start || this.mouse) { const [x, y] = spot(e.clientX, e.clientY); this.mouse = { x, y }; } if (!(e.buttons & 2)) this.drag = 0; else if (start) this.drag = 1; }, free = (e: PointerEvent) => { if (e.pointerType !== 'touch') { this.mouse = null; this.drag = 0; } };
-    el.addEventListener('pointerdown', (e) => { this.onTap?.(...part(e.clientX, e.clientY), e.pointerId); if (e.pointerType === 'touch') { this.device = 'touch'; return; } try { el.setPointerCapture(e.pointerId); } catch { /* 指针已经没了 */ } hold(e, true); });
+    el.addEventListener('pointerdown', (e) => { this.onTap?.(...part(e.clientX, e.clientY), e.pointerId, e.pointerType === 'touch'); if (e.pointerType === 'touch') { this.device = 'touch'; return; } try { el.setPointerCapture(e.pointerId); } catch { /* 指针已经没了 */ } hold(e, true); });
     addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; hold(e, !!this.mouse || !!this.drag); if (this.drag) { const [x, y] = shift(e.movementX, e.movementY); this.look -= x * 0.0045; this.pitch += y * 0.12; } }, { passive: true });
     addEventListener('pointerup', free); addEventListener('pointercancel', free); el.addEventListener('contextmenu', (e) => e.preventDefault());
   }

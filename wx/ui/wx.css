@@ -7,18 +7,29 @@
 .slim .clk,.short .clk{top:calc(9px + var(--st) + var(--cap))}
 .goal{top:calc(112px + var(--st) + var(--cap))}
 .slim .goal{top:calc(99px + var(--st) + var(--cap))}
-.short .goal{top:calc(98px + var(--st) + var(--cap))}
+.sayc{top:calc(211px + var(--st) + var(--cap))}
+.slim .sayc{top:calc(181px + var(--st) + var(--cap))}
+/* 横着拿时胶囊把右边一列往下顶：钟和时刻改成并排，省出一截给小布牌，不然它会压到炮仗钮 */
+.short .clk{display:flex;top:calc(5px + var(--st) + var(--cap))}
+.short .face{width:50px;height:50px}
+.short .strip{margin:0 -18px 0 0;padding:0 24px 0 12px}
+.short .goal{top:calc(62px + var(--st) + var(--cap))}
+.short .sayc{top:calc(139px + var(--st) + var(--cap));scale:.92;transform-origin:100% 0}
+/* 结算那排布条也别钻到胶囊底下 */
+.short .res .rt{padding-top:16px}
+.short .res .mb{height:136px}
+.short .res.two .mb{height:108px}
 .title .ro{top:calc(24px + var(--st) + var(--cap))}
 .mid .title .ro{top:calc(150px + var(--st) + var(--cap))}
 .slim .title .ro{top:auto}
 .short .title .ro{top:calc(12px + var(--st) + var(--cap))}
 .slim .fh{top:calc(14px + var(--st) + var(--cap))}
-.slim .zone{top:calc(24.5% + var(--cap))}
-.slim .call{top:calc(25% + var(--cap))}
+.slim .zone{top:max(calc(24.5% + var(--cap)),calc(205px + var(--st)))}
+.slim .call{top:max(calc(25% + var(--cap)),calc(205px + var(--st)))}
 .slim .tick{top:calc(23% + var(--cap))}
 .slim .toasts.count .call{top:calc(23% + 140px + var(--cap))}
 .slim .cmb{top:calc(35.5% + var(--cap))}
-.short .cmb{top:calc(37% + var(--cap)*.6)}
+.short .cmb{top:calc(33% + var(--cap)*.6)}
 .mid .zone{top:calc(24.6% + var(--cap))}
 .mid .call{top:calc(25% + var(--cap))}
 .mid .menu .se{bottom:calc(var(--H) - 90px - var(--sb) - var(--st) - var(--cap))}
@@ -34,7 +45,8 @@
 .mid .album .scr{max-height:calc(var(--H) - 176px - var(--dn))}
 .slim .res{--dr:max(0px,calc(var(--pb) - var(--st) - 5px));top:calc(50% + (var(--st) - var(--sb) + var(--dr))/2);height:calc(var(--H) - 26px - var(--sb) - var(--st) - var(--dr))}
 /* 面板矮了一截，引线图也跟着矮，底下那排图标才露得出头，看得出还能往下滑 */
-.slim .res .mb{height:clamp(calc(204px - var(--dr)),calc(var(--H) - 574px - var(--dr)),300px)}
+.slim .res .mb{height:clamp(calc(190px - var(--dr)),calc(var(--H) - 648px - var(--dr)),300px)}
+.slim .res.two .mb{height:clamp(calc(160px - var(--dr)),calc(var(--H) - 688px - var(--dr)),300px)}
 .short .album,.short .luck{--mr:calc(var(--pl) + 16px)}
 
 /* ===== 挑一句吉祥话 ===== */

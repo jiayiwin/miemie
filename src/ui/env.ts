@@ -48,7 +48,7 @@ export class Env {
   private async font(f: string): Promise<string | ArrayBuffer> { const u = this.url(f); if (u.startsWith('blob:')) try { return await (await fetch(u)).arrayBuffer(); } catch { /* 退回地址 */ } return `url("${u}")`; }
   /** 动画统一走这里：减弱动画时只淡入淡出 */
   anim(e: Element, kf: Keyframe[], ms: number, o: KeyframeAnimationOptions = {}): Animation {
-    if (this.reduce) { const a = Number(kf[0].opacity ?? 1), b = Number(kf[kf.length - 1].opacity ?? 1); return e.animate([{ opacity: a === b && a === 1 ? 0.4 : a }, { opacity: b }], { duration: Math.min(ms, 220), fill: o.fill, delay: Math.min(Number(o.delay) || 0, 200) }); }
+    if (this.reduce) { const a = Number(kf[0].opacity ?? 1), b = Number(kf[kf.length - 1].opacity ?? 1); /* 出来一下又收走的（倒数的数字）：头尾都是透明的，得留住中间那段 */ if (a < 1 && b < 1 && kf.some((k) => Number(k.opacity) === 1)) return e.animate([{ opacity: 1 }, { opacity: 1, offset: 0.85 }, { opacity: b }], { duration: ms, fill: o.fill, delay: Number(o.delay) || 0 }); return e.animate([{ opacity: a === b && a === 1 ? 0.4 : a }, { opacity: b }], { duration: Math.min(ms, 220), fill: o.fill, delay: Math.min(Number(o.delay) || 0, 200) }); }
     return e.animate(kf, { duration: ms, easing: 'cubic-bezier(.2,.9,.3,1)', ...o });
   }
 }

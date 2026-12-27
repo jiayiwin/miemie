@@ -1,9 +1,13 @@
 /** src/core/host.ts 的小游戏版：贺卡走微信自带的图片面板（发给朋友、发朋友圈、存图都在里头，玩家自己选，不用要相册权限），分享走微信的转发 */
 import { cardOf } from './dom/canvas';
+import { desk } from './env';
 import { at } from './files';
 export interface ShareState { action: string; label: string; open: boolean; disabled?: string }
 export type Saved = 'saved' | 'no' | 'fail';
 export type Saver = (b: Blob, name: string) => Promise<Saved>;
+/** 手机振一下：轻、中、重 */
+export function buzz(k: 0 | 1 | 2) { try { (wx as unknown as { vibrateShort?: (o: object) => void }).vibrateShort?.({ type: ['light', 'medium', 'heavy'][k], fail: () => undefined }); } catch { /* 没有就算了 */ } }
+/** 电脑上的微信振不了，设置里就不摆那个开关 */ export const canBuzz = () => !desk;
 /** 是单独打开的，还是嵌在别的网页里 */ export const alone = () => true;
 
 /** 贺卡画在显卡里：读回来，过一遍 2D 画布，导成 JPG。同一张只导一回 */

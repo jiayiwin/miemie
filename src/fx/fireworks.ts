@@ -104,7 +104,7 @@ export class Fireworks implements FireworksLike {
   private pxR(s: Shell) { return (s.size / Math.max(0.02, this.cam.distanceTo(s.pos))) * SH.uVh.value * 1.1; }
   private setup(l: Layer, s: Shell, kind: number, q: Float32Array, n: number, seg: number) {
     const u = l.u, f = this.q === 2 ? 1 : SQ[this.q]; let g = 0; const want = seg * f; while (g < SEGS.length - 1 && SEGS[g] < want - 0.5) g++; if (l.mesh.geometry !== this.quad) { l.mesh.geometry = this.geos[g]; u.uSeg.value = SEGS[g]; }
-    u.uPos.value.set(s.pos.x, s.pos.y, s.pos.z, s.size); u.uQ.value.set(q); u.uCol.value.set(s.col); u.uWind.value.copy(this.wind); u.uSeed.value = s.seed; u.uKind.value = kind; u.uTG.value.y = s.gain; u.uN.value = n; l.n = n; l.mesh.visible = true;
+    u.uPos.value.set(s.pos.x, s.pos.y, s.pos.z, s.size); u.uQ.value.set(q); u.uCol.value.set(s.col); u.uWind.value.copy(this.wind); u.uSeed.value = s.seed; u.uKind.value = kind; u.uTG.value.y = s.gain; u.uN.value = n; l.n = n; l.mesh.visible = true; /* 拼成形状、拼成字的画在花上面，不然会被满天的金花冲没了 */ l.mesh.renderOrder = kind === KIND.FORM ? 51 : 50;
   }
   /** 没指定朝向的，和画面平行（不是朝着镜头的位置）：放在广角画面的边上，字和物件也不会歪 */
   private orient(s: Shell, snap: boolean, dt: number) {

@@ -1,10 +1,12 @@
 /** 弹窗：设置、羊册、暂停，以及它们共用的弹窗栈（焦点圈在里面、Esc 收起） */
+import { SAYS, SETS } from '../game/luck';
 import { clamp } from '../core/math';
+import { canBuzz } from '../core/host';
 import { along, offer, onTurn, twice, wide } from '../core/turn';
 import { CATALOG, SHEEP_IDS, idx } from '../level/catalog';
 import { ART } from './atlas';
 import { ZONE_HIDE } from './copy';
-import { h, pic, store, svg, text } from './dom';
+import { h, partIcon, pic, store, svg, text } from './dom';
 import { IN, OUT, SPRING, type Env } from './env';
 import { dpr, felt, flat, Ink, lineW, press, word, yarn, type FeltKey, type Patch, type PatchSpec } from './felt';
 import { CLOSE_SVG, TURN_SVG } from './icons';
@@ -46,10 +48,12 @@ export class Modals {
   /** 按一下当前选中的那颗（手柄确认键） */
   tap() { const e = this.top?.e; if (!e) return; const a = document.activeElement; (a instanceof HTMLButtonElement && e.contains(a) ? a : this.keys(e).find((x) => x.tagName === 'BUTTON'))?.click(); }
   /** 选中下一颗、上一颗按钮（手柄方向键） */
-  step(d: 1 | -1) { const e = this.top?.e; if (e) roam(this.keys(e), d); }
+  step(d: 1 | -1) { const e = this.top?.e; if (e && !this.leaf(e, d, 0.7)) roam(this.keys(e), d); }
+  /** 只有一颗“关上”的长单子（羊册）：方向键用来翻页，翻到头了才换按钮 */
+  private leaf(e: HTMLElement, d: number, far: number) { const s = e.querySelector<HTMLElement>('.scr'); if (!s || this.keys(e).filter((x) => x.tagName === 'BUTTON').length > 1) return false; const y = clamp(s.scrollTop + d * s.clientHeight * far, 0, s.scrollHeight - s.clientHeight); if (Math.abs(y - s.scrollTop) < 2) return false; s.scrollTop = y; return true; }
   private keys(e: HTMLElement): HTMLElement[] { return [...e.querySelectorAll<HTMLElement>('button,input,[tabindex="0"]')].filter((x) => x.offsetParent && !(x as HTMLButtonElement).disabled); }
   private trap(ev: KeyboardEvent, e: HTMLElement) { const k = this.keys(e); if (!k.length) return; const i = k.indexOf(document.activeElement as HTMLElement), n = ev.shiftKey ? (i <= 0 ? k.length - 1 : i - 1) : i < 0 || i === k.length - 1 ? 0 : i + 1; ev.preventDefault(); k[n].focus(); }
-  private arrows(ev: KeyboardEvent, e: HTMLElement) { const k = this.keys(e).filter((x) => x.tagName === 'BUTTON'), i = k.indexOf(document.activeElement as HTMLElement); if (i < 0) return; const d = ev.key === 'ArrowDown' || ev.key === 'ArrowRight' ? 1 : -1; ev.preventDefault(); ev.stopPropagation(); k[(i + d + k.length) % k.length].focus(); }
+  private arrows(ev: KeyboardEvent, e: HTMLElement) { if ((ev.key === 'ArrowDown' || ev.key === 'ArrowUp') && this.leaf(e, ev.key === 'ArrowDown' ? 1 : -1, 0.25)) { ev.preventDefault(); ev.stopPropagation(); return; } const k = this.keys(e).filter((x) => x.tagName === 'BUTTON'), i = k.indexOf(document.activeElement as HTMLElement); if (i < 0) return; const d = ev.key === 'ArrowDown' || ev.key === 'ArrowRight' ? 1 : -1; ev.preventDefault(); ev.stopPropagation(); k[(i + d + k.length) % k.length].focus(); }
   /** 底幕：叠了两层就压深；thin 是薄幕，露出后面的烟花，点击也漏给画面 */
   private shade() { const n = this.stack.length; this.back.classList.toggle('deep', n > 1); this.back.classList.toggle('thin', n === 1 && this.stack[0].thin); }
   open(e: HTMLElement, o: { esc?: () => void; focus?: HTMLElement; quiet?: boolean; from?: Keyframe[]; thin?: boolean } = {}) {
@@ -70,12 +74,12 @@ export function sheet(env: Env, cls: string, title: string, close: () => void, s
 export const ribbon = (t: number) => (c: CanvasRenderingContext2D, w: number, hh: number) => { c.lineJoin = 'round'; c.lineWidth = 6; c.beginPath(); c.moveTo(4, 4); c.lineTo(w - 4, 4); c.lineTo(w - 4 - t, hh / 2); c.lineTo(w - 4, hh - 4); c.lineTo(4, hh - 4); c.lineTo(4 + t, hh / 2); c.closePath(); c.fill(); c.stroke(); };
 
 /* ================= 设置 ================= */
-export type SetKey = 'music' | 'sfx' | 'quality' | 'shake';
+export type SetKey = 'music' | 'sfx' | 'quality' | 'shake' | 'buzz';
 export class Settings {
-  v: Record<SetKey, number> = { music: 0.8, sfx: 0.9, quality: -1, shake: 1 }; e: HTMLElement; private ups: (() => void)[] = [];
+  v: Record<SetKey, number> = { music: 0.8, sfx: 0.9, quality: -1, shake: 1, buzz: 1 }; e: HTMLElement; private ups: (() => void)[] = [];
   constructor(private env: Env, private modals: Modals) {
     const sv = store.get<Partial<Record<SetKey, number>>>('baang.set', {}); for (const k of Object.keys(this.v) as SetKey[]) { const x = sv?.[k]; if (typeof x === 'number' && isFinite(x)) this.v[k] = k === 'quality' ? clamp(Math.round(x), -1, 2) : clamp(x, 0, 1); else if (k === 'shake' && env.reduce) this.v[k] = 0; /* 系统开了“减少动态效果”，镜头默认不晃 */ }
-    const s = sheet(env, 'set', '设置', () => this.close()); this.e = s.e; s.body.append(this.slider('music', '音乐'), this.slider('sfx', '音效'), this.seg(), this.toggle(), h('p.note', null, '改完就算数，不用按确定。')); env.onPress.push(() => this.e.offsetWidth && this.ups.forEach((f) => f()));
+    const s = sheet(env, 'set', '设置', () => this.close()); this.e = s.e; s.body.append(this.slider('music', '音乐'), this.slider('sfx', '音效'), this.seg(), this.toggle('shake', '镜头晃动', ['晃', '不晃'], 27), ...(canBuzz() ? [this.toggle('buzz', '手机振动', ['振', '不振'], 37)] : []), h('p.note', null, '改完就算数，不用按确定。')); env.onPress.push(() => this.e.offsetWidth && this.ups.forEach((f) => f()));
   }
   /** 把存下来的值报给主程 */
   send() { for (const k of Object.keys(this.v) as SetKey[]) this.env.hooks.setting(k, this.v[k]); }
@@ -92,23 +96,25 @@ export class Settings {
     const o: [string, number][] = [['自动', -1], ['高', 2], ['中', 1], ['低', 0]], bs = o.map(([t, v]) => { const b = h('button.op', { type: 'button', role: 'radio', onclick: () => { this.env.hooks.sound('click'); this.put('quality', v); up(); } }, t), p = felt(b, { felt: 'tan', r: 13, st: { in: 4.5, c: 'r', len: 7, gap: 4.6, w: 2.6 }, sh: [0, 2, 6, 0.4], th: 3, seed: 20 + v }); return { b, p, v, on: false }; });
     const up = () => bs.forEach((x) => { const on = x.v === this.v.quality; x.b.setAttribute('aria-checked', String(on)); if (on !== x.on) { x.on = on; x.p.set({ felt: on ? 'red' : 'tan', st: { in: 4.5, c: on ? 'g' : 'r', len: 7, gap: 4.6, w: 2.6 } }); } }); this.ups.push(up); up(); return h('.ln.lo', { role: 'radiogroup', 'aria-label': '画质' }, h('span', null, '画质'), h('.ops', null, ...bs.map((x) => x.b)));
   }
-  private toggle() {
-    const k = h('i.kn'), b = h('button.tg', { type: 'button', role: 'switch', 'aria-label': '镜头晃动', onclick: () => { this.env.hooks.sound('click'); this.put('shake', this.v.shake ? 0 : 1); up(); } }, k), t = h('output'); const p = felt(b, { felt: 'green', r: 99, sh: [0, 0, 1, 0], sink: [1, 3, 7, 0.5], th: 2, wob: 1, seed: 27 }); felt(k, { felt: 'gold', r: 99, st: { in: 5, c: 'r', len: 5, gap: 4, w: 2.4 }, sh: [0, 2, 5, 0.5], th: 4, seed: 28 });
-    const up = () => { const on = !!this.v.shake; b.setAttribute('aria-checked', String(on)); k.style.transform = `translateX(${on ? 36 : 0}px) rotate(${on ? 180 : 0}deg)`; if (p.spec.felt !== (on ? 'green' : 'tan')) p.set({ felt: on ? 'green' : 'tan' }); text(t, on ? '晃' : '不晃'); }; this.ups.push(up); up(); return h('.ln', null, h('span', null, '镜头晃动'), b, t);
+  private toggle(key: 'shake' | 'buzz', label: string, say: [string, string], seed: number) {
+    const k = h('i.kn'), b = h('button.tg', { type: 'button', role: 'switch', 'aria-label': label, onclick: () => { this.env.hooks.sound('click'); this.put(key, this.v[key] ? 0 : 1); up(); } }, k), t = h('output'); const p = felt(b, { felt: 'green', r: 99, sh: [0, 0, 1, 0], sink: [1, 3, 7, 0.5], th: 2, wob: 1, seed }); felt(k, { felt: 'gold', r: 99, st: { in: 5, c: 'r', len: 5, gap: 4, w: 2.4 }, sh: [0, 2, 5, 0.5], th: 4, seed: 28 });
+    const up = () => { const on = !!this.v[key]; b.setAttribute('aria-checked', String(on)); k.style.transform = `translateX(${on ? 36 : 0}px) rotate(${on ? 180 : 0}deg)`; if (p.spec.felt !== (on ? 'green' : 'tan')) p.set({ felt: on ? 'green' : 'tan' }); text(t, say[on ? 0 : 1]); }; this.ups.push(up); up(); return h(key === 'buzz' ? '.ln.bz' : '.ln', null, h('span', null, label), b, t);
   }
 }
 
 /* ================= 羊册 ================= */
 export class Album {
-  e: HTMLElement; private grid = h('.grid'); private cnt = h('b'); private say = h('p.say'); private seen: boolean[] = []; private ps: Patch[] = [];
-  constructor(private env: Env, private modals: Modals) { const s = sheet(env, 'album', '羊册', () => this.close()); this.e = s.e; s.body.append(h('header', null, h('span.cnt', null, '数过 ', this.cnt, ` / ${SHEEP_IDS.length}`), this.say), h('.scr', { tabindex: 0, role: 'list', 'aria-label': '羊册' }, this.grid)); swipe(this.grid.parentElement!, env); }
-  set(seen: boolean[]) { this.seen = seen; }
-  open() {
+  e: HTMLElement; private grid = h('.grid'); private cnt = h('b'); private say = h('p.say'); private seen: boolean[] = []; private got = 0; private lc = h('b'); private lh = h('header.lkh', null, h('span.cnt', null, '吉祥话 ', this.lc, ` / ${SAYS.length}`), h('p.say', null, '几样都凑够，就是一句。球越大，天上写得越多。')); private lk = h('.lkg'); private ps: Patch[] = [];
+  constructor(private env: Env, private modals: Modals) { const s = sheet(env, 'album', '羊册', () => this.close()); this.e = s.e; s.body.append(h('header', null, h('span.cnt', null, '数过 ', this.cnt, ` / ${SHEEP_IDS.length}`), this.say), h('.scr', { tabindex: 0, role: 'list', 'aria-label': '羊册' }, this.grid, this.lh, this.lk)); swipe(this.grid.parentElement!, env); }
+  set(seen: boolean[], got = 0) { this.seen = seen; this.got = got; }
+  /** at：直接翻到吉祥话那一栏 */
+  open(at = false) {
+    text(this.lc, String(SAYS.filter((_, i) => this.got & (1 << i)).length)); this.lk.replaceChildren(...SETS.flatMap((g, k) => [h('h4', null, g), h('.lks', { role: 'list', 'aria-label': g }, ...SAYS.map((S, i) => [S, !!(this.got & (1 << i))] as const).filter(([S]) => S.set === k).map(([S, ok]) => h(ok ? '.sw.ok' : '.sw', { role: 'listitem' }, h('.ics', null, ...S.parts.map(partIcon)), h('b', null, S.say), S.parts[0].by ? null : h('p.nu', null, S.parts.map((p) => `${p.name}\u00a0${p.need}\u00a0${p.u}`).join(' +\u00a0')) /* 数和量词不拆开，只许在加号前头折行 */, h('p', null, S.how.replace(/ /g, '\u00a0')))))]));
     const n = SHEEP_IDS.filter((_, i) => this.seen[i]).length, all = SHEEP_IDS.length; text(this.cnt, String(n)); text(this.say, n === 0 ? '一只都还没数到。先去桌上看看。' : n < all ? `还有 ${all - n} 只，装作没看见你。` : '全数到了。现在可以睡了。');
     // 末尾那格留给小未自己
     for (const p of this.ps) p.drop(); this.ps = []; const put = (e: HTMLElement, s: PatchSpec) => this.ps.push(felt(e, s));
     this.grid.replaceChildren(...SHEEP_IDS.map((id, i) => { const d = CATALOG[idx(id)], ok = !!this.seen[i]; const c = h(ok ? '.sc' : '.sc.no', { role: 'listitem' }, h('.im', null, ART.s[id] ? pic('art', ART, id) : null), h('b', null, ok ? d.name : '还没数到'), h('p', null, ok ? d.line : ZONE_HIDE[d.zone])); put(c, ok ? { felt: 'cream', tint: [255, 246, 228], r: 18, st: { in: 6, c: 'r', len: 8, gap: 5.2, w: 3 }, sh: [0, 3, 9, 0.4], seed: 90 + i } : { felt: 'tan', r: 18, st: { in: 6, c: 'c', len: 8, gap: 5.2, w: 3, a: 0.8 }, sh: [0, 0, 1, 0], sink: [1, 3, 9, 0.4], th: 2, seed: 90 + i }); return c; }), (() => { const c = h('.sc.me', { role: 'listitem' }, h('.im', null, pic('art', ART, 'hero')), h('b', null, '小未'), h('p', null, '数羊的时候，别忘了自己。')); put(c, { felt: 'red', r: 18, st: { in: 6, len: 8, gap: 5.2, w: 3 }, sh: [0, 3, 9, 0.4], seed: 108 }); return c; })());
-    this.modals.open(this.e, { esc: () => this.close(), focus: this.e.querySelector<HTMLElement>('.x')! }); [...this.grid.children].forEach((c, i) => this.env.anim(c, [{ opacity: 0, transform: `translateY(26px) rotate(${(i % 3) * 3 - 3}deg)` }, { opacity: 1, transform: 'none' }], 380, { delay: 130 + i * 32, fill: 'backwards', easing: SPRING }));
+    this.modals.open(this.e, { esc: () => this.close(), focus: this.e.querySelector<HTMLElement>('.x')! }); { const s = this.grid.parentElement!; s.scrollTop = at ? this.lh.offsetTop - this.grid.offsetTop : 0; } [...this.grid.children].forEach((c, i) => this.env.anim(c, [{ opacity: 0, transform: `translateY(26px) rotate(${(i % 3) * 3 - 3}deg)` }, { opacity: 1, transform: 'none' }], 380, { delay: 130 + i * 32, fill: 'backwards', easing: SPRING }));
   }
   close() { this.modals.close(this.e); }
 }

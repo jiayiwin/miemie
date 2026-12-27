@@ -1,3 +1,4 @@
+"""小游戏的素材：贴图、界面图、字体，压进 build/wx/pkg。各处的质量是照着整包不过 20 MB 定的，调高之前先看 build_wx.mjs 报的合计"""
 import argparse,io,json,math
 from pathlib import Path
 import brotli,numpy as np
@@ -38,7 +39,7 @@ def props(c):
   outs.append(canvas)
  def save_colors(quality):
   for page,canvas in enumerate(outs): sv(canvas,O/f'tex{page}.jpg',quality=quality,subsampling=2,optimize=True,progressive=False)
- save_colors(86)
+ save_colors(80)
  glow_items=[item for item in items if np.asarray(item[1].getchannel('A')).min()<250]; glow_items.sort(key=lambda item:item[2]//2,reverse=True)
  glow_placed=[]; rows=[]
  for t,im,n,z in glow_items:
@@ -52,7 +53,7 @@ def props(c):
  if glow_placed:
   w=math.ceil(max(x+size for _,_,x,y,size in glow_placed)/8)*8; h=math.ceil(max(y+size for _,_,x,y,size in glow_placed)/8)*8; glow=Image.new('L',(w,h),255)
   for t,im,x,y,size in glow_placed: glow.paste(im.getchannel('A').resize((size,size),Image.Resampling.LANCZOS),(x,y)); t['glow']=[x,y,size]
-  sv(glow,O/'glow.jpg',quality=90,optimize=True,progressive=False); M['glowPage']=[w,h]
+  sv(glow,O/'glow.jpg',quality=84,optimize=True,progressive=False); M['glowPage']=[w,h]
  else: M['glowPage']=[0,0]
  def overlaps(rectangles):
   return any(a[0]==b[0] and a[1]<b[1]+b[3] and b[1]<a[1]+a[3] and a[2]<b[2]+b[4] and b[2]<a[2]+a[4] for i,a in enumerate(rectangles) for b in rectangles[i+1:])
@@ -66,7 +67,6 @@ def props(c):
  def measure():
   return [(pr(originals[t['id']].convert('RGB'),Image.open(O/f'tex{page}.jpg').crop((x,y,x+n,y+n)).resize((z,z),Image.Resampling.LANCZOS)),t['id']) for t,im,page,x,y,n,z in placed]
  values=measure(); average=sum(value for value,_ in values)/len(values)
- if average<34: save_colors(90); values=measure(); average=sum(value for value,_ in values)/len(values)
  color_low=sorted(values)[:5]; glow_values=[]
  if glow_placed:
   saved_glow=Image.open(O/'glow.jpg')
@@ -75,12 +75,13 @@ def props(c):
  print(f"props color PSNR: average {average:.2f} dB, lowest {color_low[0][0]:.2f} dB ({','.join(x for _,x in color_low)})")
  print(f"props glow PSNR: average {glow_average:.2f} dB, lowest {glow_low[0][0]:.2f} dB ({','.join(x for _,x in glow_low)})" if glow_low else 'props glow PSNR: no glow items')
 def env():
- for n,q,m in [('cloth',80,'RGB'),('brick',84,'RGB'),('slab',84,'RGB'),('snow',84,'RGB'),('wool',92,'L')]:sv(Image.open(S/f'{n}.webp').convert(m),O/f'{n}.jpg',quality=q,subsampling=2,optimize=True,progressive=False)
+ for n,q,m,z in [('cloth',76,'RGB',1024),('brick',76,'RGB',0),('slab',76,'RGB',0),('snow',76,'RGB',0),('wool',82,'L',0)]:
+  i=Image.open(S/f'{n}.webp').convert(m);i=i.resize((z,z),Image.Resampling.LANCZOS) if z else i;sv(i,O/f'{n}.jpg',quality=q,subsampling=2,optimize=True,progressive=False)
 def hero():
- i=Image.open(S/'hero.webp').convert('RGBA');sv(i.convert('RGB'),O/'hero.jpg',quality=90,subsampling=0,optimize=True,progressive=False);sv(i.getchannel('A'),O/'hero.a.jpg',quality=90,optimize=True,progressive=False);sv(Image.open(S/'hero.n.webp').convert('RGB'),O/'hero.n.jpg',quality=92,subsampling=0,optimize=True,progressive=False)
+ i=Image.open(S/'hero.webp').convert('RGBA');sv(i.convert('RGB'),O/'hero.jpg',quality=82,subsampling=2,optimize=True,progressive=False);sv(i.getchannel('A'),O/'hero.a.jpg',quality=82,optimize=True,progressive=False);sv(Image.open(S/'hero.n.webp').convert('RGB').resize((1024,512),Image.Resampling.LANCZOS),O/'hero.n.jpg',quality=85,subsampling=0,optimize=True,progressive=False)
 def ui():
  for n in ['icons','logo','ui_art','ui_emb','ui_yarn']:
-  a=np.asarray(Image.open(S/f'{n}.webp').convert('RGBA')).copy();a[a[...,3]<=3]=0;im=Image.fromarray(a);p=O/f'{n}.png';sv(im,p,optimize=True,compress_level=9);z=p.with_suffix('.q.png');b=a.copy();b[...,:3]=np.minimum(255,((b[...,:3].astype('uint16')+2)//4)*4).astype('uint8');sv(Image.fromarray(b),z,optimize=True,compress_level=9);print(f'  {n}: original {p.stat().st_size/1024:.1f} KB, quantized {z.stat().st_size/1024:.1f} KB');z.replace(p) if z.stat().st_size<p.stat().st_size*.85 else z.unlink()
+  a=np.asarray(Image.open(S/f'{n}.webp').convert('RGBA')).copy();a[a[...,3]<=3]=0;im=Image.fromarray(a);p=O/f'{n}.png';sv(im,p,optimize=True,compress_level=9);z=p.with_suffix('.q.png');b=a.copy();k=12 if n=='icons' else 8;b[...,:3]=np.minimum(255,((b[...,:3].astype('uint16')+k//2)//k)*k).astype('uint8');b[...,3]=(b[...,3].astype('uint16')+8)//17*17 if n=='icons' else b[...,3];sv(Image.fromarray(b),z,optimize=True,compress_level=9);print(f'  {n}: original {p.stat().st_size/1024:.1f} KB, quantized {z.stat().st_size/1024:.1f} KB');z.replace(p) if z.stat().st_size<p.stat().st_size*.85 else z.unlink()
  sv(Image.open(S/'ui_wool.webp').convert('L'),O/'ui_wool.jpg',quality=90,optimize=True,progressive=False)
  # 载入页的底：羊毛纹按 soft-light 叠在 #26336F 上。小游戏的画布没有混合模式，先烘好（wx/ui/wx.css 用）
  w=np.asarray(Image.open(S/'ui_wool.webp').convert('RGB'),np.float32)/255;b=np.array([0x26,0x33,0x6F],np.float32)/255;d=np.where(b<=.25,((16*b-12)*b+4)*b,np.sqrt(b));sv(Image.fromarray((np.where(w<=.5,b-(1-2*w)*b*(1-b),b+(2*w-1)*(d-b))*255+.5).astype(np.uint8)),O/'ui_load.jpg',quality=88,subsampling=0,optimize=True,progressive=False)
@@ -115,7 +116,7 @@ def share():
  """转发给朋友时的封面，5:4（wx/host.ts 的 CARD）"""
  sv(Image.open(R/'docs/wechat/share.png').convert('RGB').resize((640,512),Image.LANCZOS),O/'share.jpg',quality=82,optimize=True,progressive=False)
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--cell',type=int,default=384);ap.add_argument('--only',default='props,env,hero,ui,font,share');a=ap.parse_args();O.mkdir(parents=True,exist_ok=True);fs={'props':lambda:props(a.cell),'env':env,'hero':hero,'ui':ui,'font':font,'share':share}
+ ap=argparse.ArgumentParser();ap.add_argument('--cell',type=int,default=256);ap.add_argument('--only',default='props,env,hero,ui,font,share');a=ap.parse_args();O.mkdir(parents=True,exist_ok=True);fs={'props':lambda:props(a.cell),'env':env,'hero':hero,'ui':ui,'font':font,'share':share}
  for n in a.only.split(','):
   print('['+n+']');fs[n]()
  print('[sizes]');tot=0

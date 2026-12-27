@@ -33,7 +33,7 @@ export function leave() {
 export function adopt(r: unknown) {
   const T = (three = r as Three); let to: unknown = null;
   for (const k of ['render', 'setRenderTarget', 'clear', 'clearColor', 'clearDepth', 'clearStencil', 'compile', 'compileAsync', 'initTexture', 'initRenderTarget', 'copyTextureToTexture', 'copyFramebufferToTexture', 'readRenderTargetPixels', 'readRenderTargetPixelsAsync', 'getContext', 'setViewport', 'setScissor', 'setSize']) {
-    const f = T[k]; if (typeof f !== 'function') continue; let errLogged = 0; T[k] = (...a: unknown[]) => { leave(); if (k === 'setRenderTarget') to = a[0]; else if (k === 'render' && !to) seen.drawn = true; const res = (f as (...a: unknown[]) => unknown).apply(T, a); if (errLogged < 3) { const e = gl.getError(); if (e) { errLogged++; console.warn("[wx-gl-err]", k, e, !!to); } } return res; };
+    const f = T[k]; if (typeof f !== 'function') continue; T[k] = (...a: unknown[]) => { leave(); if (k === 'setRenderTarget') to = a[0]; else if (k === 'render' && !to) seen.drawn = true; return (f as (...a: unknown[]) => unknown).apply(T, a); };
   }
 }
 
