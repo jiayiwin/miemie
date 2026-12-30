@@ -1,6 +1,7 @@
 /** 关卡布置：饭桌 → 小院 → 庙会街 → 全城，全部在同一个真实尺度的世界里。
  *  地标、开局那条瓜子小路每晚都一样，认得路；其余的按当晚的种子重新撒，再摆上当晚特别多的那样东西（nights.ts） */
 import { Rng, TAU, clamp } from '../core/math';
+import { DRUM } from '../game/knock';
 import { CATALOG, idx } from './catalog';
 import { FIRST, NIGHT, type Kit, type Night } from './nights';
 import { Dims, FL_FIXED, FL_HANG, FL_LIE, FL_SUSAN, LAKE, Placement, SQUARE, STREET, TABLE, YARD } from './world';
@@ -272,6 +273,23 @@ export function buildLayout(dims: Dims, night?: Night): Placement[] {
   // 院墙根也撒一圈小东西，贴着墙走不至于没得滚
   const foot = (): [number, number] => { const q = g.sign(); return g.next() < 0.55 ? [q * g.range(5.6, YARD.x1 - 0.35), g.range(-7.3, 7.1)] : [g.range(-7, 7), q > 0 ? g.range(6.2, 7.5) : g.range(-7.8, -6.6)]; };
   scatter('orange', 14, foot); scatter('apple', 9, foot); scatter('erti', 12, foot); scatter('cracker', 12, foot); scatter('hongbao', 8, foot); scatter('soda', 6, foot); scatter('slipper', 5, foot);
+  // 鼓：滚不走的时候一碰就弹（game/knock.ts，默认关着）。每一段路上都有几面大小正好的：[半个头高, 几面, 往哪儿撒]。另用一个随机数，前头的布置不动；底下压着的零碎，多得是的拿走，少的挪到鼓边上——吉祥话要凑数，一件都不能少
+  if (DRUM.on) { const h = new Rng(seed + 977), td = idx('drum'), S = 0.783, ring = (cx: number, cz: number, r0: number, r1: number, a0 = 0, a1 = TAU) => (): [number, number] => { const a = h.range(a0, a1), r = Math.sqrt(h.range(r0 * r0, r1 * r1)); return [cx + Math.cos(a) * r, cz + Math.sin(a) * r]; }, box = (x0: number, x1: number, z0: number, z1: number) => (): [number, number] => [h.range(x0, x1), h.range(z0, z1)];
+    const DRUMS: [number, number, () => [number, number], number?][] = [
+      [0.046, 1, ring(0, 0, 0.68, 0.92, 0.55, 1.15), ty], [0.046, 1, ring(0, 0, 0.68, 0.92, 1.99, 2.59), ty], [0.07, 1, ring(0, 0, 0.7, 0.92, -2.2, -0.9), ty],
+      [0.23, 2, ring(0, 0, 2.5, 4.2, -2.9, 0.5)], [0.36, 2, ring(0, 0, 3.4, 5.8, -3.1, 0.7)],
+      [1.15, 1, box(-4.4, 4.4, 33, 44)], [1.35, 1, box(-4, 4, 54, 72)], [1.7, 1, box(-3.6, 3.6, 78, 92)], [2.1, 2, ring(SQUARE.x, SQUARE.z, 7, 13)], [2.5, 1, box(-3, 3, 152, 170)], [2.9, 1, box(-3, 3, 176, 192)],
+      [4.4, 7, ring(0, 0, 60, 215)], [6.5, 6, ring(0, 0, 90, 290)], [10, 6, ring(0, 0, 130, 330)],
+    ];
+    const cnt = new Map<number, number>(); for (const p of out) cnt.set(p.t, (cnt.get(p.t) ?? 0) + 1);
+    for (const [half, n, pos, y = 0] of DRUMS) { const sc = half / S, r = br[td] * sc * 0.8; for (let k = 0, tr = 0; k < n && tr < n * 80; tr++) {
+      const [x, z] = pos(), off: number[] = []; if (y ? Math.abs(x) < 0.34 && z > 0.5 : half < 1 ? Math.abs(x) > 6.4 || z < -6.2 || z > 4.8 : half > 4 && (Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 8 + r || (Math.abs(x) < 26 + r && z > -24 - r && z < 226 + r) || (Math.abs(z + 168) < 7 + r && x > -145 && x < 115) || Math.hypot(x - 158, z - 232) < 38 + r)) continue; let ok = true;
+      for (let j = 1; j < out.length && ok; j++) { const p = out[j]; if (Math.abs(p.y - y) > 0.35 + r || p.t === tGate || p.fl & FL_HANG) continue; const q = r + br[p.t] * p.sc * 0.85; if ((p.x - x) ** 2 + (p.z - z) ** 2 < q * q) { if (br[p.t] * p.sc < half * 0.75 && !(p.fl & FL_FIXED) && p.t !== td && off.length < 14) off.push(j); else ok = false; } }
+      if (!ok) continue; const gone = off.filter((j) => cnt.get(out[j].t)! > 90), move: [number, number, number][] = []; for (const j of off) { if (gone.includes(j)) continue; const p = out[j], b = br[p.t] * p.sc, d = r + b + 0.004, a0 = Math.atan2(p.z - z, p.x - x); let put = false;
+        for (let k = 0; k < 24 && !put; k++) { const a = a0 + ((k + 1) >> 1) * (k & 1 ? 0.27 : -0.27), X = x + Math.cos(a) * d, Z = z + Math.sin(a) * d; if (y && (Math.hypot(X, Z) > 1.06 - b || Math.hypot(X, Z) < 0.53 + b)) continue; put = !out.some((o, i) => i > 0 && i !== j && !gone.includes(i) && Math.abs(o.y - y) < 0.1 && !move.some((m) => m[0] === i) && (o.x - X) ** 2 + (o.z - Z) ** 2 < ((br[o.t] * o.sc + b) * 0.8) ** 2) && !move.some((m) => (m[1] - X) ** 2 + (m[2] - Z) ** 2 < ((br[out[m[0]].t] * out[m[0]].sc + b) * 0.8) ** 2); if (put) move.push([j, X, Z]); } if (!put) { ok = false; break; } }
+      if (!ok) continue; for (const [j, X, Z] of move) { out[j].x = X; out[j].z = Z; } for (const j of gone.reverse()) { cnt.set(out[j].t, cnt.get(out[j].t)! - 1); out.splice(j, 1); } out.push({ t: td, x, z, y, yaw: h.range(0, TAU), sc, pitch: 0, roll: 0, fl: 0 }); k++;
+    } }
+  }
   // 开局脚边那只饺子横过来放：竖着对镜头，褶子看着像脚趾
   for (const o of out) if (o.t === idx('dumpling') && Math.hypot(o.x, o.z - 0.87) < 0.2) o.yaw = 0.3;
   return out;

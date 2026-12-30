@@ -41,14 +41,16 @@ export class World {
   T: Uint8Array; ST: Uint8Array; FL: Uint8Array;
   X: Float32Array; Y: Float32Array; Z: Float32Array; YAW: Float32Array; PIT: Float32Array; ROL: Float32Array; SC: Float32Array;
   S: Float32Array; BR: Float32Array; H: Float32Array;
+  /** 被撞歪了多少弧度，绕哪根水平轴（TX,0,TZ） */
+  TA: Float32Array; TX: Float32Array; TZ: Float32Array; /** 被压扁了几成 */ TS: Float32Array; /** 撞倒过：一直算倒着，大一号也滚得走 */ DN: Uint8Array;
   /** 出生点，给会动的羊和转盘用 */
   HX: Float32Array; HZ: Float32Array;
   shapes: Shape[][]; lie: Shape[][]; dims: PropDim[];
   constructor(dims: Dims, list: Placement[]) {
     const c = (this.cap = list.length + 64);
-    this.T = new Uint8Array(c); this.ST = new Uint8Array(c); this.FL = new Uint8Array(c);
+    this.T = new Uint8Array(c); this.ST = new Uint8Array(c); this.FL = new Uint8Array(c); this.DN = new Uint8Array(c);
     const f = () => new Float32Array(c);
-    this.X = f(); this.Y = f(); this.Z = f(); this.YAW = f(); this.PIT = f(); this.ROL = f(); this.SC = f(); this.S = f(); this.BR = f(); this.H = f(); this.HX = f(); this.HZ = f();
+    this.X = f(); this.Y = f(); this.Z = f(); this.YAW = f(); this.PIT = f(); this.ROL = f(); this.SC = f(); this.S = f(); this.BR = f(); this.H = f(); this.HX = f(); this.HZ = f(); this.TA = f(); this.TX = f(); this.TZ = f(); this.TS = f();
     this.dims = CATALOG.map((d) => { const v = dims[d.id]; if (!v) throw new Error('缺尺寸 ' + d.id); return v; });
     this.shapes = CATALOG.map((d, i) => shapesOf(d.id, this.dims[i]));
     this.lie = this.dims.map((d) => [box(d.hx * 0.94, d.hy * 0.94, 0, d.hz * 2)]);

@@ -12,6 +12,7 @@ import { dpr, felt, sew, yarn } from './felt';
 import { BUTTON_SVG, PLANE_SVG, LOCK_SVG } from './icons';
 import { btn, feltText, ribbon, roam, turner, type Album, type Settings } from './panels';
 import type { Stock } from './stock';
+import { ROLLS, TRIAL, lastRoll } from '../trial';
 
 /* ================= 加载 ================= */
 export class Loading {
@@ -44,13 +45,16 @@ export class Title {
     this.free = tag('烟花工坊', pic('emb', EMB, 'spark'), () => { if (this.can) H.free(true); else this.locked(); }, 'fr', 103); this.free.append(svg(LOCK_SVG, 'lk')); this.ro = turner(env, 105);
     const share = tag('分享', svg(PLANE_SVG), () => undefined, 'sh', 106); void bindShare(share, (on) => { share.hidden = !on; }, () => this.tell('链接复制好了，贴给家里人吧。'));
     const menu = h('.menu', null, tag('羊册', pic('emb', EMB, 'head'), () => album.open(), 'al', 102), this.free, share, tag('设置', svg(BUTTON_SVG), () => settings.open(), 'se', 104));
+    if (TRIAL) { const b = tag(ROLLS[lastRoll()][0], pic('emb', EMB, 'knot'), () => { const n = H.roll!(true); this.named(n); this.tell(ROLLS[n][1]); }, 'tri', 113); this.tri = b; }
     // 愿望布条
     const i = this.inp, mine = store.get('baang.wish', ''); this.own = !!mine; i.value = mine || '羊年大吉'; const cut = () => { if (this.comp) return; const v = head(i.value.replace(/[\s\u0000-\u001f]/g, ''), 8); if (v !== i.value) i.value = v; this.count(); if (v) { this.own = true; store.set('baang.wish', v); } }; i.addEventListener('compositionstart', () => (this.comp = true)); i.addEventListener('compositionend', () => { this.comp = false; cut(); }); i.addEventListener('input', () => { cut(); H.sound('type'); }); i.addEventListener('focus', () => { this.el.classList.toggle('typing', env.touch); i.select(); }); i.addEventListener('blur', () => { this.el.classList.remove('typing'); if (!i.value) { i.value = '羊年大吉'; this.count(); } store.set('baang.wish', i.value); }); i.addEventListener('keydown', (e) => { if ((e.key === 'Enter' && !e.isComposing) || e.key === 'Escape') i.blur(); });
     const strip = h('label.strip2', null, i, svg('<svg viewBox="0 0 40 40" fill="none"><path d="M33 5L13 27" stroke="#5B0A14" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" transform="translate(0 1.6)"/><path d="M33 5L13 27" stroke="#E9E4DA" stroke-width="3.2" stroke-linecap="round"/><path d="M31.6 6.6l-2.4 2.6" stroke="#7E7A74" stroke-width="1.5" stroke-linecap="round"/><path d="M30.5 8C24 4 17 9 20 15s-2 11-15 12" stroke="#FFC145" stroke-width="2.2" stroke-linecap="round"/></svg>', 'ndl')); writable(strip, i); felt(strip, { felt: 'red', back: ['cream', 3.5], st: { in: 7.5, len: 9, gap: 5.4, w: 3.4 }, path: ribbon(20), th: 4, seed: 107 });
     const wish = h('.wish', null, h('.cap2', null, h('b', null, '写个愿望'), h('span', null, '零点，放给你看'), this.left), strip);
     const care = h('button.care', { type: 'button', onclick: () => { H.sound('click'); album.open(true); } }, h('span', null, '丁未年 · 今晚凑'), this.tSay, this.tName); felt(care, { felt: 'cream', r: 5, st: { in: 3.4, c: 'r', len: 5, gap: 3.6, w: 2 }, th: 2.4, fuzz: 1.2, wob: 1, sh: [0, 2, 6, 0.45], seed: 109 });
-    felt(this.best, { felt: 'night', r: 12, st: { in: 4.2, c: 'c', len: 6, gap: 4.4, w: 2.4 }, sh: [0, 3, 8, 0.45], th: 3, seed: 111 }); this.el.append(logo, h('.gow', null, this.go, this.best), menu, wish, this.ro, care, this.hintE); /* 日历排在后头：手柄和 Tab 键头一个选中的得是“开滚” */ /* 正在退场的按钮不再认 */ this.el.addEventListener('click', (e) => { if (!this.on) { e.stopPropagation(); e.preventDefault(); } }, true); this.count();
+    felt(this.best, { felt: 'night', r: 12, st: { in: 4.2, c: 'c', len: 6, gap: 4.4, w: 2.4 }, sh: [0, 3, 8, 0.45], th: 3, seed: 111 }); this.el.append(logo, h('.gow', null, this.go, this.best), menu, wish, this.ro, care, ...(this.tri ? [this.tri] : []), this.hintE); /* 日历排在后头：手柄和 Tab 键头一个选中的得是“开滚” */ /* 正在退场的按钮不再认 */ this.el.addEventListener('click', (e) => { if (!this.on) { e.stopPropagation(); e.preventDefault(); } }, true); this.count();
   }
+  /** 试玩版：换滚法的牌子 */ private tri: HTMLElement | null = null;
+  private named(n: number) { const t = ROLLS[n][0]; text(this.tri!.lastElementChild as HTMLElement, t); this.tri!.setAttribute('aria-label', `现在是${t}，点一下换别的`); }
   private count() { const n = chars(this.inp.value).length; text(this.left, n >= 8 ? '满了' : `${n}/8`); this.inp.style.setProperty('--n', String(Math.max(4, n))); }
   get wish() { return head(this.inp.value.trim(), 8) || '羊年大吉'; }
   private start() { store.set('baang.wish', this.wish); this.env.hooks.start(this.wish); }
@@ -62,7 +66,7 @@ export class Title {
   private locked() { this.tell('先放完一场，工坊就开门。'); this.env.anim(this.free, [{ transform: 'none' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(3deg)' }, { transform: 'none' }], 260); }
   show(on: boolean, o?: { bestR: number; wish: string; canFree: boolean; tonight: [number, string] }) {
     if (o) { text(this.tSay, SAYS[o.tonight[0]].say); text(this.tName, o.tonight[1]); this.can = o.canFree; this.free.classList.toggle('locked', !o.canFree); this.free.setAttribute('aria-disabled', String(!o.canFree)); if (o.wish && !this.own && document.activeElement !== this.inp) { this.inp.value = head(o.wish, 8); this.count(); } const [n, u] = sizeText(o.bestR || 0); this.best.classList.toggle('on', o.bestR > 0); const t = [...this.best.querySelectorAll('canvas')]; this.best.replaceChildren(...t, '最大滚到 ', h('b', null, n), ' ' + u); }
-    if (on === this.on) return; this.on = on; if (!on) { const e = this.el, a = this.env.anim(e, [{ opacity: 1 }, { opacity: 0 }], 260, { fill: 'forwards' }); if (e.contains(document.activeElement)) (document.activeElement as HTMLElement).blur(); a.onfinish = () => { if (!this.on) e.classList.remove('on'); a.cancel(); }; return; }
+    if (TRIAL && on) this.named(this.env.hooks.roll!(false)); if (on === this.on) return; this.on = on; if (!on) { const e = this.el, a = this.env.anim(e, [{ opacity: 1 }, { opacity: 0 }], 260, { fill: 'forwards' }); if (e.contains(document.activeElement)) (document.activeElement as HTMLElement).blur(); a.onfinish = () => { if (!this.on) e.classList.remove('on'); a.cancel(); }; return; }
     this.el.classList.add('on');
   }
   /** 入场：布贴一张张落下来 */

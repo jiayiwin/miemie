@@ -75,6 +75,16 @@ export class GameAudio implements AudioLike {
   bump(p: number) { this.go((s, t) => s.bump(p, t)); }
   land(p: number) { this.go((s, t) => s.land(p, t)); }
   lose(n: number) { this.go((s, t) => s.lose(n, t)); }
+  knock(snd: Snd, rel: number, p: number, pan: number) { this.go((s, t) => s.knock(snd, rel, p, pan, t)); }
+  clack(snd: Snd, p: number, pan: number) { this.go((s, t) => s.clack(snd, p, pan, t)); }
+  slam(p: number, n: number) { this.go((s, t) => s.slam(p, n, t)); }
+  drum(rel: number, p: number, pan: number) { this.go((s, t) => s.drum(rel, p, pan, t)); }
+  fire(on: boolean, first = true) { this.go((s, t) => s.fire(on, first, t)); }
+  tock(snd: Snd, n: number, end: boolean, k: number) { this.go((s, t) => s.tock(snd, n, end, k, t)); }
+  top(again: boolean) { this.go((s, t) => s.top(again, t)); }
+  vault(snd: Snd, h: number, pan: number) { this.go((s, t) => s.vault(snd, h, pan, t)); }
+  dive(left: number) { this.go((s, t) => s.dive(left, t)); }
+  toss(snd: Snd, rel: number, pan: number) { this.go((s, t) => s.toss(snd, rel, pan, t)); }
   dash(charge: number) { this.go((s, t) => s.dash(charge, t)); }
   nodash() { this.go((s, t) => s.nodash(t)); }
   charge(n: number) { this.go((s, t) => s.charge(n, t)); }

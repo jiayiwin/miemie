@@ -65,6 +65,8 @@ export interface AudioLike {
   pickup(snd: Snd, combo: number, rel: number, pan: number): void;
   bump(p: number): void; land(p: number): void; lose(n: number): void;
   dash(charge: number): void; nodash(): void; charge(n: number): void;
+  /** 撞飞一件：snd 它的材质，rel 个头是球的几倍，p 多重 */ knock(snd: Snd, rel: number, p: number, pan: number): void; /** 两件东西磕在一起，或者飞出去的落了地 */ clack(snd: Snd, p: number, pan: number): void;
+  /** 从高处砸下来，n 件跟着震松 */ slam(p: number, n: number): void; /** 滚上鼓面弹起来 */ drum(rel: number, p: number, pan: number): void; /** 风火轮点着 / 灭了；first：这一局头一回 */ fire(on: boolean, first?: boolean): void; /** 粘着的大件转到球底下，咚：什么材质、第几下、是不是最后一下（锵）、多重 */ tock(snd: Snd, n: number, end: boolean, k: number): void; /** 合圈转成陀螺；again：正转着又合了一圈 */ top(again: boolean): void; /** 压一下谁的头顶、蹦过去 */ vault(snd: Snd, h: number, pan: number): void; /** 半空里点了炮仗，往下砸 */ dive(left: number): void; /** 撞松的又碰上，蹿起来往球上落 */ toss(snd: Snd, rel: number, pan: number): void;
   /** 连续滚动声：speed 0~1.5，R 半径（米），surf 0 布 1 砖 2 雪 3 冰 */
   roll(speed: number, R: number, grounded: boolean, surf: number): void;
   baa(kind: 'happy' | 'yelp' | 'small' | 'big', pitch?: number): void;
@@ -92,6 +94,7 @@ export interface UIHooks {
   freeKind(kind: string): void; freeText(text: string): void; freeAuto(on: boolean): void;
   setting(k: 'music' | 'sfx' | 'quality' | 'shake' | 'buzz', v: number): void;
   sound(s: 'hover' | 'click' | 'open' | 'close' | 'type' | 'card'): void;
+  /** 试玩版：现在是哪种滚法；next 换下一种 */ roll?(next: boolean): number;
   /** 触摸摇杆（-1~1，y 向上为前）和点火键 */
   stick(x: number, y: number): void; dash(): void;
 }

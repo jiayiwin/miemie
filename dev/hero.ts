@@ -5,6 +5,7 @@ import type { HeroState, Mood } from '../src/contracts';
 import { getFile } from '../src/render/assets';
 import { YarnBall } from '../src/render/ball';
 import { Hero } from '../src/render/hero';
+import { Jelly } from '../src/render/jelly';
 import { Shadow } from '../src/render/light';
 import { Post } from '../src/render/post';
 import { U } from '../src/render/shared';
@@ -44,9 +45,9 @@ function place(v: View, asp: number) {
   else { c.y += h * y; cam.position.set(c.x + Math.sin(yw) * Math.cos(p) * d * h, c.y + Math.sin(p) * d * h, c.z + Math.cos(yw) * Math.cos(p) * d * h); cam.up.set(0, 1, 0); cam.lookAt(c); cam.near = h * 0.05; }
   cam.far = h * 200; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
 }
-let calls = 0, tris = 0;
+const J0 = new Jelly(); let calls = 0, tris = 0;
 function draw(w: number, h: number) {
-  post.resize(w, h); r.info.reset(); ball.update(B.x, U.uBall.value.y, B.z, S.h * BR, B.q, 0, 0); ball.group.visible = ball.shadow.visible = B.on > 0;
+  post.resize(w, h); r.info.reset(); ball.update(B.x, U.uBall.value.y, B.z, S.h * BR, B.q, J0, 0); ball.group.visible = ball.shadow.visible = B.on > 0;
   if (shadow) { hero.shadow(true); const s = new THREE.Scene(); s.add(ball.shadow, hero.group); shadow.update(st.x, st.y - S.h * BR, st.z, S.h * BR, 9); shadow.render(r, [s]); } hero.shadow(false); heroS.add(hero.group); 
   r.setRenderTarget(post.hdr); r.setClearColor(0x05070f, 1); r.clear(true, true, false); scene.remove(ball.group); r.render(scene, cam); const m = new THREE.Scene(); m.add(ball.group); r.render(m, cam); const c0 = r.info.render.calls, t0 = r.info.render.triangles; r.render(heroS, cam); calls = r.info.render.calls - c0; tris = r.info.render.triangles - t0; r.render(glowS, cam); post.render(cam, T, null);
 }

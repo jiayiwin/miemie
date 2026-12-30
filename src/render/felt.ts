@@ -4,6 +4,9 @@ import { GLSL_LIGHT, GLSL_NOISE, HEAD, LIGHT_U, U, pickU } from './shared';
 
 const VERT = /* glsl */ `${HEAD}
 uniform mat4 modelMatrix,viewMatrix,projectionMatrix; uniform vec3 cameraPosition; uniform float uTime; uniform float uMapUV;
+#ifdef INST
+uniform vec4 uWave,uRum; uniform float uWaveW,uPick,uWaveB;
+#endif
 in vec4 position; in vec4 normal; in vec2 uv;
 #ifdef INST
 in vec4 iM0; in vec4 iM1; in vec4 iM2; in vec4 iA;
@@ -12,11 +15,12 @@ out vec3 vP; out vec3 vN; out vec3 vO; out vec2 vU; out float vAO; flat out vec4
 void main(){
   vec3 p=position.xyz; vec3 n=normal.xyz; vU=uv; vAO=normal.w; vO=p;
 #ifdef INST
-  vI=iA; float ph=iA.y*6.283, am=mod(floor(iA.z+.5),16.);
+  vI=iA; vI.y=fract(iA.y); float ph=vI.y*6.283, am=mod(floor(iA.z+.5),16.);
   if(am==1.){float b=sin(uTime*1.7+ph);p.y*=1.+b*.018*smoothstep(-1.,1.,p.y);p.xz*=1.+b*.012;}
   else if(am==2.){float a=sin(uTime*1.15+ph)*.075+sin(uTime*2.7+ph*2.)*.02;float d=1.-p.y;p.x+=a*d;p.z+=a*.6*d;}
   else if(am==5.){p.y+=sin(uTime*.6+ph)*.12;}
   vec4 lp=vec4(p,1.); p=vec3(dot(iM0,lp),dot(iM1,lp),dot(iM2,lp)); n=vec3(dot(iM0.xyz,n),dot(iM1.xyz,n),dot(iM2.xyz,n));
+  if(iA.z<15.5){ vec2 o=vec2(iM0.w,iM2.w); if(uWave.w>0.){float f=(length(o-uWave.xy)-uWave.z)/uWaveW;float c=floor(iA.y),k=step(1024.,c);p.y+=uWave.w*exp(-f*f)*mix(uWaveB,1.+k,step(c-k*1024.,uPick)); /* iA.y 的整数部分是个头码：滚得走的蹦，滚不走的几乎不动；加了 1024 的是今晚正凑的，蹦得高一倍 */} if(uRum.z>0.){vec2 d=o-uRum.xy;p.y+=uRum.z*exp(-dot(d,d)*uRum.w)*abs(sin(uTime*34.+vI.y*40.));} }
 #else
   vI=vec4(0.);
 #endif
@@ -89,9 +93,9 @@ export function felt(o: FeltOpt = {}): THREE.RawShaderMaterial {
   const defines: Record<string, string> = {}; if (o.inst) defines.INST = ''; if (o.map) defines.MAP2D = ''; if (o.xray) defines.XRAY = ''; if (o.yarn) defines.YARN = ''; defines.WS = (o.wool ?? 1.6).toFixed(3);
   return new THREE.RawShaderMaterial({
     glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, defines, side: o.double ? THREE.DoubleSide : THREE.FrontSide,
-    uniforms: { ...pickU(...LIGHT_U, 'uWool', 'uAtlas', 'uXray', 'uHot', 'uFill', 'uFine'), uMap: { value: o.map ?? null }, uFuzz: { value: o.fuzz ?? 1 }, uSelf: { value: o.self ?? 0 }, uEmi: { value: o.emi ?? 3.2 }, uTint: { value: new THREE.Color(o.tint ?? 0xffffff) } },
+    uniforms: { ...pickU(...LIGHT_U, 'uWool', 'uAtlas', 'uXray', 'uHot', 'uFill', 'uFine', 'uWave', 'uWaveW', 'uPick', 'uWaveB', 'uRum'), uMap: { value: o.map ?? null }, uFuzz: { value: o.fuzz ?? 1 }, uSelf: { value: o.self ?? 0 }, uEmi: { value: o.emi ?? 3.2 }, uTint: { value: new THREE.Color(o.tint ?? 0xffffff) } },
   });
 }
 export function feltDepth(inst: boolean): THREE.RawShaderMaterial {
-  return new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: DEPTH_FRAG, defines: inst ? { INST: '' } : {}, uniforms: { uTime: U.uTime }, side: inst ? THREE.BackSide : THREE.DoubleSide }); // 只画背光面：投影用的是低模，画受光面会在高模上投出一块块斑
+  return new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: DEPTH_FRAG, defines: inst ? { INST: '' } : {}, uniforms: { uTime: U.uTime, uWave: U.uWave, uWaveW: U.uWaveW, uPick: U.uPick, uWaveB: U.uWaveB, uRum: U.uRum }, side: inst ? THREE.BackSide : THREE.DoubleSide }); // 只画背光面：投影用的是低模，画受光面会在高模上投出一块块斑
 }

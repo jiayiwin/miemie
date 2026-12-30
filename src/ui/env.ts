@@ -15,7 +15,7 @@ export class Env {
     this.reduce = !!this.mq?.matches; this.mq?.addEventListener?.('change', () => { this.reduce = !!this.mq?.matches; this.box.classList.toggle('calm', this.reduce); }); this.box.classList.toggle('calm', this.reduce);
     this.touch = !!window.matchMedia?.('(pointer: coarse)').matches && !window.matchMedia?.('(any-pointer: fine)').matches; this.box.classList.toggle('touch', this.touch);
     this.box.classList.toggle('framed', !alone()); // 托管页会在右下角浮一个小按钮，底边的东西整体抬高一点让开
-    this.gauge.className = 'gauge'; this.box.append(this.gauge); this.layout(); new ResizeObserver(() => this.layout()).observe(root); new ResizeObserver(() => this.fit()).observe(this.gauge); /* 刘海有多宽，有时比窗口尺寸晚到 */ onTurn(() => this.layout()); /* 转屏要当场排好，等观察器就晚了一拍 */ this.density(); this.keyboard(); this.ready = this.load();
+    this.gauge.className = 'gauge'; this.box.append(this.gauge); this.layout(); new ResizeObserver(() => this.layout()).observe(root); new ResizeObserver(() => this.fit()).observe(this.gauge); /* 刘海有多宽，有时比窗口尺寸晚到 */ onTurn(() => this.layout()); /* 转屏要当场排好，等观察器就晚了一拍 */ this.density(); this.keyboard(); { /* 点进输入框，浏览器会把整层界面滚一截让框露出来，写完又不滚回去 */ const home = () => { if (document.activeElement?.tagName !== 'INPUT') box.scrollTop = box.scrollLeft = 0; }; box.addEventListener('scroll', home, { passive: true }); box.addEventListener('focusout', () => setTimeout(home)); } this.ready = this.load();
   }
   /** 窗口拖到另一块屏幕上：尺寸没变，像素密度变了 */
   private density() { const m = window.matchMedia?.(`(resolution: ${devicePixelRatio}dppx)`); m?.addEventListener?.('change', () => { this.settle(); this.density(); }, { once: true }); }

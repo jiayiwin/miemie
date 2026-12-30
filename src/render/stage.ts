@@ -4,7 +4,7 @@ import { clamp, damp, smooth, lerp } from '../core/math';
 import { CATALOG } from '../level/catalog';
 import { World } from '../level/world';
 import type { FireworksLike, HeroLike } from '../contracts';
-import { gravity, Sim } from '../game/sim';
+import { gravity, Sim, vmax } from '../game/sim';
 import { Assets } from './assets';
 import { YarnBall } from './ball';
 import { Env } from './env';
@@ -17,14 +17,16 @@ import { NFW, U } from './shared';
 import { tune } from './tune';
 import { CloudSea } from './clouds';
 import { Flame } from './flame';
+import { Jelly } from './jelly';
 import { Lasso } from './lasso';
 import { Thread } from './thread';
 
 export type Quality = 0 | 1 | 2;
 /** 自动降分辨率的几档 */ const SCALES = [0.5, 0.58, 0.67, 0.78, 0.89, 1];
+const QA = [0, 0, 0, 1];
 const GOV = () => ({ f: [] as number[], t: 0, js: 0, i: SCALES.length - 1, good: 0, was: 0, flat: 0, hold: 0, q0: -1, long: false, back: 0, /** 屏幕自己锁在这个帧间隔 */ lock: 0, /** 确认跑得动的最高档 */ ok: -1, /** 最高只许升到 */ cap: SCALES.length - 1 });
 export class Stage {
-  r: THREE.WebGLRenderer; post: Post; rig = new Rig(); assets: Assets; props!: Props; env!: Env; ball!: YarnBall; thread!: Thread; shadow!: Shadow; lamps!: LampMaps; parts!: Particles; world!: World; fx = new THREE.Scene(); lasso = new Lasso(); q: Quality;
+  r: THREE.WebGLRenderer; post: Post; rig = new Rig(); assets: Assets; props!: Props; env!: Env; ball!: YarnBall; thread!: Thread; shadow!: Shadow; lamps!: LampMaps; parts!: Particles; world!: World; fx = new THREE.Scene(); lasso = new Lasso(); /** 球的弹性 */ jelly = new Jelly(); /** 球落在多高的地方（不算颠簸） */ private gy = 0; q: Quality;
   hero: HeroLike | null = null; fw: FireworksLike | null = null; time = 0; px = 720; scale = 1; glowT = 0; ballVis = 1; snowAmt = 0.8; fwGain = 1; res = { w: 0, h: 0 }; private out = { w: 0, h: 0 }; bq = new THREE.Quaternion(); bpos = new THREE.Vector3(); bR = 0.028; fixedNear = 0; autoScale = true; shadowFar = 9; fogMul = 1;
   /** 画面以谁为中心、多大尺度：平时是球；演出时由导演改（影子、雾、飘雪、色调都跟着它） */
   view = { on: false, x: 0, y: 0, z: 0, R: 1 };
@@ -64,7 +66,7 @@ export class Stage {
   }
   /** 主场景全部材质 */
   warm() { return this.precompile([this.props.scene, this.props.shadow, this.env.scene, this.env.table, this.env.susan, this.env.tableDepth, this.ball.group, this.ball.shadow, this.thread.mesh, this.thread.shade, this.fx, ...(this.hero ? [this.hero.group] : [])], true); }
-  reset(world: World) { this.world = world; if (this.props) { this.props.rebind(world); this.lamps.rebind(world); } else { this.props = new Props(world, this.assets.geo); this.props.hide.add(0); this.lamps = new LampMaps(world, this.q); } this.lod(); this.view.on = false; this.clouds.mesh.visible = false; this.env.skyU.uWarm.value = this.env.skyU.uDim.value = 1; this.props.hide.clear(); this.props.hide.add(0); this.candleK = 1; this.reflect = 0; this.thread.mesh.visible = true; this.hot = 0; this.tail = null; this.ballVis = 1; this.lamps.warm = 1; this.props.glow = 1; this.thread.u.uBurn.value = -1; this.thread.u.uBurnA.value = 0; this.thread.u.uMin.value = 1; this.thread.u.uMaxR.value = 1e9; this.thread.u.uGlowW.value = 1; this.thread.u.uHotK.value = 0; this.lasso.clear(); this.thread.resend(); this.env.track.size = 0; for (let i = 0; i < 3; i++) this.lamps.update(this.r, 1, true); this.glowT = 0; }
+  reset(world: World) { this.world = world; if (this.props) { this.props.rebind(world); this.lamps.rebind(world); } else { this.props = new Props(world, this.assets.geo); this.props.hide.add(0); this.lamps = new LampMaps(world, this.q); } this.lod(); this.view.on = false; this.jelly.reset(); this.wv = null; this.rumble = 0; this.clouds.mesh.visible = false; this.env.skyU.uWarm.value = this.env.skyU.uDim.value = 1; this.props.hide.clear(); this.props.hide.add(0); this.candleK = 1; this.reflect = 0; this.thread.mesh.visible = true; this.hot = this.gild = 0; this.tail = null; this.ballVis = 1; this.lamps.warm = 1; this.props.glow = 1; this.thread.u.uBurn.value = -1; this.thread.u.uBurnA.value = 0; this.thread.u.uMin.value = 1; this.thread.u.uMaxR.value = 1e9; this.thread.u.uGlowW.value = 1; this.thread.u.uHotK.value = 0; this.lasso.clear(); this.thread.resend(); this.env.track.size = 0; for (let i = 0; i < 3; i++) this.lamps.update(this.r, 1, true); this.glowT = 0; }
   /** 画布大小只跟窗口和画质走；自动降分辨率只动内部缓冲，因为改画布会卡一下 */
   resize(w: number, h: number, dpr: number) {
     if (w < 16 || h < 16) { w = 320; h = 180; } // 在没展开的面板里加载，尺寸是 0，先按小图起着，展开了会再来
@@ -96,8 +98,15 @@ export class Stage {
   /** 玩家没手动选画质时，允许自动降档 */ autoQ = true;
   /** 球、小羊和灯光的每帧状态。alpha 是模拟步之间的插值 */
   sync(dt: number, sim: Sim, p: { x: number; y: number; z: number }, q: THREE.Quaternion) {
-    this.time += dt; U.uTime.value = this.time; const R = (this.bR = damp(this.bR, sim.R, 14, dt)); this.bq.copy(q); this.bpos.set(p.x, p.y + (R - sim.R), p.z);
-    if (this.ballVis > 0.01) (U.uBall.value as THREE.Vector4).set(this.bpos.x, this.bpos.y, this.bpos.z, R); else (U.uBall.value as THREE.Vector4).set(0, -9e4, 0, 1); let g = 0; const c = [0, 0, 0]; for (const a of this.props.att) { const L = CATALOG[a.t].light; if (!L) continue; const k = Math.min(0.3, (a.big / R) * (a.big / R) * 1.3); g += k; c[0] += L[0] * k; c[1] += L[1] * k; c[2] += L[2] * k; } const gg = Math.min(1, g); this.glowT = damp(this.glowT, gg, 2, dt); const G = U.uGlow.value as THREE.Vector4; if (g > 0) G.set(c[0] / g, c[1] / g, c[2] / g, 0); G.w = this.glowT * 1.5; const H = this.hot; U.uHot.value.set(5.4, 1.05, 0.1).multiplyScalar(H); if (H > 0) { G.set(lerp(G.x, 1, Math.min(1, H)), lerp(G.y, 0.4, Math.min(1, H)), lerp(G.z, 0.1, Math.min(1, H)), G.w + H * 4.5); }
+    this.time += dt; U.uTime.value = this.time; const R = (this.bR = damp(this.bR, sim.R, 14, dt)); this.bq.copy(q); const J = this.jelly; J.update(dt, sim.grounded && !this.view.on, this.view.on ? 0 : sim.vy / Math.sqrt(6 * gravity(sim.R) * sim.R), R, (gravity(R) / R) * 1.3); { /* 粘着的大件转到底下：咚 */ const v = Math.hypot(sim.vx, sim.vz) || 1, a = this.props.beats.update(dt, this.bq.toArray(QA), sim.vx / v, sim.vz / v, sim.grounded && sim.running && !this.view.on && sim.dashT <= 0 && sim.topK <= 0 && v > vmax(sim.R) * 0.25, J); if (a) this.props.press(a, R); } this.gy = p.y - sim.R; U.uPick.value = Props.code(sim.R * sim.ratio) - 1; const jk = R * J.k; this.bpos.set(p.x + J.x * jk, p.y + (R - sim.R) + J.lift * R + J.y * jk, p.z + J.z * jk); this.ripple(dt);
+    if (this.ballVis > 0.01) (U.uBall.value as THREE.Vector4).set(this.bpos.x, this.bpos.y, this.bpos.z, R); else (U.uBall.value as THREE.Vector4).set(0, -9e4, 0, 1); let g = 0; const c = [0, 0, 0]; for (const a of this.props.att) { const L = CATALOG[a.t].light; if (!L) continue; const k = Math.min(0.3, (a.big / R) * (a.big / R) * 1.3); g += k; c[0] += L[0] * k; c[1] += L[1] * k; c[2] += L[2] * k; } const gg = Math.min(1, g); this.glowT = damp(this.glowT, gg, 2, dt); const G = U.uGlow.value as THREE.Vector4; if (g > 0) G.set(c[0] / g, c[1] / g, c[2] / g, 0); G.w = this.glowT * 1.5; const H = this.hot; U.uHot.value.set(5.4, lerp(1.05, 2.3, this.gild), lerp(0.1, 0.42, this.gild)).multiplyScalar(H); if (H > 0) { G.set(lerp(G.x, 1, Math.min(1, H)), lerp(G.y, 0.4, Math.min(1, H)), lerp(G.z, 0.1, Math.min(1, H)), G.w + H * 4.5); }
+  }
+  /** 砸出来的一圈波：从 (x,z) 推到 r 米远 */
+  wave(x: number, z: number, r: number, R: number, p: number) { this.wv = { t: 0, r, R, h: 0.34 * (0.5 + p) }; U.uWave.value.set(x, z, 0, 0); U.uWaveW.value = R * 0.9; U.uWaveB.value = 0.3; }
+  /** 粘着的大件咯噔一下砸在地上：跟前滚得走的都蹦一蹦，滚不走的不动 */ beat(p: number) { if (this.wv) return; const B = this.bpos, R = this.bR; this.wv = { t: 0, r: R * (3 + 3 * p), R, h: 0.1 + 0.2 * p }; U.uWave.value.set(B.x, B.z, 0, 0); U.uWaveW.value = R * 0.8; U.uWaveB.value = 0; }
+  private wv: { t: number; r: number; R: number; h: number } | null = null; /** 球滚过去地有多颤：0~1 */ rumble = 0;
+  private ripple(dt: number) {
+    const W = this.wv, u = U.uWave.value, m = U.uRum.value, B = this.bpos, R = this.bR; if (W) { W.t += dt; const q = R * 0.8 + W.t * W.R * 21, k = 1 - q / (W.r * 1.25); u.z = q; u.w = k > 0 ? W.R * W.h * Math.sqrt(k) : 0; if (k <= 0) this.wv = null; } else u.w = 0; m.set(B.x, B.z, this.view.on ? 0 : R * 0.045 * this.rumble, 1 / (R * R * 5)); /* 终场不颤，不然蜡烛会自己蹦 */
   }
   /** 光线随尺度变化：桌边是暖的烛光，越往外越是冷蓝的夜 */
   mood = { key: [[1.0, 0.68, 0.42], [0.82, 0.62, 0.48], [0.46, 0.44, 0.54], [0.2, 0.25, 0.46]], sky: [[0.075, 0.1, 0.27], [0.068, 0.092, 0.26], [0.055, 0.076, 0.225], [0.042, 0.058, 0.185]], gnd: [[0.12, 0.05, 0.05], [0.08, 0.05, 0.065], [0.06, 0.042, 0.055], [0.03, 0.03, 0.06]], k: 1 };
@@ -107,9 +116,9 @@ export class Stage {
     U.uFogDen.value = this.fogMul / clamp(24 + V.R * 300, 24, 1500); if (this.fw) { this.fw.update(dt, cam); for (let i = 0; i < NFW; i++) { (U.uFwPos.value[i] as THREE.Vector4).copy(this.fw.lights.pos[i]); (U.uFwCol.value[i] as THREE.Vector3).copy(this.fw.lights.col[i]).multiplyScalar(this.fwGain); } }
     this.props.moved = o.moved ?? []; const tableOn = this.world.ST[0] === 1; this.env.table.visible = this.env.susan.visible = tableOn;
     if (this.candleK < 1 && this.candle >= 0) { const w = this.world, i = this.candle; this.props.hide.add(i); if (w.ST[i]) this.props.extra.push({ t: w.T[i], x: w.X[i], y: w.Y[i], z: w.Z[i], yaw: 0.6, sc: w.SC[i], sy: this.candleK, sx: 1.05 }); }
-    this.props.showAtt = this.ballVis > 0.01; this.props.update(dt, cam, { x: B.x, y: B.y, z: B.z, R, q: this.bq, vx: V.x, vy: V.y, vz: V.z, vR: V.R }, this.res.h, gravity(R), o.hop ?? null); this.ball.group.visible = this.ball.shadow.visible = this.ballVis > 0.01; this.ball.update(B.x, B.y, B.z, R, this.bq, 0, this.props.att.length); this.env.skyU.uStitch.value = (1 - smooth(0.12, 0.4, this.post.look.aperture)) * (this.view.on ? 0.4 : 1); this.env.update(cam, sim.susanA);
-    if (this.env.track) this.env.updTrack(r, B.x, B.z, R, sim.grounded && B.y - R < 0.06, sim.path);
-    this.thread.u.uPx.value = Math.tan((cam.fov * Math.PI) / 360) / this.res.h * 1.15; { const T = this.tail ?? { x: B.x, y: B.y - R * 0.999, z: B.z, R }; this.thread.update(r, sim.path, T.x, T.y, T.z, T.R, sim.knots); const u = this.thread.u; u.uHotI.value = sim.hot; u.uHotK.value = damp(u.uHotK.value, sim.running && !this.view.on ? 1 : 0, 3, dt); u.uLp.value.z = Math.max(0, u.uLp.value.z - dt * 1.5); this.lasso.update(dt, B.x, B.y, B.z, R); } this.lamps.update(r, dt);
+    this.props.showAtt = this.ballVis > 0.01; this.props.update(dt, cam, { x: B.x, y: B.y, z: B.z, R, q: this.bq, vx: V.x, vy: V.y, vz: V.z, vR: V.R, J: this.jelly }, this.res.h, gravity(R), o.hop ?? null); this.ball.group.visible = this.ball.shadow.visible = this.ballVis > 0.01; this.ball.update(B.x, B.y, B.z, R, this.bq, this.jelly, this.props.att.length); this.env.skyU.uStitch.value = (1 - smooth(0.12, 0.4, this.post.look.aperture)) * (this.view.on ? 0.4 : 1); this.env.update(cam, sim.susanA);
+    if (this.env.track) this.env.updTrack(r, B.x, B.z, R, sim.grounded && this.gy < 0.06, sim.path);
+    this.thread.u.uPx.value = Math.tan((cam.fov * Math.PI) / 360) / this.res.h * 1.15; { const T = this.tail ?? { x: B.x, y: this.view.on ? B.y - R * 0.999 : this.gy + R * 0.001, z: B.z, R }; this.thread.update(r, sim.path, T.x, T.y, T.z, T.R, sim.knots, sim.burnt); const u = this.thread.u; u.uHotI.value = sim.hot; u.uHotK.value = this.view.on ? 0 : damp(u.uHotK.value, sim.running ? 1 : 0, 3, dt); /* 终场要一下归零：引线全靠它才看得见 */ u.uLp.value.z = Math.max(0, u.uLp.value.z - dt * 1.5); this.lasso.update(dt, B.x, B.y, B.z, R); } this.lamps.update(r, dt);
     this.parts.update(dt, cam.position, clamp(V.R * 14, 0.5, 90), clamp(V.R * 0.02, 0.0006, 0.11), this.snowAmt * smooth(-0.5, 0.4, 1), Math.tan((cam.fov * Math.PI) / 360) / this.res.h);
     { const w = this.world; if (this.candle < 0) this.candle = w.T.indexOf(CATALOG.findIndex((d) => d.id === 'candle')); const i = this.candle, h = w.H[i] * this.candleK; this.flame.mesh.visible = w.ST[i] === 1; this.flame.set(w.X[i], w.Y[i] + h * 0.965, w.Z[i], w.H[i] * 0.3); }
     // 影子
@@ -121,7 +130,7 @@ export class Stage {
     const A = this.all; if (!A.children.length) { A.matrixWorldAutoUpdate = false; this.aoScene.add(this.thread.shade); A.add(this.props.scene, m, this.env.scene, this.aoScene, this.fx, this.fwScene); } for (const c of A.children) if (c.matrixWorldAutoUpdate) c.updateMatrixWorld(); r.render(A, cam);
     this.post.render(cam, this.time, null);
   }
-  /** 球烧得多烫：0 平时，1 从里往外发光 */ hot = 0;
+  /** 球烧得多烫：0 平时，1 从里往外发光；烧成金的几成 */ hot = 0; gild = 0;
   /** 球身补光 */ fill = 1;
   /** 蜡烛还剩多高：守到天亮时只剩一小截 */ candleK = 1;
   flame = new Flame(); clouds = new CloudSea(); private candle = -1;

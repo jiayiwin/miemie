@@ -49,11 +49,13 @@ export const SAYS: Say[] = [
   S(4, 4, 'longma', '龙马精神', '广场上的龙灯，加上马灯', [1, '龙灯', '条', 'lamp_dragon'], [4, '马灯', '盏', 'lamp_horse']),
   S(4, 4, 'xicong', '喜从天降', '天上飘着的云羊', [7, '云羊', '只', 'sheep_cloud']),
   S(4, 5, 'sifang', '四方来财', '东南西北，四头都滚到', [1, '东边', '头', '#east', 'boat'], [1, '南边', '头', '#south', 'citygate'], [1, '西边', '头', '#west', 'temple'], [1, '北边', '头', '#north', 'loco']),
-  S(4, 3, 'liuliu', '六六大顺', '手别停，一口气连滚 266 件', [266, '连滚', '件', '#combo', 'dice']),
-  S(4, 5, 'yuanman', '圆圆满满', '绕圈，攒下 13 朵大花', [13, '大花', '朵', '#knots', 'basin']),
+  S(4, 3, 'liuliu', '六六大顺', '手别停，一口气连滚 366 件', [366, '连滚', '件', '#combo', 'dice']),
+  S(4, 5, 'yuanman', '圆圆满满', '绕圈，攒下 16 朵大花', [16, '大花', '朵', '#knots', 'basin']),
   S(4, 5, 'baiwu', '百无禁忌', '把年兽滚走', [1, '年兽', '头', 'nian']),
 ];
 export const SAY = new Map(SAYS.map((s, i) => [s.id, i] as const));
+/** 试玩版换回旧滚法时，这两句也用回正式版的数：旧滚法里连滚短、圈也少，照新的数凑不成 */
+export const goals = (old: boolean) => { for (const [id, a, b] of [['liuliu', 366, 266], ['yuanman', 16, 13]] as const) { const s = SAYS[SAY.get(id)!]; s.parts[0].need = old ? b : a; s.how = s.how.replace(String(old ? a : b), String(old ? b : a)); } };
 /** 球多大，天上写得下几句：直径不到 20 米一句，20、50、80 米各添一句 */
 export const lines = (R: number) => (R < 10 ? 1 : R < 25 ? 2 : R < 40 ? 3 : 4);
 

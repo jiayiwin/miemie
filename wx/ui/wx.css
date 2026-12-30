@@ -38,6 +38,8 @@
 .mid .menu .sh{bottom:calc(var(--H) - 154px - var(--sb) - var(--st) - var(--cap))}
 .slim .menu .sh{left:13px;right:auto;bottom:62px;width:auto;height:46px;padding:2px 14px 3px 9px!important}
 .slim .menu .sh>span:not(.svg){display:inline}
+/* 试玩版的滚法牌子：让开分享按钮 */
+.slim .tri{bottom:calc(190px + var(--sb))}
 /* 羊册、结算、挑吉祥话这几张大面板 */
 .slim .album,.slim .luck{--dn:max(0px,calc(var(--pb) - 25px));top:calc(50% + 12px + var(--dn)/2)}
 .slim .album .scr,.slim .luck .scr{max-height:calc(var(--H) - 212px - var(--dn))}

@@ -12,7 +12,7 @@ export const U = {
   uLmT: { value: null as THREE.Texture | null }, uLmA: { value: null as THREE.Texture | null }, uLmB: { value: null as THREE.Texture | null }, uLmC: { value: null as THREE.Texture | null },
   uLmRT: { value: new V4(0, 0, 1.25, 1.25) }, uLmRA: { value: new V4(0, 0, 11, 11) }, uLmRB: { value: new V4(0, 112, 48, 112) }, uLmRC: { value: new V4(0, 0, 500, 500) }, uLmK: { value: 0.62 },
   uWool: { value: null as THREE.Texture | null }, uAtlas: { value: null as THREE.Texture | null },
-  uXray: { value: 1 }, uHot: { value: new V3() }, uFill: { value: new V3() }, uFine: { value: 1 }, uFlash: { value: new V3() }, uSnowAmt: { value: 1 },
+  uXray: { value: 1 }, uHot: { value: new V3() }, /** 砸出来的一圈波：圆心 x、z，推到多远，多高；uRum：球滚过，跟前的小东西跟着颤：x、z、多高、1/远近² */ uWave: { value: new V4(0, 0, 0, 0) }, uWaveW: { value: 1 }, /** 眼下多大的滚得走（对数刻度，跟每件带的个头码比）；滚不走的跟着跳几成 */ uPick: { value: 0 }, uWaveB: { value: 0.3 }, uRum: { value: new V4(0, 0, 0, 1) }, uFill: { value: new V3() }, uFine: { value: 1 }, uFlash: { value: new V3() }, uSnowAmt: { value: 1 },
 };
 export type UName = keyof typeof U;
 export const pickU = (...n: UName[]) => Object.fromEntries(n.map((k) => [k, U[k]])) as Record<string, THREE.IUniform>;

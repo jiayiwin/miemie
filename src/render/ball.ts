@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Rng } from '../core/math';
 import { felt, feltDepth } from './felt';
+import type { Jelly } from './jelly';
 
 /** 一圈毛线：在半径 r0 的球面上绕一个随机轴的大圆（带一点起伏），管子半径 a */
 function loops(n: number, r0: number, a: number, seg: number, sides: number, seed: number, spread: number, bundle = 1) {
@@ -29,5 +30,6 @@ export class YarnBall {
     this.core = new THREE.Mesh(a, this.mat); this.wrap = new THREE.Mesh(b, this.mat2); const inner = new THREE.Mesh(s, this.mat); this.group.add(inner, this.core, this.wrap); const dm = feltDepth(false), sh = new THREE.Mesh(new THREE.SphereGeometry(0.96, 24, 16), dm); { const g = sh.geometry, c = g.attributes.normal; const m = new Float32Array(c.count * 4); g.setAttribute('normal', new THREE.BufferAttribute(m, 4)); } this.shadow.add(sh);
     for (const o of [this.core, this.wrap, inner, sh]) o.frustumCulled = false;
   }
-  update(x: number, y: number, z: number, R: number, q: THREE.Quaternion, sq: number, nAtt: number) { for (const g of [this.group, this.shadow]) { g.position.set(x, y - R * sq * 0.5, z); g.quaternion.copy(q); g.scale.setScalar(R); g.updateMatrixWorld(true); } this.wrap.visible = nAtt > 3; }
+  private D = new THREE.Matrix4();
+  update(x: number, y: number, z: number, R: number, q: THREE.Quaternion, J: Jelly, nAtt: number) { const b = 1 + J.k * 0.45, a = 1 - J.k - b, { x: i, y: j, z: k } = J, D = this.D; /* 先转、再沿世界方向压扁、再摆到位 */ D.set(b + a * i * i, a * i * j, a * i * k, x, a * i * j, b + a * j * j, a * j * k, y, a * i * k, a * j * k, b + a * k * k, z, 0, 0, 0, 1); for (const g of [this.group, this.shadow]) { g.matrixAutoUpdate = false; g.matrix.makeRotationFromQuaternion(q).scale(g.scale.setScalar(R)).premultiply(D); g.updateMatrixWorld(true); } this.wrap.visible = nAtt > 3; }
 }

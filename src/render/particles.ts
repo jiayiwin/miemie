@@ -1,8 +1,8 @@
 /** 小粒子：雪尘、碎纸、火花、星芒、飘字；发射后全由显卡算。再加一层跟着镜头走的雪 */
 import * as THREE from 'three';
 import { GLSL_NOISE, HEAD, NFW, U, pickU } from './shared';
-export const PT = { puff: 0, spark: 1, glint: 2, paper: 3, ring: 4, glyph: 5, fluff: 6 } as const;
-export const GLYPHS = ['Z', '！', '咩', '♪', '年', '福', '羊', '？', '♥', '春', '…', '+'];
+export const PT = { puff: 0, spark: 1, glint: 2, paper: 3, ring: 4, glyph: 5, fluff: 6, flame: 7 } as const;
+export const GLYPHS = ['Z', '！', '咩', '♪', '年', '福', '羊', '？', '♥', '春', '锵', '咚'];
 export interface PSpawn { x: number; y: number; z: number; vx?: number; vy?: number; vz?: number; life?: number; s0: number; s1?: number; g?: number; drag?: number; type?: number; c?: readonly number[]; a?: number; glyph?: number }
 export class Particles {
   group = new THREE.Group(); private buf: Float32Array; private ib: THREE.InstancedInterleavedBuffer; private head = 0; private dirty0 = 1e9; private dirty1 = -1; private cap: number; time = 0; private snowU: Record<string, THREE.IUniform>; snow: THREE.Mesh; private g: THREE.InstancedBufferGeometry;
@@ -12,15 +12,16 @@ export class Particles {
     const g = (this.g = quad()); ['a', 'b', 'c', 'd'].forEach((k, i) => g.setAttribute(k, new THREE.InterleavedBufferAttribute(this.ib, 4, i * 4))); g.instanceCount = cap;
     const cv = document.createElement('canvas'); cv.width = 512; cv.height = 384; const x = cv.getContext('2d')!; const paint = () => { x.clearRect(0, 0, 512, 384); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '100px KuaiLe, "Microsoft YaHei", sans-serif'; x.lineJoin = 'round'; GLYPHS.forEach((c, i) => { const px = (i % 4) * 128 + 64, py = Math.floor(i / 4) * 128 + 68; x.lineWidth = 16; x.strokeStyle = 'rgba(0,0,0,1)'; x.strokeText(c, px, py); x.fillStyle = '#fff'; x.fillText(c, px, py); }); }; paint(); const gt = new THREE.CanvasTexture(cv); gt.flipY = false; gt.generateMipmaps = true; gt.minFilter = THREE.LinearMipmapLinearFilter; document.fonts?.load('100px KuaiLe').then(() => { paint(); gt.needsUpdate = true; }).catch(() => {});
     const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, side: THREE.DoubleSide, uniforms: { uNow: { value: 0 }, tG: { value: gt }, ...pickU('uSkyCol', 'uKeyCol', 'uFwPos', 'uFwCol', 'uBall', 'uGlow') },
-      vertexShader: `${HEAD} uniform mat4 viewMatrix,projectionMatrix; uniform vec3 cameraPosition; uniform float uNow; in vec3 position; in vec4 a,b,c,d; out vec2 v; flat out vec4 vC; flat out vec2 vT; out vec3 vP; ${GLSL_NOISE}
+      vertexShader: `${HEAD} uniform mat4 viewMatrix,projectionMatrix; uniform vec3 cameraPosition; uniform float uNow; in vec3 position; in vec4 a,b,c,d; out vec2 v; flat out vec4 vC; flat out vec2 vT; flat out float vS; out vec3 vP; ${GLSL_NOISE}
         void main(){ float t=uNow-a.w, L=b.w; if(t<0.||t>L){gl_Position=vec4(2.,2.,2.,1.);return;} float f=t/L,ty=mod(c.w,16.); float k=max(d.w,.001),e=(1.-exp(-k*t))/k; vec3 p=a.xyz+b.xyz*e; p.y-=d.z*(t-e)/k; vec3 vel=b.xyz*exp(-k*t); vel.y-=d.z*(1.-exp(-k*t))/k;
-          float s=mix(d.x,d.y,1.-(1.-f)*(1.-f)); v=position.xy; vec3 F=normalize(cameraPosition-p),R=normalize(cross(vec3(0.,1.,0.),F)),Up=cross(F,R); float an=h11(a.w*77.+a.x*31.)*6.283; 
+          float s=mix(d.x,d.y,1.-(1.-f)*(1.-f)); if(ty>4.5&&ty<5.5) s=min(s,length(cameraPosition-p)*.09); /* 飘字贴到镜头跟前，也别糊住半个屏幕 */ v=position.xy; vec3 F=normalize(cameraPosition-p),R=normalize(cross(vec3(0.,1.,0.),F)),Up=cross(F,R); float an=h11(a.w*77.+a.x*31.)*6.283;
           if(ty>.5&&ty<1.5){ vec3 vd=vel-F*dot(vel,F);float vl=length(vd);vec3 ax=vl>1e-5?vd/vl:Up;vec3 sd=normalize(cross(ax,F)); p+=ax*position.y*(s+vl*.035)+sd*position.x*s*.32; }
+          else if(ty>6.5){ /* 火舌：顺着飞的方向拉长，尾巴尖 */ vec3 vd=vel-F*dot(vel,F);float vl=length(vd);vec3 ax=vl>1e-5?vd/vl:Up,sd=normalize(cross(ax,F)); p+=ax*(position.y*1.75-.5)*s+sd*position.x*s*.8; }
           else if(ty>2.5&&ty<3.5){ float q=an+t*(5.+6.*h11(an)); vec3 A=normalize(vec3(cos(q),sin(q*.7),sin(q))),B=normalize(cross(A,vec3(.3,1.,.2))); p.x+=sin(t*4.+an)*d.x*1.5; p+=(A*position.x+B*position.y*.7)*s; }
           else if(ty>3.5&&ty<4.5) p+=vec3(position.x,0.,position.y)*s; // 气浪贴着地走
           else { float q=ty>4.5&&ty<5.5?sin(t*2.6+an)*.22:an+t*.5; vec2 o=mat2(cos(q),sin(q),-sin(q),cos(q))*position.xy; p+=(R*o.x+Up*o.y)*s; }
-          vC=vec4(c.rgb,f); vT=vec2(ty,floor(c.w/16.)); vP=p; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
-      fragmentShader: `${HEAD} uniform sampler2D tG; uniform vec3 uSkyCol,uKeyCol; uniform vec4 uFwPos[${NFW}]; uniform vec3 uFwCol[${NFW}]; in vec2 v; flat in vec4 vC; flat in vec2 vT; in vec3 vP; layout(location=0) out vec4 o; ${GLSL_NOISE}
+          vS=h11(a.w*91.+a.z*13.); vC=vec4(c.rgb,f); vT=vec2(ty,floor(c.w/16.)); vP=p; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); /* 锵、咚两个字画在最前头，别让粘着的东西挡了 */ if(vT.y>9.5) gl_Position.z=-.98*gl_Position.w; }`,
+      fragmentShader: `${HEAD} uniform sampler2D tG; uniform vec3 uSkyCol,uKeyCol; uniform vec4 uFwPos[${NFW}]; uniform vec3 uFwCol[${NFW}]; in vec2 v; flat in vec4 vC; flat in vec2 vT; flat in float vS; in vec3 vP; layout(location=0) out vec4 o; ${GLSL_NOISE}
         void main(){ float f=vC.w,r=length(v),ty=vT.x; vec3 lit=uSkyCol*1.6+uKeyCol*.8+vec3(.25,.16,.1); for(int i=0;i<${NFW};i++){vec3 d=uFwPos[i].xyz-vP;lit+=uFwCol[i]*.6/(1.+pow(length(d)*uFwPos[i].w,2.));}
           if(ty<.5){ float n=vn(v*2.6+vC.rg*9.); float a=smoothstep(1.,.25,r+n*.35)*(1.-f)*(1.-f)*.55; o=vec4(vC.rgb*lit*a,a); }
           else if(ty<1.5){ float a=exp(-v.x*v.x*5.)*smoothstep(1.,.1,abs(v.y))*(1.-f*f); o=vec4(vC.rgb*a,0.); }
@@ -28,6 +29,7 @@ export class Particles {
           else if(ty<3.5){ float a=smoothstep(1.,.82,f); vec3 c=vC.rgb*lit*(gl_FrontFacing?1.:.62); o=vec4(c*a,a); }
           else if(ty<4.5){ float w=.16*(1.-f)+.02; float a=smoothstep(w,0.,abs(r-.82))*(1.-f); o=vec4(vC.rgb*lit*a*.8,a*.5); }
           else if(ty<5.5){ vec2 c=vec2(mod(vT.y,4.),floor(vT.y/4.)); vec2 uv=(c+vec2(v.x*.5+.5,.5-v.y*.5))/vec2(4.,3.); vec4 g=texture(tG,uv); float a=g.a*smoothstep(0.,.12,f)*smoothstep(1.,.65,f); o=vec4(mix(vec3(.08,.05,.1),vC.rgb,g.r)*a*1.1,a); }
+          else if(ty>6.5){ /* 火苗：从白黄烧到红，边上被啃得参差 */ vec2 q=vec2(v.x*(1.35-v.y*.55),v.y); r=length(q); float n=vn(vec2(v.x*2.3,v.y*1.3)+vec2(vS*17.,f*3.2)),a=smoothstep(1.,.1,r*(.85+f*.4)+(n-.4)*(.7+f*.8))*(1.-f*f)*smoothstep(0.,.1,f); vec3 h=mix(vec3(4.6,2.1,.42),vec3(2.7,.4,.03),smoothstep(.1,.75,f+r*.45)); o=vec4(h*vC.rgb*a,a*.12); }
           else { float n=vn(v*4.+vC.rb*20.); float a=smoothstep(.95,.5,r+n*.5)*smoothstep(1.,.6,f); o=vec4(vC.rgb*lit*a,a); }
           if(o.a<.004&&max(o.r,max(o.g,o.b))<.002) discard; }` });
     const M = new THREE.Mesh(g, m); M.frustumCulled = false; M.renderOrder = 40; this.group.add(M); this.mat = m;

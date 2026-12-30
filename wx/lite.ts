@@ -1,5 +1,6 @@
 /** 手机上的省法：占地方的东西改小，拿不准的显卡用法绕开。省到什么地步跟着 mode.pic 走；电脑版微信照旧。
  *  搭舞台之前叫 slim()，载入页亮出来之前叫 felted() */
+import { KNOCK } from '../src/game/knock';
 import { tune } from '../src/render/tune';
 import { press, view, type Shape } from '../src/ui/felt';
 import { CanvasEl } from './dom/canvas';
@@ -11,7 +12,7 @@ import { mode } from './mode';
 export const grid = { out: [2, 2.5, 3], in: [1.15, 1.5, 2] };
 
 export function slim() {
-  if (mode.pic > 1) return;
+  if (mode.pic > 1) return; KNOCK.live = 10; /* 同时在动的少几件，省得每帧都往显卡里送 */
   Object.assign(tune, { cell: 256, shadow: 1024, lamp: 0.5, msaa: 0, dof: false, smooth: true, wide: true, batch: 4 }); grid.out = [1.75, 2, 2]; grid.in = [1.15, 1.5, 1.75];
   if (!mode.pic) { Object.assign(tune, { shadow: 0, mirror: false }); grid.out = [1.5, 1.5, 1.75]; grid.in = [1, 1.15, 1.5]; }
   dense(Math.max(...grid.out)); if (platform === 'android') view.most = mode.pic ? 1.5 : 1.25; /* 毛边本来就是糊的，一格半看不出差别，界面的贴图能少四成 */

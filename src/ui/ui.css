@@ -193,6 +193,7 @@ kbd{display:inline-block;font:15px/1.5 var(--kl);color:#FFE3A6;background:#B91C2
 .care b{font:19px/1.3 var(--kl);color:var(--red);letter-spacing:.04em}.care{font-size:12.5px;pointer-events:auto;cursor:pointer}
 /* 横屏 / 竖屏 */
 .ro{position:absolute;z-index:2;height:46px;min-height:var(--tap);padding:2px 15px 3px 9px;font-size:18px;gap:6px}.ro[hidden]{display:none}.ro>.svg{width:31px;height:31px}.ro .ph{transform-box:view-box;transform-origin:50% 58%}.ro.tall .ph{transform:rotate(-90deg) scale(.86)}
+/* 试玩版的滚法牌子 */.tri{position:absolute;left:calc(24px + var(--sl));top:calc(110px + var(--st));height:46px;padding:2px 15px 3px 8px;font-size:16px;gap:5px;rotate:1.4deg}.tri .pic{width:22px}.mid .tri{left:calc(18px + var(--sl));top:calc(104px + var(--st))}.slim .tri{top:auto;left:calc(13px + var(--sl));bottom:calc(128px + var(--sb));padding:2px 11px 3px 7px;font-size:15px}.short .tri{left:calc(16px + var(--sl));top:calc(78px + var(--st));height:42px;font-size:15px}
 .title .ro{right:calc(26px + var(--sr));top:calc(24px + var(--st));rotate:1.2deg}.mid .title .ro{right:calc(20px + var(--sr));top:calc(150px + var(--st))}.slim .title .ro{top:auto;right:calc(13px + var(--sr));bottom:calc(128px + var(--sb))}.short .title .ro{right:calc(14px + var(--sr));top:calc(12px + var(--st))}
 .pause .ro{right:-6px;top:-58px;rotate:2deg}.short .pause .ro{right:20px;top:20px}
 
