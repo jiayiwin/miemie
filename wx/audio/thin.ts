@@ -10,7 +10,7 @@ import { at, fold, type Line, type Todo } from './line';
 
 /** 真的那边最多同时响几路。共用代码那边最多排 MOST 声，挤的时候在这儿按响度取舍 */ export const VOICES = 12, MOST = 14;
 /** 另备两路：被顶掉的那一声在自己那路上把尾巴收完，不会“嗒”一下断掉 */ const SPARE = 2;
-/** 每秒最多新开几声，攒着没用的最多一口气开几声。超了就丢不要紧的 */ const RATE = 18, BURST = 10;
+/** 每秒最多新开几声，攒着没用的最多一口气开几声。超了就丢不要紧的；要紧的照开，算欠账，欠到同样多就不往下记了，不然热闹过后轻声要哑好几秒 */ const RATE = 18, BURST = 10;
 /** 提前这么久把播放源交出去，开头才对得准 */ const AHEAD = 0.06;
 /** 小声到这个地步就别占一路了 */ const FAINT = 0.004;
 /** 出口乘几倍；各路加起来（按能量算）最多多响，超了整个往下压。没有真的压缩器兜底，这两个数是在模拟环境里量着峰值定的 */ const OUT = 0.9, CEIL = 0.3;
@@ -129,7 +129,7 @@ export class Thin {
     const late = t - s.t0; if (late > 0 && late < 0.12 && !s.loop && !s.tune) s.begin(t); const rate = s.pace(t), off = s.off + (s.loop || late < (s.tune ? 0 : 0.12) ? 0 : late * rate);
     try {
       const r = this.real.createBufferSource(); r.buffer = s.buffer; if (s.loop) r.loop = true; if (rate !== 1) r.playbackRate.value = rate; r.connect(x.g); x.v = this.level(s, at0); x.g.gain.value = x.v; const w = at0 > t + 0.002 ? at0 : 0, o = off % Math.max(0.01, s.buffer.duration); if (o > 0.001) r.start(w, o); else r.start(w);
-      x.s = r; x.who = s; x.r = rate; x.env = shapes.get(s.buffer) ?? null; x.quiet = t; x.out = false; s.seat = x; if (!s.tune) this.tokens--; this.stat.started++; this.stat.peak = Math.max(this.stat.peak, this.busy);
+      x.s = r; x.who = s; x.r = rate; x.env = shapes.get(s.buffer) ?? null; x.quiet = t; x.out = false; s.seat = x; if (!s.tune) this.tokens = Math.max(-BURST, this.tokens - 1); this.stat.started++; this.stat.peak = Math.max(this.stat.peak, this.busy);
     } catch (e) { this.bad('没响成 ' + String(e)); x.s = null; x.who = null; s.mute = true; }
   }
   /** 腾出一路。已经自己放完的不再叫停；断开以后不留引用 */
